@@ -13,7 +13,7 @@ from .response_meta import ResponseMeta, ResponseMetaDict
 class ApiV1ContentSearchResponse(SdkBaseModel):
     object_: Literal["list"] = Field(default="list", alias="object")
     data: list[ContentSearchResult]
-    has_more: Literal["False"] = "False"
+    has_more: Literal[False] = False
     next_cursor: Optional[str] = UNSET
     """Omitted because content search is a bounded one-page result."""
 
@@ -26,7 +26,7 @@ class ApiV1ContentSearchResponse(SdkBaseModel):
 class ApiV1ContentSearchResponseDict(TypedDict):
     object_: Literal["list"]
     data: list[ContentSearchResultDict]
-    has_more: Literal["False"]
+    has_more: Literal[False]
     next_cursor: NotRequired[str]
     total: NotRequired[int]
     meta: ResponseMetaDict

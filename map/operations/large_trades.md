@@ -14,15 +14,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_large_trade(id_: str, *, x_query_validation: XQueryValidationOrStr | None = None, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `id_`
 - **Params**: `id_` — path `id` · `x_query_validation` — header `X-Query-Validation` · `if_none_match` — header `If-None-Match`
-- **Returns (parsed)**: `ApiV1LargeTradesResponse1`
-- **Returns (raw)**: `ApiResult[ApiV1LargeTradesResponse1, GetLargeTradeErrorBody]`
+- **Returns (parsed)**: `ApiV1LargeTradesResponseGetLargeTrade`
+- **Returns (raw)**: `ApiResult[ApiV1LargeTradesResponseGetLargeTrade, GetLargeTradeErrorBody]`
 - **Error**: `GetLargeTradeErrorBody` — **Case A (typed)**
 - **Error arms**: `ApiErrorModel` [400, 401, 402, 403, 404, 408, 423, 429, 500, 503] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `XQueryValidationOrStr` | `xinsider_com0/models/enums/x_query_validation.py` |
-| `ApiV1LargeTradesResponse1` | `xinsider_com0/models/api_v1_large_trades_response1.py` |
+| `ApiV1LargeTradesResponseGetLargeTrade` | `xinsider_com0/models/api_v1_large_trades_response_get_large_trade.py` |
 | `GetLargeTradeErrorBody` | `xinsider_com0/errors/get_large_trade_error.py` |
 | `ApiErrorModel` | `xinsider_com0/models/api_error_model.py` |
 
@@ -34,14 +34,14 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_whale_trade(id_: str, *, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `id_`
 - **Params**: `id_` — path `id` · `if_none_match` — header `If-None-Match`
-- **Returns (parsed)**: `ApiV1WhaleTradesResponse1`
-- **Returns (raw)**: `ApiResult[ApiV1WhaleTradesResponse1, GetWhaleTradeErrorBody]`
+- **Returns (parsed)**: `ApiV1WhaleTradesResponseGetWhaleTrade`
+- **Returns (raw)**: `ApiResult[ApiV1WhaleTradesResponseGetWhaleTrade, GetWhaleTradeErrorBody]`
 - **Error**: `GetWhaleTradeErrorBody` — **Case A (typed)**
 - **Error arms**: `ApiErrorModel` [400, 401, 402, 403, 404, 408, 423, 429, 500, 503] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `ApiV1WhaleTradesResponse1` | `xinsider_com0/models/api_v1_whale_trades_response1.py` |
+| `ApiV1WhaleTradesResponseGetWhaleTrade` | `xinsider_com0/models/api_v1_whale_trades_response_get_whale_trade.py` |
 | `GetWhaleTradeErrorBody` | `xinsider_com0/errors/get_whale_trade_error.py` |
 | `ApiErrorModel` | `xinsider_com0/models/api_error_model.py` |
 

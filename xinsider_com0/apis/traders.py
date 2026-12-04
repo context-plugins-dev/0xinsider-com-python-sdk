@@ -74,7 +74,7 @@ from ..models.api_v1_traders_batch_request import ApiV1TradersBatchRequest, ApiV
 from ..models.api_v1_traders_batch_response import ApiV1TradersBatchResponse
 from ..models.api_v1_traders_position_timeline_response import ApiV1TradersPositionTimelineResponse
 from ..models.enums.expand0_xinsider_com_traders_api import Expand0XinsiderComTradersApiOrStr
-from ..models.enums.expand10_xinsider_com_traders_api import Expand10XinsiderComTradersApiOrStr
+from ..models.enums.expand_variant_kiupkc import ExpandVariantKiupkcOrStr
 from ..models.enums.format import Format, FormatOrStr
 from ..models.enums.section import SectionOrStr
 from ..models.enums.sections import SectionsOrStr
@@ -638,7 +638,7 @@ class Traders:
         address: str,
         *,
         expand: list[Expand0XinsiderComTradersApiOrStr] | None = None,
-        expand_query: list[Expand10XinsiderComTradersApiOrStr] | None = None,
+        expand_query: list[ExpandVariantKiupkcOrStr] | None = None,
         max_age_s: int | None = None,
         x_query_validation: XQueryValidationOrStr | None = None,
         if_none_match: str | None = None,
@@ -2130,7 +2130,7 @@ class AsyncTraders:
         address: str,
         *,
         expand: list[Expand0XinsiderComTradersApiOrStr] | None = None,
-        expand_query: list[Expand10XinsiderComTradersApiOrStr] | None = None,
+        expand_query: list[ExpandVariantKiupkcOrStr] | None = None,
         max_age_s: int | None = None,
         x_query_validation: XQueryValidationOrStr | None = None,
         if_none_match: str | None = None,
@@ -3374,7 +3374,7 @@ class TradersWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
         address: str,
         *,
         expand: list[Expand0XinsiderComTradersApiOrStr] | None = None,
-        expand_query: list[Expand10XinsiderComTradersApiOrStr] | None = None,
+        expand_query: list[ExpandVariantKiupkcOrStr] | None = None,
         max_age_s: int | None = None,
         x_query_validation: XQueryValidationOrStr | None = None,
         if_none_match: str | None = None,
@@ -3419,7 +3419,7 @@ class TradersWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
             path_params=[param[str]("address", address)],
             query_params=[
                 param[list[Expand0XinsiderComTradersApiOrStr] | None]("expand[]", expand),
-                param[list[Expand10XinsiderComTradersApiOrStr] | None]("expand", expand_query),
+                param[list[ExpandVariantKiupkcOrStr] | None]("expand", expand_query),
                 param[int | None]("max_age_s", max_age_s),
             ],
             headers=[
@@ -4216,7 +4216,7 @@ class AsyncTradersWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         address: str,
         *,
         expand: list[Expand0XinsiderComTradersApiOrStr] | None = None,
-        expand_query: list[Expand10XinsiderComTradersApiOrStr] | None = None,
+        expand_query: list[ExpandVariantKiupkcOrStr] | None = None,
         max_age_s: int | None = None,
         x_query_validation: XQueryValidationOrStr | None = None,
         if_none_match: str | None = None,
@@ -4261,7 +4261,7 @@ class AsyncTradersWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
             path_params=[param[str]("address", address)],
             query_params=[
                 param[list[Expand0XinsiderComTradersApiOrStr] | None]("expand[]", expand),
-                param[list[Expand10XinsiderComTradersApiOrStr] | None]("expand", expand_query),
+                param[list[ExpandVariantKiupkcOrStr] | None]("expand", expand_query),
                 param[int | None]("max_age_s", max_age_s),
             ],
             headers=[

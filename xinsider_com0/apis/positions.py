@@ -19,7 +19,7 @@ from ..errors.list_positions_error import ListPositionsErrorBody, list_positions
 from ..models.api_v1_positions_response import ApiV1PositionsResponse
 from ..models.enums.consistency import Consistency, ConsistencyOrStr
 from ..models.enums.min_grade import MinGradeOrStr
-from ..models.enums.side2 import Side2OrStr
+from ..models.enums.side_list_positions import SideListPositionsOrStr
 from ..models.enums.x_query_validation import XQueryValidationOrStr
 from ..server.server import Server
 
@@ -40,7 +40,7 @@ class Positions:
         wallet: list[str] | None = None,
         wallet_query: list[str] | None = None,
         min_grade: MinGradeOrStr | None = None,
-        side: Side2OrStr | None = None,
+        side: SideListPositionsOrStr | None = None,
         x_query_validation: XQueryValidationOrStr | None = None,
         if_none_match: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
@@ -185,7 +185,7 @@ class AsyncPositions:
         wallet: list[str] | None = None,
         wallet_query: list[str] | None = None,
         min_grade: MinGradeOrStr | None = None,
-        side: Side2OrStr | None = None,
+        side: SideListPositionsOrStr | None = None,
         x_query_validation: XQueryValidationOrStr | None = None,
         if_none_match: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
@@ -327,7 +327,7 @@ class PositionsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
         wallet: list[str] | None = None,
         wallet_query: list[str] | None = None,
         min_grade: MinGradeOrStr | None = None,
-        side: Side2OrStr | None = None,
+        side: SideListPositionsOrStr | None = None,
         x_query_validation: XQueryValidationOrStr | None = None,
         if_none_match: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
@@ -402,7 +402,7 @@ class PositionsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
                 param[list[str] | None]("wallet", wallet),
                 param[list[str] | None]("wallet[]", wallet_query),
                 param[MinGradeOrStr | None]("min_grade", min_grade),
-                param[Side2OrStr | None]("side", side),
+                param[SideListPositionsOrStr | None]("side", side),
             ],
             headers=[
                 param[XQueryValidationOrStr | None]("X-Query-Validation", x_query_validation),
@@ -428,7 +428,7 @@ class AsyncPositionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         wallet: list[str] | None = None,
         wallet_query: list[str] | None = None,
         min_grade: MinGradeOrStr | None = None,
-        side: Side2OrStr | None = None,
+        side: SideListPositionsOrStr | None = None,
         x_query_validation: XQueryValidationOrStr | None = None,
         if_none_match: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
@@ -503,7 +503,7 @@ class AsyncPositionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
                 param[list[str] | None]("wallet", wallet),
                 param[list[str] | None]("wallet[]", wallet_query),
                 param[MinGradeOrStr | None]("min_grade", min_grade),
-                param[Side2OrStr | None]("side", side),
+                param[SideListPositionsOrStr | None]("side", side),
             ],
             headers=[
                 param[XQueryValidationOrStr | None]("X-Query-Validation", x_query_validation),

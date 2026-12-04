@@ -6,12 +6,12 @@ from typing_extensions import TypedDict
 
 from ..core import RFC3339DateTime, SdkBaseModel
 from .edge_hunter_row import EdgeHunterRow, EdgeHunterRowDict
-from .enums.directional_source1 import DirectionalSource1OrStr
+from .enums.directional_source_edge_hunter_board import DirectionalSourceEdgeHunterBoardOrStr
 from .enums.min_grade0_xinsider_com_markets_api import (
     MinGrade0XinsiderComMarketsApi,
     MinGrade0XinsiderComMarketsApiOrStr,
 )
-from .enums.ranking_source1 import RankingSource1OrStr
+from .enums.ranking_source_edge_hunter_board import RankingSourceEdgeHunterBoardOrStr
 
 
 class EdgeHunterBoard(SdkBaseModel):
@@ -27,10 +27,10 @@ class EdgeHunterBoard(SdkBaseModel):
     """Requested holder-presence grade floor, S/A/B. A holder at that grade or better admits the row; other holders
     remain visible."""
 
-    ranking_source: RankingSource1OrStr
+    ranking_source: RankingSourceEdgeHunterBoardOrStr
     """live uses the current graded holder pile; db_only is a weaker stored-data fallback."""
 
-    directional_source: DirectionalSource1OrStr
+    directional_source: DirectionalSourceEdgeHunterBoardOrStr
     """degraded means directional enrichment was unavailable."""
 
     cached_age_seconds: int | None
@@ -48,8 +48,8 @@ class EdgeHunterBoardDict(TypedDict):
     as_of: RFC3339DateTime
     horizon_hours: int
     min_grade: MinGrade0XinsiderComMarketsApiOrStr
-    ranking_source: RankingSource1OrStr
-    directional_source: DirectionalSource1OrStr
+    ranking_source: RankingSourceEdgeHunterBoardOrStr
+    directional_source: DirectionalSourceEdgeHunterBoardOrStr
     cached_age_seconds: int | None
     viewer: Literal["max"]
     free_rank: int | None

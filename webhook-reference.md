@@ -5,7 +5,7 @@
 ## Usage
 
 ```python
-from xinsider_com0 import UnknownPayload, WebhookRequest
+from xinsider_com0 import Unknown, WebhookRequest
 from xinsider_com0.webhooks import parse_webhook_event
 
 webhook_request = WebhookRequest(body=request_body, headers=request_headers)
@@ -13,17 +13,17 @@ webhook_request = WebhookRequest(body=request_body, headers=request_headers)
 payload = parse_webhook_event(webhook_request)
 
 match payload:
-    case UnknownPayload():
-        ...  # A body no payload model accepts: payload.to_dict() carries it
+    case Unknown():
+        ...  # A body no payload model accepts: payload.root carries it
     case _:
         ...  # TODO: Handle 'payload' of type XinsiderCom0EventPayload
 ```
 
 ## Forward compatibility
 
-The API names no event type, so the body's shape is the only signal: `parse_webhook_event` returns `XinsiderCom0EventPayload`: the body decoded as whichever of `LargeTradeInsertedV2Request`, `LargeTradesInsertedRequest`, `WhaleTradesInsertedRequest`, `LiveSportsUpdatedRequest`, `TraderSyncedRequest`, `WhaleTraderSyncedRequest`, `LargePositionsUpdatedRequest`, `WalletGradeChangedRequest`, `SuspiciousTradeFlaggedRequest`, `InsiderRadarFlagRaisedRequest`, `SharpMoneyFlowDetectedRequest`, `SmartMoneyFlowDetectedRequest`, `ExportJobReadyRequest`, `ExportJobFailedRequest`, `ExportJobExpiredRequest`, `ExportJobCancelledRequest` it fits best (pydantic's smart union picks the model with the most declared fields set, the first listed on a tie), or an `UnknownPayload` keeping the body as it arrived when none accepts it. A new event whose body fits a known model parses as that model.
+The API names no event type, so the body's shape is the only signal: `parse_webhook_event` returns `XinsiderCom0EventPayload`: the body decoded as the first of `LargeTradeInsertedV2Request`, `LargeTradesInsertedRequest`, `WhaleTradesInsertedRequest`, `LiveSportsUpdatedRequest`, `TraderSyncedRequest`, `WhaleTraderSyncedRequest`, `LargePositionsUpdatedRequest`, `WalletGradeChangedRequest`, `SuspiciousTradeFlaggedRequest`, `InsiderRadarFlagRaisedRequest`, `SharpMoneyFlowDetectedRequest`, `SmartMoneyFlowDetectedRequest`, `ExportJobReadyRequest`, `ExportJobFailedRequest`, `ExportJobExpiredRequest`, `ExportJobCancelledRequest`, tried in that order, that accepts it, or an `Unknown` keeping the body as it arrived when none does. A new event whose body fits a known model parses as that model.
 
-A body that is not JSON is a `ValueError`.
+A body that is not JSON, or is `null`, is a `ValueError`.
 
 <details>
 <summary><code>large_trade_inserted_v2</code></summary>

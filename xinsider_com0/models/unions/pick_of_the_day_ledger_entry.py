@@ -4,7 +4,7 @@ from typing import Annotated, TypeAlias
 
 from pydantic import Tag
 
-from ...core import WireDiscriminator
+from ...core import Unknown, WireDiscriminator
 from ..pick_of_the_day_ledger_opened_entry import PickOfTheDayLedgerOpenedEntry, PickOfTheDayLedgerOpenedEntryDict
 from ..pick_of_the_day_ledger_sealed_entry import PickOfTheDayLedgerSealedEntry, PickOfTheDayLedgerSealedEntryDict
 from ..pick_of_the_day_ledger_uncommitted_entry import (
@@ -17,6 +17,7 @@ PickOfTheDayLedgerEntry: TypeAlias = Annotated[
         Annotated[PickOfTheDayLedgerSealedEntry, Tag("sealed")]
         | Annotated[PickOfTheDayLedgerOpenedEntry, Tag("opened")]
         | Annotated[PickOfTheDayLedgerUncommittedEntry, Tag("uncommitted")]
+        | Unknown
     ),
     WireDiscriminator("state"),
 ]

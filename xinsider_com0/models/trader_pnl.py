@@ -8,7 +8,7 @@ from .entry import Entry, EntryDict
 from .enums.series_status import SeriesStatusOrStr
 from .monthly import Monthly, MonthlyDict
 from .realized import Realized, RealizedDict
-from .stats1 import Stats1, Stats1Dict
+from .stats_trader_pnl import StatsTraderPnl, StatsTraderPnlDict
 from .view0_xinsider_com_traders_api import View0XinsiderComTradersApi, View0XinsiderComTradersApiDict
 from .year_total import YearTotal, YearTotalDict
 
@@ -51,7 +51,7 @@ class TraderPnl(SdkBaseModel):
     set. cumulative_profit and total_pnl are the running sum of daily_change from the start of the history, so a clipped
     slice keeps the same economic meaning; view.anchor carries the point before the window."""
 
-    stats: Optional[Stats1] = UNSET
+    stats: Optional[StatsTraderPnl] = UNSET
     """Pre-derived period stats. Present unless the request's ``sections`` excluded it. Always the published
     all/90d/30d/7d windows over the full stored history; ``from``/``to`` never recompute them over the request's
     range."""
@@ -77,7 +77,7 @@ class TraderPnlDict(TypedDict):
     series_status: SeriesStatusOrStr
     realized: RealizedDict | None
     entries: NotRequired[list[EntryDict]]
-    stats: NotRequired[Stats1Dict]
+    stats: NotRequired[StatsTraderPnlDict]
     monthly: NotRequired[list[MonthlyDict]]
     year_totals: NotRequired[list[YearTotalDict]]
     drawdown: NotRequired[list[DrawdownDict]]

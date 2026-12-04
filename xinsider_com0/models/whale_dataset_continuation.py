@@ -21,7 +21,7 @@ class WhaleDatasetContinuation(SdkBaseModel):
     """Normalized USD threshold; pass it to the replay query."""
 
     deduplication_identity: str
-    time_window_applies_to_deltas: Literal["False"] = "False"
+    time_window_applies_to_deltas: Literal[False] = False
     delivery: str
 
 
@@ -32,5 +32,5 @@ class WhaleDatasetContinuationDict(TypedDict):
     condition_id: str | None
     min_size: str | None
     deduplication_identity: str
-    time_window_applies_to_deltas: Literal["False"]
+    time_window_applies_to_deltas: Literal[False]
     delivery: str

@@ -11,7 +11,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Route**: `GET /api/v1/events/feed/since`
 - **Auth**: `bearer_auth` OR `oauth2`
 - **Server**: `default`
-- **Signature**: `def get_event_replay_since(*, cursor: str | None = None, limit: int | None = 50, trader: str | None = None, condition_id: str | None = None, min_grade: MinGrade1OrStr | None = None, min_size: MinSize | MinSizeDict | None = None, expand: list[Expand1OrStr] | None = None, expand_query: list[ExpandOrStr] | None = None, x_query_validation: XQueryValidationOrStr | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def get_event_replay_since(*, cursor: str | None = None, limit: int | None = 50, trader: str | None = None, condition_id: str | None = None, min_grade: MinGradeGetEventReplaySinceOrStr | None = None, min_size: MinSize | MinSizeDict | None = None, expand: list[ExpandGetEventReplaySinceOrStr] | None = None, expand_query: list[ExpandOrStr] | None = None, x_query_validation: XQueryValidationOrStr | None = None, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `cursor` — query · `limit` — query · `trader` — query · `condition_id` — query · `min_grade` — query · `min_size` — query · `expand` — query `expand[]` · `expand_query` — query `expand` · `x_query_validation` — header `X-Query-Validation`
 - **Returns (parsed)**: `ApiV1EventsFeedSinceResponse`
 - **Returns (raw)**: `ApiResult[ApiV1EventsFeedSinceResponse, GetEventReplaySinceErrorBody]`
@@ -20,10 +20,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `MinGrade1OrStr` | `xinsider_com0/models/enums/min_grade1.py` |
+| `MinGradeGetEventReplaySinceOrStr` | `xinsider_com0/models/enums/min_grade_get_event_replay_since.py` |
 | `MinSize` | `xinsider_com0/models/unions/min_size.py` |
 | `MinSizeDict` | `xinsider_com0/models/unions/min_size.py` |
-| `Expand1OrStr` | `xinsider_com0/models/enums/expand1.py` |
+| `ExpandGetEventReplaySinceOrStr` | `xinsider_com0/models/enums/expand_get_event_replay_since.py` |
 | `ExpandOrStr` | `xinsider_com0/models/enums/expand.py` |
 | `XQueryValidationOrStr` | `xinsider_com0/models/enums/x_query_validation.py` |
 | `ApiV1EventsFeedSinceResponse` | `xinsider_com0/models/api_v1_events_feed_since_response.py` |

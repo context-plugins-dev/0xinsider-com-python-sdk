@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
-from .enums.status5 import Status5OrStr
+from .enums.status_trader_esports_game_record import StatusTraderEsportsGameRecordOrStr
 
 
 class TraderEsportsGameRecord(SdkBaseModel):
@@ -27,7 +27,7 @@ class TraderEsportsGameRecord(SdkBaseModel):
     win_rate: float | None
     """wins / decided in [0,1], truncated to four decimals. Null when status is not_enough_data."""
 
-    status: Status5OrStr
+    status: StatusTraderEsportsGameRecordOrStr
     """The same rule as the parent record: measured when decided cleared min_decided_for_win_rate, not_enough_data when
     the counts are real but the sample is under the floor. A chip on a market in this game shows this row's rate when it
     is measured and the Esports bucket's otherwise."""
@@ -39,4 +39,4 @@ class TraderEsportsGameRecordDict(TypedDict):
     wins: int
     decided: int
     win_rate: float | None
-    status: Status5OrStr
+    status: StatusTraderEsportsGameRecordOrStr

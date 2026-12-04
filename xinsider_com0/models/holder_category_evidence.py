@@ -4,14 +4,14 @@ from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
 from .category_skill_v2 import CategorySkillV2, CategorySkillV2Dict
-from .enums.status20_xinsider_com_markets_api import Status20XinsiderComMarketsApiOrStr
+from .enums.status_live import StatusLiveOrStr
 
 
 class HolderCategoryEvidence(SdkBaseModel):
     """Current category evidence, independent of the global grade. Pick of the Day stamps only the served display
     roster; frozen entry snapshots remain unchanged."""
 
-    status: Status20XinsiderComMarketsApiOrStr
+    status: StatusLiveOrStr
     canonical_category: Optional[str] = UNSET
     skill: Optional[CategorySkillV2] = UNSET
     """Forward-only category evidence from observed Polymarket taker fills. Status is category eligibility, not a global
@@ -20,6 +20,6 @@ class HolderCategoryEvidence(SdkBaseModel):
 
 
 class HolderCategoryEvidenceDict(TypedDict):
-    status: Status20XinsiderComMarketsApiOrStr
+    status: StatusLiveOrStr
     canonical_category: NotRequired[str]
     skill: NotRequired[CategorySkillV2Dict]

@@ -11,7 +11,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Route**: `GET /api/v1/positions`
 - **Auth**: `bearer_auth` OR `oauth2`
 - **Server**: `default`
-- **Signature**: `def list_positions(*, limit: int | None = 20, cursor: str | None = None, consistency: ConsistencyOrStr | None = Consistency.LIVE, min_size: float | None = 100.0, category: str | None = None, condition_id: str | None = None, wallet: list[str] | None = None, wallet_query: list[str] | None = None, min_grade: MinGradeOrStr | None = None, side: Side2OrStr | None = None, x_query_validation: XQueryValidationOrStr | None = None, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def list_positions(*, limit: int | None = 20, cursor: str | None = None, consistency: ConsistencyOrStr | None = Consistency.LIVE, min_size: float | None = 100.0, category: str | None = None, condition_id: str | None = None, wallet: list[str] | None = None, wallet_query: list[str] | None = None, min_grade: MinGradeOrStr | None = None, side: SideListPositionsOrStr | None = None, x_query_validation: XQueryValidationOrStr | None = None, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `limit` — query · `cursor` — query · `consistency` — query · `min_size` — query · `category` — query · `condition_id` — query · `wallet` — query · `wallet_query` — query `wallet[]` · `min_grade` — query · `side` — query · `x_query_validation` — header `X-Query-Validation` · `if_none_match` — header `If-None-Match`
 - **Returns (parsed)**: `ApiV1PositionsResponse`
 - **Returns (raw)**: `ApiResult[ApiV1PositionsResponse, ListPositionsErrorBody]`
@@ -22,7 +22,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 | --- | --- |
 | `ConsistencyOrStr` | `xinsider_com0/models/enums/consistency.py` |
 | `MinGradeOrStr` | `xinsider_com0/models/enums/min_grade.py` |
-| `Side2OrStr` | `xinsider_com0/models/enums/side2.py` |
+| `SideListPositionsOrStr` | `xinsider_com0/models/enums/side_list_positions.py` |
 | `XQueryValidationOrStr` | `xinsider_com0/models/enums/x_query_validation.py` |
 | `ApiV1PositionsResponse` | `xinsider_com0/models/api_v1_positions_response.py` |
 | `ListPositionsErrorBody` | `xinsider_com0/errors/list_positions_error.py` |

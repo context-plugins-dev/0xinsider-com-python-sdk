@@ -6,7 +6,7 @@ from typing_extensions import TypedDict
 
 from ..core import RFC3339DateTime, SdkBaseModel
 from .enums.source_coverage import SourceCoverageOrStr
-from .enums.status20_xinsider_com_markets_api import Status20XinsiderComMarketsApiOrStr
+from .enums.status_live import StatusLiveOrStr
 
 
 class CategorySkillV2(SdkBaseModel):
@@ -14,7 +14,7 @@ class CategorySkillV2(SdkBaseModel):
     letter grade or a guarantee of positive edge. Scores are probability differences. Unknown and degraded rows withhold
     scores. Coverage is partial; observation counts are not lifetime market counts."""
 
-    status: Status20XinsiderComMarketsApiOrStr
+    status: StatusLiveOrStr
     model_version: str
     taxonomy_version: str | None
     platform: Literal["polymarket"] = "polymarket"
@@ -36,7 +36,7 @@ class CategorySkillV2(SdkBaseModel):
 
 
 class CategorySkillV2Dict(TypedDict):
-    status: Status20XinsiderComMarketsApiOrStr
+    status: StatusLiveOrStr
     model_version: str
     taxonomy_version: str | None
     platform: Literal["polymarket"]

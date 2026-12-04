@@ -33,8 +33,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def create_webhook(body: CreateWebhookRequest | CreateWebhookRequestDict, *, x_query_validation: XQueryValidationOrStr | None = None, idempotency_key: str | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `body`
 - **Params**: `x_query_validation` — header `X-Query-Validation` · `idempotency_key` — header `Idempotency-Key` · `body` — JSON body
-- **Returns (parsed)**: `ApiV1WebhooksResponse1`
-- **Returns (raw)**: `ApiResult[ApiV1WebhooksResponse1, CreateWebhookErrorBody]`
+- **Returns (parsed)**: `ApiV1WebhooksResponseWithoutHasMore`
+- **Returns (raw)**: `ApiResult[ApiV1WebhooksResponseWithoutHasMore, CreateWebhookErrorBody]`
 - **Error**: `CreateWebhookErrorBody` — **Case A (typed)**
 - **Error arms**: `ApiErrorModel` [400, 401, 402, 403, 408, 409, 413, 415, 422, 423, 429, 500, 503] · `RawError` [anything unmapped]
 
@@ -43,7 +43,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 | `CreateWebhookRequest` | `xinsider_com0/models/create_webhook_request.py` |
 | `CreateWebhookRequestDict` | `xinsider_com0/models/create_webhook_request.py` |
 | `XQueryValidationOrStr` | `xinsider_com0/models/enums/x_query_validation.py` |
-| `ApiV1WebhooksResponse1` | `xinsider_com0/models/api_v1_webhooks_response1.py` |
+| `ApiV1WebhooksResponseWithoutHasMore` | `xinsider_com0/models/api_v1_webhooks_response_without_has_more.py` |
 | `CreateWebhookErrorBody` | `xinsider_com0/errors/create_webhook_error.py` |
 | `ApiErrorModel` | `xinsider_com0/models/api_error_model.py` |
 
@@ -77,15 +77,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def delete_webhook(id_: int, *, x_query_validation: XQueryValidationOrStr | None = None, idempotency_key: str | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `id_`
 - **Params**: `id_` — path `id` · `x_query_validation` — header `X-Query-Validation` · `idempotency_key` — header `Idempotency-Key`
-- **Returns (parsed)**: `ApiV1WebhooksResponse1`
-- **Returns (raw)**: `ApiResult[ApiV1WebhooksResponse1, DeleteWebhookErrorBody]`
+- **Returns (parsed)**: `ApiV1WebhooksResponseWithoutHasMore`
+- **Returns (raw)**: `ApiResult[ApiV1WebhooksResponseWithoutHasMore, DeleteWebhookErrorBody]`
 - **Error**: `DeleteWebhookErrorBody` — **Case A (typed)**
 - **Error arms**: `ApiErrorModel` [401, 402, 403, 404, 408, 409, 422, 423, 429, 500, 503] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `XQueryValidationOrStr` | `xinsider_com0/models/enums/x_query_validation.py` |
-| `ApiV1WebhooksResponse1` | `xinsider_com0/models/api_v1_webhooks_response1.py` |
+| `ApiV1WebhooksResponseWithoutHasMore` | `xinsider_com0/models/api_v1_webhooks_response_without_has_more.py` |
 | `DeleteWebhookErrorBody` | `xinsider_com0/errors/delete_webhook_error.py` |
 | `ApiErrorModel` | `xinsider_com0/models/api_error_model.py` |
 
@@ -97,15 +97,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_webhook(id_: int, *, x_query_validation: XQueryValidationOrStr | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `id_`
 - **Params**: `id_` — path `id` · `x_query_validation` — header `X-Query-Validation`
-- **Returns (parsed)**: `ApiV1WebhooksResponse1`
-- **Returns (raw)**: `ApiResult[ApiV1WebhooksResponse1, GetWebhookErrorBody]`
+- **Returns (parsed)**: `ApiV1WebhooksResponseWithoutHasMore`
+- **Returns (raw)**: `ApiResult[ApiV1WebhooksResponseWithoutHasMore, GetWebhookErrorBody]`
 - **Error**: `GetWebhookErrorBody` — **Case A (typed)**
 - **Error arms**: `ApiErrorModel` [401, 402, 403, 404, 408, 423, 429, 500, 503] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `XQueryValidationOrStr` | `xinsider_com0/models/enums/x_query_validation.py` |
-| `ApiV1WebhooksResponse1` | `xinsider_com0/models/api_v1_webhooks_response1.py` |
+| `ApiV1WebhooksResponseWithoutHasMore` | `xinsider_com0/models/api_v1_webhooks_response_without_has_more.py` |
 | `GetWebhookErrorBody` | `xinsider_com0/errors/get_webhook_error.py` |
 | `ApiErrorModel` | `xinsider_com0/models/api_error_model.py` |
 
@@ -273,8 +273,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def update_webhook(id_: int, body: UpdateWebhookRequest | UpdateWebhookRequestDict, *, x_query_validation: XQueryValidationOrStr | None = None, idempotency_key: str | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `id_`, `body`
 - **Params**: `id_` — path `id` · `x_query_validation` — header `X-Query-Validation` · `idempotency_key` — header `Idempotency-Key` · `body` — JSON body
-- **Returns (parsed)**: `ApiV1WebhooksResponse1`
-- **Returns (raw)**: `ApiResult[ApiV1WebhooksResponse1, UpdateWebhookErrorBody]`
+- **Returns (parsed)**: `ApiV1WebhooksResponseWithoutHasMore`
+- **Returns (raw)**: `ApiResult[ApiV1WebhooksResponseWithoutHasMore, UpdateWebhookErrorBody]`
 - **Error**: `UpdateWebhookErrorBody` — **Case A (typed)**
 - **Error arms**: `ApiErrorModel` [400, 401, 402, 403, 404, 408, 409, 413, 415, 422, 423, 429, 500, 503] · `RawError` [anything unmapped]
 
@@ -283,7 +283,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 | `UpdateWebhookRequest` | `xinsider_com0/models/update_webhook_request.py` |
 | `UpdateWebhookRequestDict` | `xinsider_com0/models/update_webhook_request.py` |
 | `XQueryValidationOrStr` | `xinsider_com0/models/enums/x_query_validation.py` |
-| `ApiV1WebhooksResponse1` | `xinsider_com0/models/api_v1_webhooks_response1.py` |
+| `ApiV1WebhooksResponseWithoutHasMore` | `xinsider_com0/models/api_v1_webhooks_response_without_has_more.py` |
 | `UpdateWebhookErrorBody` | `xinsider_com0/errors/update_webhook_error.py` |
 | `ApiErrorModel` | `xinsider_com0/models/api_error_model.py` |
 

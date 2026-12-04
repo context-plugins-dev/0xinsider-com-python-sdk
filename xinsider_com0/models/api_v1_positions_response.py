@@ -6,7 +6,10 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .data_quality1 import DataQuality1, DataQuality1Dict
+from .data_quality_api_v1_positions_response import (
+    DataQualityApiV1PositionsResponse,
+    DataQualityApiV1PositionsResponseDict,
+)
 from .position import Position, PositionDict
 from .response_meta import ResponseMeta, ResponseMetaDict
 from .snapshot import Snapshot, SnapshotDict
@@ -15,7 +18,7 @@ from .snapshot import Snapshot, SnapshotDict
 class ApiV1PositionsResponse(SdkBaseModel):
     object_: Literal["list"] = Field(default="list", alias="object")
     data: list[Position]
-    data_quality: DataQuality1
+    data_quality: DataQualityApiV1PositionsResponse
     """Writer-backed age and coverage for this page; it is part of the representation and the ETag, while transport
     cache facts remain in meta."""
 
@@ -34,7 +37,7 @@ class ApiV1PositionsResponse(SdkBaseModel):
 class ApiV1PositionsResponseDict(TypedDict):
     object_: Literal["list"]
     data: list[PositionDict]
-    data_quality: DataQuality1Dict
+    data_quality: DataQualityApiV1PositionsResponseDict
     has_more: bool
     next_cursor: NotRequired[str]
     total: NotRequired[int]

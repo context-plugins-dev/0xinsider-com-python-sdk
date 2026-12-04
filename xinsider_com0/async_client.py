@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from collections.abc import Sequence
+import os
+from collections.abc import Awaitable, Callable, Sequence
 from functools import cached_property
 from types import TracebackType
 
@@ -35,6 +36,7 @@ from .core import (
     AsyncAuthorizationCodeCredentials,
     AsyncAuthorizationCodeCredentialsOrDict,
     AsyncAuthorizationCodeTokenSource,
+    AsyncBearerAuthScheme,
     AsyncHttpClient,
     AsyncHttpx2Client,
     AsyncOAuth2RefreshableScheme,
@@ -42,14 +44,12 @@ from .core import (
     AsyncRefreshableTokenSource,
     AsyncSdkHook,
     AsyncSdkHooksDict,
-    BearerAuthScheme,
     LoggingOptionsOrDict,
     RetryOptionsOrDict,
+    UnconfiguredAuthScheme,
     client_secret_basic,
-    no_auth,
     param,
 )
-from .server.environment import Environment
 from .server.server_config import ServerConfigOrDict
 
 
@@ -57,23 +57,18 @@ class AsyncXinsiderCom0Client(BaseXinsiderCom0Client[AsyncRawClient]):
     def __init__(
         self,
         *,
-        environment: Environment = "production",
-        timeout: float = DEFAULT_TIMEOUT,
         server_config: ServerConfigOrDict | None = None,
+        timeout: float = DEFAULT_TIMEOUT,
         retry_options: int | RetryOptionsOrDict | None = None,
         logging_options: LoggingOptionsOrDict | None = None,
         hooks: Sequence[AsyncSdkHook] | AsyncSdkHooksDict | None = None,
         custom_async_http_client: AsyncHttpClient | None = None,
-        bearer_auth: str | None = None,
+        bearer_auth: str | Callable[[], Awaitable[str]] | None = None,
         oauth2: AsyncAuthorizationCodeCredentialsOrDict[Oauth2Scope] | None = None,
         oauth2_token_source: AsyncRefreshableTokenSource[AsyncAuthorizationCodeCredentials[Oauth2Scope]] | None = None,
     ) -> None:
         super().__init__(
-            environment=environment,
-            timeout=timeout,
-            server_config=server_config,
-            retry_options=retry_options,
-            logging_options=logging_options,
+            server_config=server_config, timeout=timeout, retry_options=retry_options, logging_options=logging_options
         )
         self._raw_client = AsyncRawClient(
             http_client=(
@@ -91,11 +86,17 @@ class AsyncXinsiderCom0Client(BaseXinsiderCom0Client[AsyncRawClient]):
                 param[str]("X-APIMatic-Runtime", PYTHON_RUNTIME),
             ],
         )
+        if bearer_auth is None:
+            bearer_auth = os.environ.get("XINSIDER_COM0_BEARER_AUTH", "").strip() or None
         self._auth = AsyncAuthSchemes(
-            bearer_auth=BearerAuthScheme(bearer_auth) if bearer_auth is not None else no_auth,
+            bearer_auth=(
+                AsyncBearerAuthScheme(bearer_auth) if bearer_auth is not None else UnconfiguredAuthScheme("bearer_auth")
+            ),
             oauth2=(
                 AsyncOAuth2RefreshableScheme(
-                    credentials=AsyncAuthorizationCodeCredentials[Oauth2Scope].coerce(oauth2),
+                    credentials=AsyncAuthorizationCodeCredentials[Oauth2Scope].coerce(
+                        oauth2, default_scopes=["read", "webhooks", "export", "usage"]
+                    ),
                     source=(
                         oauth2_token_source
                         if oauth2_token_source is not None
@@ -109,7 +110,7 @@ class AsyncXinsiderCom0Client(BaseXinsiderCom0Client[AsyncRawClient]):
                     ),
                 )
                 if oauth2 is not None
-                else no_auth
+                else UnconfiguredAuthScheme("oauth2")
             ),
         )
 

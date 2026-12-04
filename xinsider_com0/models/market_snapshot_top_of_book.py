@@ -3,11 +3,11 @@ from __future__ import annotations
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .enums.status11 import Status11OrStr
+from .enums.status_market_snapshot_top_of_book import StatusMarketSnapshotTopOfBookOrStr
 
 
 class MarketSnapshotTopOfBook(SdkBaseModel):
-    status: Status11OrStr
+    status: StatusMarketSnapshotTopOfBookOrStr
     source: str
     best_bid: Optional[float] = UNSET
     best_ask: Optional[float] = UNSET
@@ -18,7 +18,7 @@ class MarketSnapshotTopOfBook(SdkBaseModel):
 
 
 class MarketSnapshotTopOfBookDict(TypedDict):
-    status: Status11OrStr
+    status: StatusMarketSnapshotTopOfBookOrStr
     source: str
     best_bid: NotRequired[float]
     best_ask: NotRequired[float]

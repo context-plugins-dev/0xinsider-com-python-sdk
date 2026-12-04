@@ -3,12 +3,12 @@ from __future__ import annotations
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .enums.status12 import Status12OrStr
+from .enums.status_sports import StatusSportsOrStr
 from .live_score import LiveScore, LiveScoreDict
 
 
 class Sports(SdkBaseModel):
-    status: Status12OrStr
+    status: StatusSportsOrStr
     source: str
     live_match_key: Optional[str] = UNSET
     live_league_key: Optional[str] = UNSET
@@ -25,7 +25,7 @@ class Sports(SdkBaseModel):
 
 
 class SportsDict(TypedDict):
-    status: Status12OrStr
+    status: StatusSportsOrStr
     source: str
     live_match_key: NotRequired[str]
     live_league_key: NotRequired[str]

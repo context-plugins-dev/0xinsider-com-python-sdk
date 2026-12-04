@@ -4,32 +4,50 @@ from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
 from .trust_metadata import TrustMetadata, TrustMetadataDict
-from .trust_metadata1 import TrustMetadata1, TrustMetadata1Dict
-from .trust_metadata2 import TrustMetadata2, TrustMetadata2Dict
-from .trust_metadata3 import TrustMetadata3, TrustMetadata3Dict
-from .trust_metadata5 import TrustMetadata5, TrustMetadata5Dict
-from .trust_metadata6 import TrustMetadata6, TrustMetadata6Dict
-from .trust_metadata7 import TrustMetadata7, TrustMetadata7Dict
-from .trust_metadata8 import TrustMetadata8, TrustMetadata8Dict
-from .trust_metadata9 import TrustMetadata9, TrustMetadata9Dict
+from .trust_metadata_trader_trust import TrustMetadataTraderTrust, TrustMetadataTraderTrustDict
+from .trust_metadata_trader_trust_variant_fgmfgx import (
+    TrustMetadataTraderTrustVariantFgmfgx,
+    TrustMetadataTraderTrustVariantFgmfgxDict,
+)
+from .trust_metadata_trader_trust_variant_hlytew import (
+    TrustMetadataTraderTrustVariantHlytew,
+    TrustMetadataTraderTrustVariantHlytewDict,
+)
+from .trust_metadata_trader_trust_variant_nmifkl import (
+    TrustMetadataTraderTrustVariantNmifkl,
+    TrustMetadataTraderTrustVariantNmifklDict,
+)
+from .trust_metadata_trader_trust_variant_qvrawz import (
+    TrustMetadataTraderTrustVariantQvrawz,
+    TrustMetadataTraderTrustVariantQvrawzDict,
+)
+from .trust_metadata_trader_trust_variant_retkza import (
+    TrustMetadataTraderTrustVariantRetkza,
+    TrustMetadataTraderTrustVariantRetkzaDict,
+)
+from .trust_metadata_trader_trust_variant_ykhbuc import (
+    TrustMetadataTraderTrustVariantYkhbuc,
+    TrustMetadataTraderTrustVariantYkhbucDict,
+)
+from .trust_metadata_variant_oybern import TrustMetadataVariantOybern, TrustMetadataVariantOybernDict
 
 
 class TraderTrust(SdkBaseModel):
     """Field-level trust metadata returned only when GET /api/v1/trader/{address} includes expand=trust."""
 
-    total_pnl: TrustMetadata9
+    total_pnl: TrustMetadataTraderTrustVariantNmifkl
     """Since 2026-10-27 always not_computed: pnl.total is retired and never sent (#29830). The key stays so the object
     keeps its shape."""
 
-    realized_pnl: TrustMetadata1
+    realized_pnl: TrustMetadataTraderTrust
     """Since 2026-10-27 always not_computed: pnl.realized and pnl.exact are retired and never sent (#29830). The key
     stays so the object keeps its shape."""
 
-    net_total_pnl: TrustMetadata2
+    net_total_pnl: TrustMetadataVariantOybern
     """Since 2026-10-27 always not_computed: pnl.net_total is retired and never sent (#29830). The key stays so the
     object keeps its shape."""
 
-    pnl_correction: Optional[TrustMetadata3] = UNSET
+    pnl_correction: Optional[TrustMetadataTraderTrustVariantYkhbuc] = UNSET
     """Deprecated since 2026-10-27 and never sent: it was present only with pnl.correction, which is retired
     (#29830)."""
 
@@ -38,21 +56,21 @@ class TraderTrust(SdkBaseModel):
     partial, computed, or provider-unavailable. Unavailable provider values must be represented with explicit metadata
     instead of fabricated zeros or empty arrays."""
 
-    markets_traded: TrustMetadata5
+    markets_traded: TrustMetadataTraderTrustVariantRetkza
     """Computed, owned by trader_product_scope_records (markets) and dated by the record's computed_at, since 2026-10-27
     (#29830). For a wallet that traded no sports or esports market, which never gets a record, owned by traders
     (last_synced), the completed sync that found none, and dated by it, since 2026-10-29 (#30589, #30657; owned by
     traders (markets_traded) until #30657)."""
 
-    win_rate: TrustMetadata6
+    win_rate: TrustMetadataTraderTrustVariantHlytew
     """Computed, owned by trader_product_scope_records (win_rate) and dated by the record's computed_at, since
     2026-10-27 (#29830)."""
 
-    daily_win_rate: TrustMetadata7
+    daily_win_rate: TrustMetadataTraderTrustVariantQvrawz
     """Since 2026-10-27 always not_computed: stats.daily_win_rate is retired and never sent (#29830). The key stays so
     the object keeps its shape."""
 
-    total_volume: TrustMetadata8
+    total_volume: TrustMetadataTraderTrustVariantFgmfgx
     """Computed, owned by trader_trade_daily_rollups (in_scope_volume_total) and dated by traders.last_synced, since
     2026-10-27 (#29830)."""
 
@@ -128,15 +146,15 @@ class TraderTrust(SdkBaseModel):
 
 
 class TraderTrustDict(TypedDict):
-    total_pnl: TrustMetadata9Dict
-    realized_pnl: TrustMetadata1Dict
-    net_total_pnl: TrustMetadata2Dict
-    pnl_correction: NotRequired[TrustMetadata3Dict]
+    total_pnl: TrustMetadataTraderTrustVariantNmifklDict
+    realized_pnl: TrustMetadataTraderTrustDict
+    net_total_pnl: TrustMetadataVariantOybernDict
+    pnl_correction: NotRequired[TrustMetadataTraderTrustVariantYkhbucDict]
     unrealized_pnl: TrustMetadataDict
-    markets_traded: TrustMetadata5Dict
-    win_rate: TrustMetadata6Dict
-    daily_win_rate: TrustMetadata7Dict
-    total_volume: TrustMetadata8Dict
+    markets_traded: TrustMetadataTraderTrustVariantRetkzaDict
+    win_rate: TrustMetadataTraderTrustVariantHlytewDict
+    daily_win_rate: TrustMetadataTraderTrustVariantQvrawzDict
+    total_volume: TrustMetadataTraderTrustVariantFgmfgxDict
     grade: TrustMetadataDict
     score: TrustMetadataDict
     forecast_score: TrustMetadataDict

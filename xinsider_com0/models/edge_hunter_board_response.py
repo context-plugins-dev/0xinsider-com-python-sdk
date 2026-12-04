@@ -7,7 +7,7 @@ from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
 from .edge_hunter_board import EdgeHunterBoard, EdgeHunterBoardDict
-from .edge_hunter_selection1 import EdgeHunterSelection1, EdgeHunterSelection1Dict
+from .edge_hunter_selection_variant_kmgtju import EdgeHunterSelectionVariantKmgtju, EdgeHunterSelectionVariantKmgtjuDict
 from .response_meta import ResponseMeta, ResponseMetaDict
 
 
@@ -19,7 +19,7 @@ class EdgeHunterBoardResponse(SdkBaseModel):
     or ETag. Rows add frozen market_context discovery metadata."""
 
     meta: ResponseMeta
-    selection: Optional[EdgeHunterSelection1] = UNSET
+    selection: Optional[EdgeHunterSelectionVariantKmgtju] = UNSET
     """Normalized axes requested with a selector or category; omitted on an unselected default read."""
 
 
@@ -27,4 +27,4 @@ class EdgeHunterBoardResponseDict(TypedDict):
     object_: Literal["edge_hunter"]
     data: EdgeHunterBoardDict
     meta: ResponseMetaDict
-    selection: NotRequired[EdgeHunterSelection1Dict]
+    selection: NotRequired[EdgeHunterSelectionVariantKmgtjuDict]

@@ -6,7 +6,7 @@ from pydantic import ConfigDict
 from typing_extensions import TypedDict
 
 from ..core import RFC3339DateTime, SdkBaseModel
-from .enums.tour1 import Tour1OrStr
+from .enums.tour_tennis_ranking import TourTennisRankingOrStr
 
 
 class TennisRanking(SdkBaseModel):
@@ -18,7 +18,7 @@ class TennisRanking(SdkBaseModel):
     rank: int
     """Provider-reported singles rank."""
 
-    tour: Tour1OrStr
+    tour: TourTennisRankingOrStr
     """The player ranking tour."""
 
     source: Literal["api_tennis"] = "api_tennis"
@@ -34,7 +34,7 @@ class TennisRanking(SdkBaseModel):
 
 class TennisRankingDict(TypedDict):
     rank: int
-    tour: Tour1OrStr
+    tour: TourTennisRankingOrStr
     source: Literal["api_tennis"]
     observed_at: RFC3339DateTime
     expires_at: RFC3339DateTime

@@ -6,8 +6,10 @@ from typing_extensions import TypedDict
 
 from ..core import Date, RFC3339DateTime, SdkBaseModel
 from .enums.commitment_version import CommitmentVersionOrInt
-from .enums.outcome3 import Outcome3OrStr
-from .enums.withdrawal_reason1 import WithdrawalReason1OrStr
+from .enums.outcome_pick_of_the_day_ledger_opened_entry import OutcomePickOfTheDayLedgerOpenedEntryOrStr
+from .enums.withdrawal_reason_pick_of_the_day_ledger_opened_entry import (
+    WithdrawalReasonPickOfTheDayLedgerOpenedEntryOrStr,
+)
 from .unions.pick_of_the_day_commitment_payload import PickOfTheDayCommitmentPayload, PickOfTheDayCommitmentPayloadDict
 
 
@@ -51,10 +53,10 @@ class PickOfTheDayLedgerOpenedEntry(SdkBaseModel):
     """Select using the entry commitment_version, never implicit payload shape. All historic v1 hashes remain
     unchanged."""
 
-    outcome: Outcome3OrStr
+    outcome: OutcomePickOfTheDayLedgerOpenedEntryOrStr
     """How the pick settled. Never pending: a pending pick is a sealed entry."""
 
-    withdrawal_reason: WithdrawalReason1OrStr | None
+    withdrawal_reason: WithdrawalReasonPickOfTheDayLedgerOpenedEntryOrStr | None
     """Why the site withdrew this pick from its track record, or null when the pick counts. provider_game_cancelled:
     Polymarket marked the game Cancelled while the pick was pending. published_after_kickoff: the pick was published at
     or after its game started, including a suspended match that resumed later, so it was never a pre-game pick; this can
@@ -102,8 +104,8 @@ class PickOfTheDayLedgerOpenedEntryDict(TypedDict):
     resolved_at: RFC3339DateTime | None
     kickoff: RFC3339DateTime
     payload: PickOfTheDayCommitmentPayloadDict
-    outcome: Outcome3OrStr
-    withdrawal_reason: WithdrawalReason1OrStr | None
+    outcome: OutcomePickOfTheDayLedgerOpenedEntryOrStr
+    withdrawal_reason: WithdrawalReasonPickOfTheDayLedgerOpenedEntryOrStr | None
     matchup: str
     category: str
     permalink: str

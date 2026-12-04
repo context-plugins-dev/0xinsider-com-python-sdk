@@ -3,15 +3,9 @@ from __future__ import annotations
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .pnl_correction20_xinsider_com_traders_api import (
-    PnlCorrection20XinsiderComTradersApi,
-    PnlCorrection20XinsiderComTradersApiDict,
-)
-from .trader_pnl_exact1 import TraderPnlExact1, TraderPnlExact1Dict
-from .trader_pnl_in_scope10_xinsider_com_traders_api import (
-    TraderPnlInScope10XinsiderComTradersApi,
-    TraderPnlInScope10XinsiderComTradersApiDict,
-)
+from .pnl_correction_pnl import PnlCorrectionPnl, PnlCorrectionPnlDict
+from .trader_pnl_exact_pnl import TraderPnlExactPnl, TraderPnlExactPnlDict
+from .trader_pnl_in_scope_pnl import TraderPnlInScopePnl, TraderPnlInScopePnlDict
 
 
 class Pnl(SdkBaseModel):
@@ -24,7 +18,7 @@ class Pnl(SdkBaseModel):
     """Deprecated since 2026-10-27 and never sent. It was Polymarket's net total P&L over every Polymarket market of the
     wallet, and wallet figures cover sports and esports markets only (#29830). Read pnl.in_scope.realized_pnl."""
 
-    correction: Optional[PnlCorrection20XinsiderComTradersApi] = UNSET
+    correction: Optional[PnlCorrectionPnl] = UNSET
     """Deprecated since 2026-10-27 and never sent. It was the neg-risk conversion correction to the wallet-wide
     pnl.net_total and pnl.realized (#29830). Its sports and esports part is inside pnl.in_scope.realized_pnl."""
 
@@ -45,11 +39,11 @@ class Pnl(SdkBaseModel):
     Polymarket market. A wallet with no sports or esports market can still carry older markets of other categories until
     they are deleted."""
 
-    exact: Optional[TraderPnlExact1] = UNSET
+    exact: Optional[TraderPnlExactPnl] = UNSET
     """Deprecated since 2026-10-27 and never sent: its one member was the lossless counterpart of the retired
     pnl.realized (#29830)."""
 
-    in_scope: Optional[TraderPnlInScope10XinsiderComTradersApi] = UNSET
+    in_scope: Optional[TraderPnlInScopePnl] = UNSET
     """Additive (#27311): the wallet's sports and esports record, the figure the 0xinsider profile headlines, dated by
     the sports_record data_quality group. Omitted until 0xinsider has computed the wallet's record; absent means not
     computed yet, never zero. Also omitted for a wallet that traded no sports or esports market, which never gets a
@@ -63,9 +57,9 @@ class Pnl(SdkBaseModel):
 class PnlDict(TypedDict):
     total: NotRequired[float]
     net_total: NotRequired[float]
-    correction: NotRequired[PnlCorrection20XinsiderComTradersApiDict]
+    correction: NotRequired[PnlCorrectionPnlDict]
     correction_pending: NotRequired[bool]
     realized: NotRequired[float]
     unrealized: NotRequired[float]
-    exact: NotRequired[TraderPnlExact1Dict]
-    in_scope: NotRequired[TraderPnlInScope10XinsiderComTradersApiDict]
+    exact: NotRequired[TraderPnlExactPnlDict]
+    in_scope: NotRequired[TraderPnlInScopePnlDict]

@@ -52,7 +52,6 @@ client = XinsiderCom0Client(
     oauth2=AuthorizationCodeCredentials[Oauth2Scope](
         client_id="YOUR_CLIENT_ID", redirect_uri="YOUR_REDIRECT_URI", prompt_for_authorization_code=prompt
     ),
-    environment="production",
 )
 
 # TODO: call endpoints here -- see api-reference.md
@@ -89,7 +88,6 @@ async def main() -> None:
         oauth2=AsyncAuthorizationCodeCredentials[Oauth2Scope](
             client_id="YOUR_CLIENT_ID", redirect_uri="YOUR_REDIRECT_URI", prompt_for_authorization_code=prompt
         ),
-        environment="production",
     )
     # TODO: call endpoints here, awaiting each -- see api-reference.md
     await client.aclose()
@@ -115,6 +113,16 @@ Three generated references cover the SDK; each answers a different question:
 | **[Webhook Reference](webhook-reference.md)** | Receiving the webhooks the API sends, with a sample. |
 
 Both API references carry every one of the 94 operations, with a sync and an async sample and a parameter table each.
+
+## Authentication
+
+Pass one keyword argument per security scheme the API declares, as the [Quick Start](#quick-start) samples do.
+
+- **A function instead of a value.** `bearer_auth` also takes a function, called on every request. On `AsyncXinsiderCom0Client` it is an `async def`. It must return the credential: one that returns `None` raises `AuthSchemeError` before anything is sent, and so does an empty token or key, whether returned or passed directly.
+- **A missing credential.** A client builds with any subset of the credentials. Calling an operation whose credential is unset raises `AuthSchemeError` before anything is sent, naming the keyword to pass.
+- **From the environment.** A keyword left unset is read from the environment when the client is built: `bearer_auth` from `XINSIDER_COM0_BEARER_AUTH`. A blank variable counts as unset, and a value passed in code always wins. The authorization-code grant reads none: its prompt is a function.
+- **OAuth 2.0.** The SDK requests a token on first use and caches it until it expires; a `401` to a token the SDK issued gets a new token and one re-send. The authorization-code grant renews its token with the refresh token the server issues, without the browser prompt; where the server issues none, or refuses the refresh, the prompt runs again.
+- **Your own token source.** Pass an object with `fetch(credentials, scopes)` returning an `OAuthToken` (from `xinsider_com0.core`) as the scheme's `*_token_source` argument, beside its credentials; the SDK still caches the token. On the async client `fetch` is an `async def`. A password or authorization-code source also has `refresh(credentials, refresh_token)` and returns `OAuthTokenRefreshable`.
 
 ## SDK map
 

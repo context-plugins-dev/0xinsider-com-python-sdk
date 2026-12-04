@@ -6,12 +6,12 @@ from ..core import UNSET, Optional, RFC3339DateTime, SdkBaseModel
 from .artifact import Artifact, ArtifactDict
 from .enums.format import FormatOrStr
 from .enums.next_action import NextActionOrStr
-from .enums.status120_xinsider_com_traders_api import Status120XinsiderComTradersApiOrStr
+from .enums.status_data import StatusDataOrStr
 
 
 class Data0XinsiderComTradersApi(SdkBaseModel):
     job_id: int
-    status: Status120XinsiderComTradersApiOrStr
+    status: StatusDataOrStr
     """queued: waiting for a worker. A running job reads queued again, with error saying why, when its worker restarts
     for a deploy (the next worker claims it within seconds) or stops without handing it back (requeued within a minute
     of its 30-minute lease lapsing); it starts again from the beginning. running: the worker is streaming rows.
@@ -89,7 +89,7 @@ class Data0XinsiderComTradersApi(SdkBaseModel):
 
 class Data0XinsiderComTradersApiDict(TypedDict):
     job_id: int
-    status: Status120XinsiderComTradersApiOrStr
+    status: StatusDataOrStr
     format: FormatOrStr
     total_trades: int | None
     processed_trades: int | None

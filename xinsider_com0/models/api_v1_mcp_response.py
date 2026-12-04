@@ -12,12 +12,12 @@ from .unions.id import Id, IdDict
 class ApiV1McpResponse(SdkBaseModel):
     jsonrpc: Literal["2.0"] = "2.0"
     id: Id | None
-    result: Optional[Any] = UNSET
+    result: Optional[dict[str, Any]] = UNSET
     error: Optional[Error0XinsiderComMcpApi] = UNSET
 
 
 class ApiV1McpResponseDict(TypedDict):
     jsonrpc: Literal["2.0"]
     id: IdDict | None
-    result: NotRequired[Any]
+    result: NotRequired[dict[str, Any]]
     error: NotRequired[Error0XinsiderComMcpApiDict]

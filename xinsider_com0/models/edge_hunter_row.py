@@ -9,7 +9,7 @@ from .edge_hunter_market_context import EdgeHunterMarketContext, EdgeHunterMarke
 from .edge_hunter_outcome import EdgeHunterOutcome, EdgeHunterOutcomeDict
 from .edge_hunter_participant import EdgeHunterParticipant, EdgeHunterParticipantDict
 from .edge_hunter_signal import EdgeHunterSignal, EdgeHunterSignalDict
-from .enums.category1 import Category1OrStr
+from .enums.category_edge_hunter_row import CategoryEdgeHunterRowOrStr
 
 
 class EdgeHunterRow(SdkBaseModel):
@@ -18,11 +18,11 @@ class EdgeHunterRow(SdkBaseModel):
 
     rank: int
     state: Literal["full"] = "full"
-    free: Literal["False"] = "False"
+    free: Literal[False] = False
     condition_id: str
     event_slug: str | None
     title: str | None
-    category: Category1OrStr | None
+    category: CategoryEdgeHunterRowOrStr | None
     raw_category: str | None
     game_start_time: RFC3339DateTime | None
     volume: float | None
@@ -40,11 +40,11 @@ class EdgeHunterRow(SdkBaseModel):
 class EdgeHunterRowDict(TypedDict):
     rank: int
     state: Literal["full"]
-    free: Literal["False"]
+    free: Literal[False]
     condition_id: str
     event_slug: str | None
     title: str | None
-    category: Category1OrStr | None
+    category: CategoryEdgeHunterRowOrStr | None
     raw_category: str | None
     game_start_time: RFC3339DateTime | None
     volume: float | None

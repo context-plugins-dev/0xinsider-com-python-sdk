@@ -3,11 +3,8 @@ from __future__ import annotations
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, RFC3339DateTime, SdkBaseModel
-from .data_quality_group0_xinsider_com_traders_api import (
-    DataQualityGroup0XinsiderComTradersApi,
-    DataQualityGroup0XinsiderComTradersApiDict,
-)
-from .enums.status10_xinsider_com_traders_api import Status10XinsiderComTradersApiOrStr
+from .data_quality_group import DataQualityGroup, DataQualityGroupDict
+from .enums.status_data_quality import StatusDataQualityOrStr
 
 
 class DataQuality0XinsiderComTradersApi(SdkBaseModel):
@@ -17,19 +14,19 @@ class DataQuality0XinsiderComTradersApi(SdkBaseModel):
     meta.cached and meta.cache_age_s stay the only transport-time facts and neither makes this block newer. The
     per-field audit object is still available through expand=trust; this is the default summary of the same question."""
 
-    status: Status10XinsiderComTradersApiOrStr
+    status: StatusDataQualityOrStr
     """fresh when every group is fresh, unavailable when every group is unavailable, and partial in every other case."""
 
     as_of: Optional[RFC3339DateTime] = UNSET
     """The oldest as_of among the groups that carry one: the age of the weakest clock this body rests on. Omitted when
     no group carries a clock."""
 
-    field_groups: list[DataQualityGroup0XinsiderComTradersApi]
+    field_groups: list[DataQualityGroup]
     """One entry per field group. Entries may be added in later releases, so match on group rather than on position or
     length."""
 
 
 class DataQuality0XinsiderComTradersApiDict(TypedDict):
-    status: Status10XinsiderComTradersApiOrStr
+    status: StatusDataQualityOrStr
     as_of: NotRequired[RFC3339DateTime]
-    field_groups: list[DataQualityGroup0XinsiderComTradersApiDict]
+    field_groups: list[DataQualityGroupDict]

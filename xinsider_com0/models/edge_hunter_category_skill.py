@@ -6,14 +6,14 @@ from typing_extensions import TypedDict
 
 from ..core import RFC3339DateTime, SdkBaseModel
 from .enums.source_coverage import SourceCoverageOrStr
-from .enums.status20_xinsider_com_markets_api import Status20XinsiderComMarketsApiOrStr
+from .enums.status_live import StatusLiveOrStr
 
 
 class EdgeHunterCategorySkill(SdkBaseModel):
     """Category evidence over the full uncapped piled-side S/A/B holder allocation. It never changes signal membership,
     ordering, routing, or sizing."""
 
-    status: Status20XinsiderComMarketsApiOrStr
+    status: StatusLiveOrStr
     model_version: str
     taxonomy_version: str | None
     platform: Literal["polymarket"] = "polymarket"
@@ -36,7 +36,7 @@ class EdgeHunterCategorySkill(SdkBaseModel):
 
 
 class EdgeHunterCategorySkillDict(TypedDict):
-    status: Status20XinsiderComMarketsApiOrStr
+    status: StatusLiveOrStr
     model_version: str
     taxonomy_version: str | None
     platform: Literal["polymarket"]

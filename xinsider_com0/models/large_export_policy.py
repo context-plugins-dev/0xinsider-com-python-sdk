@@ -15,15 +15,15 @@ class LargeExportPolicy(SdkBaseModel):
     """Programmatic API-key-gated export routes (submit/status/download/cancel) and supported formats (json, ndjson,
     csv)."""
 
-    direct_streaming: Any
-    async_job: Any
-    rate_limit: Any
+    direct_streaming: dict[str, Any]
+    async_job: dict[str, Any]
+    rate_limit: dict[str, Any]
 
 
 class LargeExportPolicyDict(TypedDict):
     mode: Literal["v1_async_export"]
     current_internal_route: str
     v1_async: V1AsyncDict
-    direct_streaming: Any
-    async_job: Any
-    rate_limit: Any
+    direct_streaming: dict[str, Any]
+    async_job: dict[str, Any]
+    rate_limit: dict[str, Any]

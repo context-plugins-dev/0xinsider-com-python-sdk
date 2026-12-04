@@ -18,7 +18,7 @@ from ..core import (
 from ..errors.get_insider_radar_flag_error import GetInsiderRadarFlagErrorBody, get_insider_radar_flag_error_mapper
 from ..errors.list_insider_radar_error import ListInsiderRadarErrorBody, list_insider_radar_error_mapper
 from ..models.api_v1_insider_radar_response import ApiV1InsiderRadarResponse
-from ..models.api_v1_insider_radar_response1 import ApiV1InsiderRadarResponse1
+from ..models.api_v1_insider_radar_response_get_insider_radar_flag import ApiV1InsiderRadarResponseGetInsiderRadarFlag
 from ..models.enums.mode import Mode, ModeOrStr
 from ..models.enums.severity import SeverityOrStr
 from ..models.enums.x_query_validation import XQueryValidationOrStr
@@ -36,7 +36,7 @@ class InsiderRadar:
         x_query_validation: XQueryValidationOrStr | None = None,
         if_none_match: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiV1InsiderRadarResponse1:
+    ) -> ApiV1InsiderRadarResponseGetInsiderRadarFlag:
         """Deprecated alias of GET /api/v1/suspicious-trades/{id} (2026-09-23), kept live until its sunset on 2027-02-01
         (#29351); responses carry Deprecation, Sunset and a Link rel="successor-version" to it, and from that date the
         path answers 410 Gone with error.code endpoint_retired. The envelope keeps object: radar_flag, so an integration
@@ -213,7 +213,7 @@ class AsyncInsiderRadar:
         x_query_validation: XQueryValidationOrStr | None = None,
         if_none_match: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiV1InsiderRadarResponse1:
+    ) -> ApiV1InsiderRadarResponseGetInsiderRadarFlag:
         """Deprecated alias of GET /api/v1/suspicious-trades/{id} (2026-09-23), kept live until its sunset on 2027-02-01
         (#29351); responses carry Deprecation, Sunset and a Link rel="successor-version" to it, and from that date the
         path answers 410 Gone with error.code endpoint_retired. The envelope keeps object: radar_flag, so an integration
@@ -387,7 +387,7 @@ class InsiderRadarWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
         x_query_validation: XQueryValidationOrStr | None = None,
         if_none_match: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[ApiV1InsiderRadarResponse1, GetInsiderRadarFlagErrorBody]:
+    ) -> ApiResult[ApiV1InsiderRadarResponseGetInsiderRadarFlag, GetInsiderRadarFlagErrorBody]:
         """Deprecated alias of GET /api/v1/suspicious-trades/{id} (2026-09-23), kept live until its sunset on 2027-02-01
         (#29351); responses carry Deprecation, Sunset and a Link rel="successor-version" to it, and from that date the
         path answers 410 Gone with error.code endpoint_retired. The envelope keeps object: radar_flag, so an integration
@@ -417,7 +417,7 @@ class InsiderRadarWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
                 param[str | None]("If-None-Match", if_none_match),
             ],
             auth_scheme=AnySchemes(self._auth.bearer_auth, self._auth.oauth2),
-            decoder=json_decoder[ApiV1InsiderRadarResponse1],
+            decoder=json_decoder[ApiV1InsiderRadarResponseGetInsiderRadarFlag],
             error_mapper=get_insider_radar_flag_error_mapper,
             request_options=request_options,
         )
@@ -491,7 +491,7 @@ class AsyncInsiderRadarWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
         x_query_validation: XQueryValidationOrStr | None = None,
         if_none_match: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[ApiV1InsiderRadarResponse1, GetInsiderRadarFlagErrorBody]:
+    ) -> ApiResult[ApiV1InsiderRadarResponseGetInsiderRadarFlag, GetInsiderRadarFlagErrorBody]:
         """Deprecated alias of GET /api/v1/suspicious-trades/{id} (2026-09-23), kept live until its sunset on 2027-02-01
         (#29351); responses carry Deprecation, Sunset and a Link rel="successor-version" to it, and from that date the
         path answers 410 Gone with error.code endpoint_retired. The envelope keeps object: radar_flag, so an integration
@@ -521,7 +521,7 @@ class AsyncInsiderRadarWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
                 param[str | None]("If-None-Match", if_none_match),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.bearer_auth, self._auth.oauth2),
-            decoder=async_json_decoder[ApiV1InsiderRadarResponse1],
+            decoder=async_json_decoder[ApiV1InsiderRadarResponseGetInsiderRadarFlag],
             error_mapper=get_insider_radar_flag_error_mapper,
             request_options=request_options,
         )

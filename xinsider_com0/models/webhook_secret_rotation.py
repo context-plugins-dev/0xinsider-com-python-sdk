@@ -3,11 +3,11 @@ from __future__ import annotations
 from typing_extensions import TypedDict
 
 from ..core import RFC3339DateTime, SdkBaseModel
-from .enums.status10_xinsider_com_webhooks_api import Status10XinsiderComWebhooksApiOrStr
+from .enums.status_webhook_secret_rotation import StatusWebhookSecretRotationOrStr
 
 
 class WebhookSecretRotation(SdkBaseModel):
-    status: Status10XinsiderComWebhooksApiOrStr
+    status: StatusWebhookSecretRotationOrStr
     """idle when no staged rotation exists, pending after prepare, and overlap after activate while both signing secrets
     are accepted."""
 
@@ -16,5 +16,5 @@ class WebhookSecretRotation(SdkBaseModel):
 
 
 class WebhookSecretRotationDict(TypedDict):
-    status: Status10XinsiderComWebhooksApiOrStr
+    status: StatusWebhookSecretRotationOrStr
     overlap_expires_at: RFC3339DateTime | None

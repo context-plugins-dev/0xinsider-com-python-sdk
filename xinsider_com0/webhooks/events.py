@@ -1,8 +1,10 @@
 from __future__ import annotations
 
-from typing import TypeAlias
+from typing import Annotated, TypeAlias
 
-from ..core import UnknownPayload, WebhookRequest, decode_json
+from pydantic import Field
+
+from ..core import Unknown, WebhookRequest, decode_json
 from ..models.export_job_cancelled_request import ExportJobCancelledRequest
 from ..models.export_job_expired_request import ExportJobExpiredRequest
 from ..models.export_job_failed_request import ExportJobFailedRequest
@@ -20,28 +22,29 @@ from ..models.wallet_grade_changed_request import WalletGradeChangedRequest
 from ..models.whale_trader_synced_request import WhaleTraderSyncedRequest
 from ..models.whale_trades_inserted_request import WhaleTradesInsertedRequest
 
-XinsiderCom0EventPayload: TypeAlias = (
-    LargeTradeInsertedV2Request
-    | LargeTradesInsertedRequest
-    | WhaleTradesInsertedRequest
-    | LiveSportsUpdatedRequest
-    | TraderSyncedRequest
-    | WhaleTraderSyncedRequest
-    | LargePositionsUpdatedRequest
-    | WalletGradeChangedRequest
-    | SuspiciousTradeFlaggedRequest
-    | InsiderRadarFlagRaisedRequest
-    | SharpMoneyFlowDetectedRequest
-    | SmartMoneyFlowDetectedRequest
-    | ExportJobReadyRequest
-    | ExportJobFailedRequest
-    | ExportJobExpiredRequest
-    | ExportJobCancelledRequest
-)
+XinsiderCom0EventPayload: TypeAlias = Annotated[
+    (
+        LargeTradeInsertedV2Request
+        | LargeTradesInsertedRequest
+        | WhaleTradesInsertedRequest
+        | LiveSportsUpdatedRequest
+        | TraderSyncedRequest
+        | WhaleTraderSyncedRequest
+        | LargePositionsUpdatedRequest
+        | WalletGradeChangedRequest
+        | SuspiciousTradeFlaggedRequest
+        | InsiderRadarFlagRaisedRequest
+        | SharpMoneyFlowDetectedRequest
+        | SmartMoneyFlowDetectedRequest
+        | ExportJobReadyRequest
+        | ExportJobFailedRequest
+        | ExportJobExpiredRequest
+        | ExportJobCancelledRequest
+        | Unknown
+    ),
+    Field(union_mode="left_to_right"),
+]
 
 
-def parse_webhook_event(request: WebhookRequest) -> XinsiderCom0EventPayload | UnknownPayload:
-    try:
-        return decode_json[XinsiderCom0EventPayload](request.body)
-    except ValueError:
-        return decode_json[UnknownPayload](request.body)
+def parse_webhook_event(request: WebhookRequest) -> XinsiderCom0EventPayload:
+    return decode_json[XinsiderCom0EventPayload](request.body)

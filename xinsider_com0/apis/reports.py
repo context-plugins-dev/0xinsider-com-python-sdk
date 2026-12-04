@@ -808,7 +808,9 @@ class ReportsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
             http_method="GET",
             url_template=self._server.default("/api/v1/reports/weekly"),
             query_params=[
-                param[str | None]("from", from_), param[str | None]("to", to), param[str | None]("week", week)
+                param[str | None]("from", from_),
+                param[str | None]("to", to),
+                param[str | None]("week", week),
             ],
             headers=[param[XQueryValidationOrStr | None]("X-Query-Validation", x_query_validation)],
             auth_scheme=AnySchemes(self._auth.bearer_auth, self._auth.oauth2),
@@ -965,7 +967,9 @@ class AsyncReportsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
             http_method="GET",
             url_template=self._server.default("/api/v1/reports/weekly"),
             query_params=[
-                param[str | None]("from", from_), param[str | None]("to", to), param[str | None]("week", week)
+                param[str | None]("from", from_),
+                param[str | None]("to", to),
+                param[str | None]("week", week),
             ],
             headers=[param[XQueryValidationOrStr | None]("X-Query-Validation", x_query_validation)],
             auth_scheme=AsyncAnySchemes(self._auth.bearer_auth, self._auth.oauth2),

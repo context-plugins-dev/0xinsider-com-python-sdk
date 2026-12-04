@@ -17,7 +17,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `ApiV1McpResponse`
 - **Returns (raw)**: `ApiResult[ApiV1McpResponse, CreateMcpJsonRpcResponseErrorBody]`
 - **Error**: `CreateMcpJsonRpcResponseErrorBody` — **Case A (typed)**
-- **Error arms**: `McpJsonRpcError` [400] · `ApiErrorModel` [401, 402, 403, 429, 500] · `RawError` [anything unmapped]
+- **Error arms**: `McpJsonRpcError` [400] · `ApiError0XinsiderComMcpApi` [401, 402, 403, 429, 500] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -28,7 +28,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 | `ApiV1McpResponse` | `xinsider_com0/models/api_v1_mcp_response.py` |
 | `CreateMcpJsonRpcResponseErrorBody` | `xinsider_com0/errors/create_mcp_json_rpc_response_error.py` |
 | `McpJsonRpcError` | `xinsider_com0/models/mcp_json_rpc_error.py` |
-| `ApiErrorModel` | `xinsider_com0/models/api_error_model.py` |
+| `ApiError0XinsiderComMcpApi` | `xinsider_com0/models/api_error0_xinsider_com_mcp_api.py` |
 
 ### client.mcp.open_mcp_event_stream
 
@@ -40,13 +40,13 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `None`
 - **Returns (raw)**: `ApiResult[None, OpenMcpEventStreamErrorBody]`
 - **Error**: `OpenMcpEventStreamErrorBody` — **Case A (typed)**
-- **Error arms**: `ApiErrorModel` [401, 403, 429, 500] · `McpJsonRpcError` [405] · `RawError` [anything unmapped]
+- **Error arms**: `ApiError0XinsiderComMcpApi` [401, 403, 429, 500] · `McpJsonRpcError` [405] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `XQueryValidationOrStr` | `xinsider_com0/models/enums/x_query_validation.py` |
 | `McpProtocolVersionOrStr` | `xinsider_com0/models/enums/mcp_protocol_version.py` |
 | `OpenMcpEventStreamErrorBody` | `xinsider_com0/errors/open_mcp_event_stream_error.py` |
-| `ApiErrorModel` | `xinsider_com0/models/api_error_model.py` |
+| `ApiError0XinsiderComMcpApi` | `xinsider_com0/models/api_error0_xinsider_com_mcp_api.py` |
 | `McpJsonRpcError` | `xinsider_com0/models/mcp_json_rpc_error.py` |
 

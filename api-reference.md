@@ -443,7 +443,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 > Source: [Events](xinsider_com0/apis/events.py)
 
 <details>
-<summary><code>def get_event_replay_since(*, cursor: str | None = None, limit: int | None = 50, trader: str | None = None, condition_id: str | None = None, min_grade: MinGrade1OrStr | None = None, min_size: MinSize | MinSizeDict | None = None, expand: list[Expand1OrStr] | None = None, expand_query: list[ExpandOrStr] | None = None, x_query_validation: XQueryValidationOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiV1EventsFeedSinceResponse</code></summary>
+<summary><code>def get_event_replay_since(*, cursor: str | None = None, limit: int | None = 50, trader: str | None = None, condition_id: str | None = None, min_grade: MinGradeGetEventReplaySinceOrStr | None = None, min_size: MinSize | MinSizeDict | None = None, expand: list[ExpandGetEventReplaySinceOrStr] | None = None, expand_query: list[ExpandOrStr] | None = None, x_query_validation: XQueryValidationOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiV1EventsFeedSinceResponse</code></summary>
 
 <dl>
 <dd>
@@ -497,9 +497,9 @@ except ApiError as e:
 | <code>limit</code> | <code>int \| None</code> | Maximum durable public whale-trade events to return. Out-of-range values are clamped to 1..100.<br>**Default**: <code>50</code> |
 | <code>trader</code> | <code>str \| None</code> | Only this wallet's trades: a wallet address, trd_-prefixed trader id or username resolved against the traders table. Bound to the cursor: a cursor issued under other filters answers 400 with error.reason cursor_expired. An unknown trader matches nothing and the walk still advances.<br>**Default**: <code>None</code> |
 | <code>condition_id</code> | <code>str \| None</code> | Only trades on this market: the raw provider condition_id or its mkt_-prefixed id. Bound to the cursor.<br>**Default**: <code>None</code> |
-| <code>min_grade</code> | <code>[MinGrade1OrStr](xinsider_com0/models/enums/min_grade1.py) \| None</code> | Only trades by wallets at this grade or better (S best), read from the wallet's newest ranking at request time; a wallet with no grade never passes. Bound to the cursor.<br>**Default**: <code>None</code> |
+| <code>min_grade</code> | <code>[MinGradeGetEventReplaySinceOrStr](xinsider_com0/models/enums/min_grade_get_event_replay_since.py) \| None</code> | Only trades by wallets at this grade or better (S best), read from the wallet's newest ranking at request time; a wallet with no grade never passes. Bound to the cursor.<br>**Default**: <code>None</code> |
 | <code>min_size</code> | <code>[MinSize](xinsider_com0/models/unions/min_size.py) \| [MinSizeDict](xinsider_com0/models/unions/min_size.py) \| None</code> | Only trades of at least this USD amount. Decimal and scientific query spellings normalize exactly to cents, rounding half away from zero; maximum 1e15 USD. Pass the dataset continuation decimal string unchanged to preserve the bound. Bound to the cursor.<br>**Default**: <code>None</code> |
-| <code>expand</code> | <code>list&#91;[Expand1OrStr](xinsider_com0/models/enums/expand1.py)&#93; \| None</code> | Backward-compatible alias for expand. Repeatable: trade.<br>**Default**: <code>None</code> |
+| <code>expand</code> | <code>list&#91;[ExpandGetEventReplaySinceOrStr](xinsider_com0/models/enums/expand_get_event_replay_since.py)&#93; \| None</code> | Backward-compatible alias for expand. Repeatable: trade.<br>**Default**: <code>None</code> |
 | <code>expand_query</code> | <code>list&#91;[ExpandOrStr](xinsider_com0/models/enums/expand.py)&#93; \| None</code> | Repeatable. trade adds the public trade read to every event (the object GET /api/v1/whale-trades/{id} returns for it), from one query per page, so a page of 100 events needs no per-event detail request. Not bound to the cursor: switch it on or off mid-walk.<br>**Default**: <code>None</code> |
 | <code>x_query_validation</code> | <code>[XQueryValidationOrStr](xinsider_com0/models/enums/x_query_validation.py) \| None</code> | Opt into strict query-name validation. The default is compatible: unknown names are ignored and reported in X-Query-Ignored. With strict, an unknown name returns 400 bad_request with error.reason unknown_query_parameter before the handler runs, including when its percent escape is incomplete.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](xinsider_com0/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
@@ -536,7 +536,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 > Source: [Games](xinsider_com0/apis/games.py)
 
 <details>
-<summary><code>def get_game(event_slug: str, *, x_query_validation: XQueryValidationOrStr | None = None, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiV1GamesResponse1</code></summary>
+<summary><code>def get_game(event_slug: str, *, x_query_validation: XQueryValidationOrStr | None = None, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiV1GamesResponseGetGame</code></summary>
 
 <dl>
 <dd>
@@ -561,7 +561,7 @@ The same game object GET /api/v1/games returns, for one event_slug, including so
 ```python
 try:
     response = client.games.get_game("some example string")
-    # TODO: Handle 'response' of type ApiV1GamesResponse1
+    # TODO: Handle 'response' of type ApiV1GamesResponseGetGame
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetGameErrorBody
 ```
@@ -571,7 +571,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.games.get_game("some example string")
-    # TODO: Handle 'response' of type ApiV1GamesResponse1
+    # TODO: Handle 'response' of type ApiV1GamesResponseGetGame
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetGameErrorBody
 ```
@@ -599,7 +599,7 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV1GamesResponse1](xinsider_com0/models/api_v1_games_response1.py)</code> -- One covered game
+**OnSuccess**: <code>[ApiV1GamesResponseGetGame](xinsider_com0/models/api_v1_games_response_get_game.py)</code> -- One covered game
 
 **OnError**: <code>[ApiError](xinsider_com0/core/exceptions.py)&#91;[GetGameErrorBody](xinsider_com0/errors/get_game_error.py)&#93;</code>
 
@@ -712,7 +712,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 > Source: [InsiderRadar](xinsider_com0/apis/insider_radar.py)
 
 <details>
-<summary><code>def get_insider_radar_flag(id_: str, *, x_query_validation: XQueryValidationOrStr | None = None, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiV1InsiderRadarResponse1</code></summary>
+<summary><code>def get_insider_radar_flag(id_: str, *, x_query_validation: XQueryValidationOrStr | None = None, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiV1InsiderRadarResponseGetInsiderRadarFlag</code></summary>
 
 <dl>
 <dd>
@@ -737,7 +737,7 @@ Deprecated alias of GET /api/v1/suspicious-trades/{id} (2026-09-23), kept live u
 ```python
 try:
     response = client.insider_radar.get_insider_radar_flag("some example string")
-    # TODO: Handle 'response' of type ApiV1InsiderRadarResponse1
+    # TODO: Handle 'response' of type ApiV1InsiderRadarResponseGetInsiderRadarFlag
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetInsiderRadarFlagErrorBody
 ```
@@ -747,7 +747,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.insider_radar.get_insider_radar_flag("some example string")
-    # TODO: Handle 'response' of type ApiV1InsiderRadarResponse1
+    # TODO: Handle 'response' of type ApiV1InsiderRadarResponseGetInsiderRadarFlag
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetInsiderRadarFlagErrorBody
 ```
@@ -775,7 +775,7 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV1InsiderRadarResponse1](xinsider_com0/models/api_v1_insider_radar_response1.py)</code> -- Radar flag
+**OnSuccess**: <code>[ApiV1InsiderRadarResponseGetInsiderRadarFlag](xinsider_com0/models/api_v1_insider_radar_response_get_insider_radar_flag.py)</code> -- Radar flag
 
 **OnError**: <code>[ApiError](xinsider_com0/core/exceptions.py)&#91;[GetInsiderRadarFlagErrorBody](xinsider_com0/errors/get_insider_radar_flag_error.py)&#93;</code>
 
@@ -977,7 +977,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 > Source: [LargeTrades](xinsider_com0/apis/large_trades.py)
 
 <details>
-<summary><code>def get_large_trade(id_: str, *, x_query_validation: XQueryValidationOrStr | None = None, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiV1LargeTradesResponse1</code></summary>
+<summary><code>def get_large_trade(id_: str, *, x_query_validation: XQueryValidationOrStr | None = None, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiV1LargeTradesResponseGetLargeTrade</code></summary>
 
 <dl>
 <dd>
@@ -1002,7 +1002,7 @@ Returns one large trade by raw whale_alerts.id or the wt_-prefixed id emitted by
 ```python
 try:
     response = client.large_trades.get_large_trade("some example string")
-    # TODO: Handle 'response' of type ApiV1LargeTradesResponse1
+    # TODO: Handle 'response' of type ApiV1LargeTradesResponseGetLargeTrade
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetLargeTradeErrorBody
 ```
@@ -1012,7 +1012,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.large_trades.get_large_trade("some example string")
-    # TODO: Handle 'response' of type ApiV1LargeTradesResponse1
+    # TODO: Handle 'response' of type ApiV1LargeTradesResponseGetLargeTrade
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetLargeTradeErrorBody
 ```
@@ -1040,7 +1040,7 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV1LargeTradesResponse1](xinsider_com0/models/api_v1_large_trades_response1.py)</code> -- Large trade
+**OnSuccess**: <code>[ApiV1LargeTradesResponseGetLargeTrade](xinsider_com0/models/api_v1_large_trades_response_get_large_trade.py)</code> -- Large trade
 
 **OnError**: <code>[ApiError](xinsider_com0/core/exceptions.py)&#91;[GetLargeTradeErrorBody](xinsider_com0/errors/get_large_trade_error.py)&#93;</code>
 
@@ -1060,7 +1060,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_whale_trade(id_: str, *, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiV1WhaleTradesResponse1</code></summary>
+<summary><code>def get_whale_trade(id_: str, *, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiV1WhaleTradesResponseGetWhaleTrade</code></summary>
 
 <dl>
 <dd>
@@ -1085,7 +1085,7 @@ Returns one whale trade by raw whale_alerts.id or the wt_-prefixed id emitted by
 ```python
 try:
     response = client.large_trades.get_whale_trade("some example string")
-    # TODO: Handle 'response' of type ApiV1WhaleTradesResponse1
+    # TODO: Handle 'response' of type ApiV1WhaleTradesResponseGetWhaleTrade
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetWhaleTradeErrorBody
 ```
@@ -1095,7 +1095,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.large_trades.get_whale_trade("some example string")
-    # TODO: Handle 'response' of type ApiV1WhaleTradesResponse1
+    # TODO: Handle 'response' of type ApiV1WhaleTradesResponseGetWhaleTrade
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetWhaleTradeErrorBody
 ```
@@ -1122,7 +1122,7 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV1WhaleTradesResponse1](xinsider_com0/models/api_v1_whale_trades_response1.py)</code> -- Whale trade
+**OnSuccess**: <code>[ApiV1WhaleTradesResponseGetWhaleTrade](xinsider_com0/models/api_v1_whale_trades_response_get_whale_trade.py)</code> -- Whale trade
 
 **OnError**: <code>[ApiError](xinsider_com0/core/exceptions.py)&#91;[GetWhaleTradeErrorBody](xinsider_com0/errors/get_whale_trade_error.py)&#93;</code>
 
@@ -2119,7 +2119,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400 | <code>[McpJsonRpcError](xinsider_com0/models/mcp_json_rpc_error.py)</code> |
-| 401, 402, 403, 429, 500 | <code>[ApiErrorModel](xinsider_com0/models/api_error_model.py)</code> |
+| 401, 402, 403, 429, 500 | <code>[ApiError0XinsiderComMcpApi](xinsider_com0/models/api_error0_xinsider_com_mcp_api.py)</code> |
 | anything unmapped | <code>[RawError](xinsider_com0/core/results.py)</code> |
 
 </dd>
@@ -2200,7 +2200,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 401, 403, 429, 500 | <code>[ApiErrorModel](xinsider_com0/models/api_error_model.py)</code> |
+| 401, 403, 429, 500 | <code>[ApiError0XinsiderComMcpApi](xinsider_com0/models/api_error0_xinsider_com_mcp_api.py)</code> |
 | 405 | <code>[McpJsonRpcError](xinsider_com0/models/mcp_json_rpc_error.py)</code> |
 | anything unmapped | <code>[RawError](xinsider_com0/core/results.py)</code> |
 
@@ -2242,7 +2242,7 @@ Returns each market's flow and top positions for 1-25 raw provider condition_id 
 ```python
 try:
     response = client.markets.batch_get_market_flow(
-        ApiV1MarketsFlowBatchRequest(condition_ids=["0x1234567890abcdef"], timeframe=Timeframe4._24H)
+        ApiV1MarketsFlowBatchRequest(condition_ids=["0x1234567890abcdef"], timeframe=TimeframeVariantByfwzh._24H)
     )
     # TODO: Handle 'response' of type ApiV1MarketsFlowBatchResponse
 except ApiError as e:
@@ -2254,7 +2254,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.markets.batch_get_market_flow(
-        ApiV1MarketsFlowBatchRequest(condition_ids=["0x1234567890abcdef"], timeframe=Timeframe4._24H)
+        ApiV1MarketsFlowBatchRequest(condition_ids=["0x1234567890abcdef"], timeframe=TimeframeVariantByfwzh._24H)
     )
     # TODO: Handle 'response' of type ApiV1MarketsFlowBatchResponse
 except ApiError as e:
@@ -2328,7 +2328,7 @@ Deprecated since #16312: use POST /api/v1/markets/flow/batch, which returns the 
 ```python
 try:
     response = client.markets.batch_get_market_intel(
-        ApiV1MarketsIntelBatchRequest(condition_ids=["0x1234567890abcdef"], timeframe=Timeframe4._24H)
+        ApiV1MarketsIntelBatchRequest(condition_ids=["0x1234567890abcdef"], timeframe=TimeframeVariantByfwzh._24H)
     )
     # TODO: Handle 'response' of type ApiV1MarketsIntelBatchResponse
 except ApiError as e:
@@ -2340,7 +2340,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.markets.batch_get_market_intel(
-        ApiV1MarketsIntelBatchRequest(condition_ids=["0x1234567890abcdef"], timeframe=Timeframe4._24H)
+        ApiV1MarketsIntelBatchRequest(condition_ids=["0x1234567890abcdef"], timeframe=TimeframeVariantByfwzh._24H)
     )
     # TODO: Handle 'response' of type ApiV1MarketsIntelBatchResponse
 except ApiError as e:
@@ -2389,7 +2389,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def explore_markets(*, category: str | None = None, status: Status14OrStr | None = Status14.ALL, platform: Platform0XinsiderComMarketsApiOrStr | None = Platform0XinsiderComMarketsApi.POLYMARKET, sort: Sort0XinsiderComMarketsApiOrStr | None = Sort0XinsiderComMarketsApi.TRENDING, cursor: str | None = None, limit: int | None = 24, q: str | None = None, x_query_validation: XQueryValidationOrStr | None = None, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiV1MarketsExploreResponse</code></summary>
+<summary><code>def explore_markets(*, category: str | None = None, status: StatusActiveAllOrStr | None = StatusActiveAll.ALL, platform: Platform0XinsiderComMarketsApiOrStr | None = Platform0XinsiderComMarketsApi.POLYMARKET, sort: Sort0XinsiderComMarketsApiOrStr | None = Sort0XinsiderComMarketsApi.TRENDING, cursor: str | None = None, limit: int | None = 24, q: str | None = None, x_query_validation: XQueryValidationOrStr | None = None, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiV1MarketsExploreResponse</code></summary>
 
 <dl>
 <dd>
@@ -2440,7 +2440,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>category</code> | <code>str \| None</code> | Filter by market category (case-insensitive). A canonical bucket name (e.g. Basketball) matches every provider member that folds into it (NBA, WNBA, NCAAB); a raw provider value also resolves to its bucket. Facet values are returned as the canonical bucket. Sports and esports only (#27411): a category outside them returns 400 bad_request with param category and names the accepted buckets.<br>**Default**: <code>None</code> |
-| <code>status</code> | <code>[Status14OrStr](xinsider_com0/models/enums/status14.py) \| None</code> | Filter by market status. A market is closed once Polymarket has closed trading or it has resolved, and active otherwise; all returns both.<br>**Default**: <code>Status14.ALL</code> |
+| <code>status</code> | <code>[StatusActiveAllOrStr](xinsider_com0/models/enums/status_active_all.py) \| None</code> | Filter by market status. A market is closed once Polymarket has closed trading or it has resolved, and active otherwise; all returns both.<br>**Default**: <code>StatusActiveAll.ALL</code> |
 | <code>platform</code> | <code>[Platform0XinsiderComMarketsApiOrStr](xinsider_com0/models/enums/platform0_xinsider_com_markets_api.py) \| None</code> | Filter by source platform. Explore is Polymarket-only; polymarket is the only supported value and the parameter is accepted for backward-compatibility but does not change the result set.<br>**Default**: <code>Platform0XinsiderComMarketsApi.POLYMARKET</code> |
 | <code>sort</code> | <code>[Sort0XinsiderComMarketsApiOrStr](xinsider_com0/models/enums/sort0_xinsider_com_markets_api.py) \| None</code> | Sort order for the discovery feed. `large_trades` ranks by large-trade activity; `whales` is its deprecated spelling and selects the same order until its sunset on 2027-02-01 (#29352); from then it answers 400 bad_request.<br>**Default**: <code>Sort0XinsiderComMarketsApi.TRENDING</code> |
 | <code>cursor</code> | <code>str \| None</code> | Opaque pagination cursor from the previous response.<br>**Default**: <code>None</code> |
@@ -2478,7 +2478,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_edge_hunter(*, view: ViewOrStr | None = View.BOARD, category: str | None = None, cohort: Cohort1OrStr | None = None, admission: Admission1OrStr | None = None, min_grade: MinGrade3OrStr | None = None, limit: int | None = 20, cursor: str | None = None, horizon_hours: int | None = None, kind: Kind1OrStr | None = None, sports: list[str] | None = None, leagues: list[str] | None = None, market_types: list[str] | None = None, condition_ids: list[str] | None = None, event_slugs: list[str] | None = None, series_slugs: list[str] | None = None, x_query_validation: XQueryValidationOrStr | None = None, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiV1EdgeHunterResponse</code></summary>
+<summary><code>def get_edge_hunter(*, view: ViewOrStr | None = View.BOARD, category: str | None = None, cohort: CohortGetEdgeHunterOrStr | None = None, admission: AdmissionGetEdgeHunterOrStr | None = None, min_grade: MinGradeVariantEjgovvOrStr | None = None, limit: int | None = 20, cursor: str | None = None, horizon_hours: int | None = None, kind: KindSportsOrStr | None = None, sports: list[str] | None = None, leagues: list[str] | None = None, market_types: list[str] | None = None, condition_ids: list[str] | None = None, event_slugs: list[str] | None = None, series_slugs: list[str] | None = None, x_query_validation: XQueryValidationOrStr | None = None, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiV1EdgeHunterResponse</code></summary>
 
 <dl>
 <dd>
@@ -2530,13 +2530,13 @@ except ApiError as e:
 | --- | --- | --- |
 | <code>view</code> | <code>[ViewOrStr](xinsider_com0/models/enums/view.py) \| None</code> | Response mode. board preserves the full quoted board; signals exposes ranked records and category evidence; observations exposes cohort measurements and accountable funnel evidence. Defaults to board.<br>**Default**: <code>View.BOARD</code> |
 | <code>category</code> | <code>str \| None</code> | Legacy canonical bucket alias, now accepted in every view. Provider aliases canonicalize: NFL reaches Football and EPL reaches Soccer. Use leagues for a league-specific selection. An unmappable non-sport category returns an empty result and echoes category non_sport. Combines with other selection axes using AND.<br>**Default**: <code>None</code> |
-| <code>cohort</code> | <code>[Cohort1OrStr](xinsider_com0/models/enums/cohort1.py) \| None</code> | Required for view=observations; wider_holder, in_play or emerging_pile. Rejected for board and signals. wider_holder covers pregame markets that view=signals does not list at its widest selection (horizon_hours=48, min_grade=B, no selector), so until kickoff a market is read in one view or the other. A market view=signals lists leaves wider_holder as primary_slate_candidate, and is a wider_holder candidate again in the first refresh after view=signals stops listing it; signals_as_of names the view=signals snapshot each refresh read. Each refresh evaluates at most 8 markets per sport and cohort, wider_holder by soonest kickoff (most graded holders first among equal kickoffs) and in_play by most graded holders, so a market among a sport's 8 soonest stays evaluated until its game starts. wider_holder also evaluates up to 8 more markets per sport that kick off within 24 hours, most graded holders first, so the most-held markets appear up to a day before kickoff. Each of these keeps its place in later refreshes until its game starts while its holder page still shows a card or could not be read, so a more-held market waits for a free place instead of displacing it. Each row's admitted_by names its place, most_held or soonest_kickoff. The rest count in coverage.capacity_limited_markets. Emerging pile is a wider-holder projection with sharp_pct in [0.75,0.85), complete holder scans and future kickoff, not an independent population or arrival history.<br>**Default**: <code>None</code> |
-| <code>admission</code> | <code>[Admission1OrStr](xinsider_com0/models/enums/admission1.py) \| None</code> | Opt-in admission rule for view=observations with cohort=wider_holder; rejected for every other view and cohort. most_held_48h returns the most-held selection instead of the default one: per sport, up to 8 wider_holder markets kicking off within 48 hours, most graded holders first, then most volume, then soonest kickoff, at most 4 per event. It is recomputed every refresh and keeps no place, so a more-held market displaces a less-held one; markets view=signals lists stay excluded. Every row carries admitted_by most_held_48h, including a market the default selection also evaluates, and the response echoes admission. funnel, coverage, degraded and degradation_reasons describe this selection: a wider_holder candidate it did not take counts as capacity_limited. Its markets that no default place covers are read after every default market, at most once per 10 minutes, so a row can rest on a holder page up to 15 minutes old (holder_snapshot_at). Omit for the default selection. Cursors and ETags bind it.<br>**Default**: <code>None</code> |
-| <code>min_grade</code> | <code>[MinGrade3OrStr](xinsider_com0/models/enums/min_grade3.py) \| None</code> | Board and signals: S, A or B, default B. Requires a piled-side holder at the selected grade floor or better, without removing other holders. Rejected for observations.<br>**Default**: <code>None</code> |
+| <code>cohort</code> | <code>[CohortGetEdgeHunterOrStr](xinsider_com0/models/enums/cohort_get_edge_hunter.py) \| None</code> | Required for view=observations; wider_holder, in_play or emerging_pile. Rejected for board and signals. wider_holder covers pregame markets that view=signals does not list at its widest selection (horizon_hours=48, min_grade=B, no selector), so until kickoff a market is read in one view or the other. A market view=signals lists leaves wider_holder as primary_slate_candidate, and is a wider_holder candidate again in the first refresh after view=signals stops listing it; signals_as_of names the view=signals snapshot each refresh read. Each refresh evaluates at most 8 markets per sport and cohort, wider_holder by soonest kickoff (most graded holders first among equal kickoffs) and in_play by most graded holders, so a market among a sport's 8 soonest stays evaluated until its game starts. wider_holder also evaluates up to 8 more markets per sport that kick off within 24 hours, most graded holders first, so the most-held markets appear up to a day before kickoff. Each of these keeps its place in later refreshes until its game starts while its holder page still shows a card or could not be read, so a more-held market waits for a free place instead of displacing it. Each row's admitted_by names its place, most_held or soonest_kickoff. The rest count in coverage.capacity_limited_markets. Emerging pile is a wider-holder projection with sharp_pct in [0.75,0.85), complete holder scans and future kickoff, not an independent population or arrival history.<br>**Default**: <code>None</code> |
+| <code>admission</code> | <code>[AdmissionGetEdgeHunterOrStr](xinsider_com0/models/enums/admission_get_edge_hunter.py) \| None</code> | Opt-in admission rule for view=observations with cohort=wider_holder; rejected for every other view and cohort. most_held_48h returns the most-held selection instead of the default one: per sport, up to 8 wider_holder markets kicking off within 48 hours, most graded holders first, then most volume, then soonest kickoff, at most 4 per event. It is recomputed every refresh and keeps no place, so a more-held market displaces a less-held one; markets view=signals lists stay excluded. Every row carries admitted_by most_held_48h, including a market the default selection also evaluates, and the response echoes admission. funnel, coverage, degraded and degradation_reasons describe this selection: a wider_holder candidate it did not take counts as capacity_limited. Its markets that no default place covers are read after every default market, at most once per 10 minutes, so a row can rest on a holder page up to 15 minutes old (holder_snapshot_at). Omit for the default selection. Cursors and ETags bind it.<br>**Default**: <code>None</code> |
+| <code>min_grade</code> | <code>[MinGradeVariantEjgovvOrStr](xinsider_com0/models/enums/min_grade_variant_ejgovv.py) \| None</code> | Board and signals: S, A or B, default B. Requires a piled-side holder at the selected grade floor or better, without removing other holders. Rejected for observations.<br>**Default**: <code>None</code> |
 | <code>limit</code> | <code>int \| None</code> | Board row cap defaults to 30 and clamps integer values to 1..30; total counts selected admitted rows before the cap. Signals and observations page size defaults to 20 and clamps to 1..100.<br>**Default**: <code>20</code> |
 | <code>cursor</code> | <code>str \| None</code> | Opaque canonical Edge Hunter cursor from next_cursor. Bound to view, every normalized selection axis, grade/horizon where applicable, source snapshot and ordering; observations also bind cohort, admission and emerging cutoff. Changed selections or replaced snapshots return cursor_expired. Rejected in board.<br>**Default**: <code>None</code> |
 | <code>horizon_hours</code> | <code>int \| None</code> | Kickoff window for board (default 48) or signals (default 12). Integer values clamp to 1..48. Rejected for observations, whose pre-game universe is fixed at 48 hours with a 12-hour in-play kickoff lookback.<br>**Default**: <code>None</code> |
-| <code>kind</code> | <code>[Kind1OrStr](xinsider_com0/models/enums/kind1.py) \| None</code> | All views: sports excludes the Esports bucket; esports selects only Esports. Omit for both. Combines with other selections using AND. Selected reads echo normalized selection and require frozen metadata readiness.<br>**Default**: <code>None</code> |
+| <code>kind</code> | <code>[KindSportsOrStr](xinsider_com0/models/enums/kind_sports.py) \| None</code> | All views: sports excludes the Esports bucket; esports selects only Esports. Omit for both. Combines with other selections using AND. Selected reads echo normalized selection and require frozen metadata readiness.<br>**Default**: <code>None</code> |
 | <code>sports</code> | <code>list&#91;str&#93; \| None</code> | Canonical sport buckets, including Esports and Table Tennis, matched case-insensitively. Unknown names and league aliases such as NFL are rejected in sports; use category for legacy bucket aliases or leagues for exact league selection. Omission covers every sport admitted by the selected view. All views. Repeat this query key or put comma-separated values inside a value. Values normalize, sort and deduplicate; at most 100 supplied values before deduplication. Values within this axis match OR; different selected axes match AND. An empty selection is invalid. Filtering precedes the board cap or advanced pagination and is bound to advanced cursors and ETags.<br>**Default**: <code>None</code> |
 | <code>leagues</code> | <code>list&#91;str&#93; \| None</code> | Normalized machine/provider league identities, such as nfl, cfb, nba, epl, cs2, lol, dota2 or valorant. Known wire/tag aliases normalize; other provider keys match exact lowercase identity. This is separate from category: category=NFL selects Football, while leagues=nfl selects NFL only. Read market_context.league for authoritative values. All views. Repeat this query key or put comma-separated values inside a value. Values normalize, sort and deduplicate; at most 100 supplied values before deduplication. Values within this axis match OR; different selected axes match AND. An empty selection is invalid. Filtering precedes the board cap or advanced pagination and is bound to advanced cursors and ETags.<br>**Default**: <code>None</code> |
 | <code>market_types</code> | <code>list&#91;str&#93; \| None</code> | Exact provider sports_market_type values. This is an open provider taxonomy, distinct from exact market IDs. Read market_context.market_type; missing selected metadata excludes the row. All views. Repeat this query key or put comma-separated values inside a value. Values normalize, sort and deduplicate; at most 100 supplied values before deduplication. Values within this axis match OR; different selected axes match AND. An empty selection is invalid. Filtering precedes the board cap or advanced pagination and is bound to advanced cursors and ETags.<br>**Default**: <code>None</code> |
@@ -2575,7 +2575,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_market_candles(condition_id: str, *, resolution: Resolution1OrStr | None = Resolution1._1D, from_: int | None = None, to: int | None = None, x_query_validation: XQueryValidationOrStr | None = None, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiV1MarketCandlesResponse</code></summary>
+<summary><code>def get_market_candles(condition_id: str, *, resolution: ResolutionGetMarketCandlesOrStr | None = ResolutionGetMarketCandles._1D, from_: int | None = None, to: int | None = None, x_query_validation: XQueryValidationOrStr | None = None, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiV1MarketCandlesResponse</code></summary>
 
 <dl>
 <dd>
@@ -2626,7 +2626,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>condition_id</code> | <code>str</code> | Market condition ID. Accepts the raw provider-backed condition_id returned by /api/v1/markets/search or /api/v1/markets/explore, or the mkt_-prefixed market.id emitted by V1 responses. |
-| <code>resolution</code> | <code>[Resolution1OrStr](xinsider_com0/models/enums/resolution1.py) \| None</code> | Bucketing granularity. 1d aggregates by UTC calendar day, 1w by ISO week (Monday 00:00 UTC start). Defaults to 1d.<br>**Default**: <code>Resolution1._1D</code> |
+| <code>resolution</code> | <code>[ResolutionGetMarketCandlesOrStr](xinsider_com0/models/enums/resolution_get_market_candles.py) \| None</code> | Bucketing granularity. 1d aggregates by UTC calendar day, 1w by ISO week (Monday 00:00 UTC start). Defaults to 1d.<br>**Default**: <code>ResolutionGetMarketCandles._1D</code> |
 | <code>from_</code> | <code>int \| None</code> | Exclusive lower bound as a URL-decoded unix timestamp in seconds; points at or before this timestamp are omitted (the underlying daily snapshot read filters bucket_start > from). If to is also present, from must be less than or equal to to. Note: for resolution=1w a surviving mid-week point can yield a weekly candle whose t (Monday 00:00 UTC) precedes from.<br>**Default**: <code>None</code> |
 | <code>to</code> | <code>int \| None</code> | Inclusive upper bound as a URL-decoded unix timestamp in seconds; points after this timestamp are omitted. If from is also present, from must be less than or equal to to.<br>**Default**: <code>None</code> |
 | <code>x_query_validation</code> | <code>[XQueryValidationOrStr](xinsider_com0/models/enums/x_query_validation.py) \| None</code> | Opt into strict query-name validation. The default is compatible: unknown names are ignored and reported in X-Query-Ignored. With strict, an unknown name returns 400 bad_request with error.reason unknown_query_parameter before the handler runs, including when its percent escape is incomplete.<br>**Default**: <code>None</code> |
@@ -2827,7 +2827,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_market_holders(condition_id: str, *, outcome: Outcome2OrStr | None = Outcome2.ALL, min_grade: MinGrade3OrStr | None = MinGrade3.B, limit: int | None = 20, cursor: str | None = None, x_query_validation: XQueryValidationOrStr | None = None, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiV1MarketHoldersResponse</code></summary>
+<summary><code>def get_market_holders(condition_id: str, *, outcome: OutcomeGetMarketHoldersOrStr | None = OutcomeGetMarketHolders.ALL, min_grade: MinGradeVariantEjgovvOrStr | None = MinGradeVariantEjgovv.B, limit: int | None = 20, cursor: str | None = None, x_query_validation: XQueryValidationOrStr | None = None, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiV1MarketHoldersResponse</code></summary>
 
 <dl>
 <dd>
@@ -2878,8 +2878,8 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>condition_id</code> | <code>str</code> | Market condition ID. Accepts the raw provider-backed condition_id returned by /api/v1/markets/search or the mkt_-prefixed market.id emitted by V1 responses. |
-| <code>outcome</code> | <code>[Outcome2OrStr](xinsider_com0/models/enums/outcome2.py) \| None</code> | Keep holders netting one side. `all` (default) lists both.<br>**Default**: <code>Outcome2.ALL</code> |
-| <code>min_grade</code> | <code>[MinGrade3OrStr](xinsider_com0/models/enums/min_grade3.py) \| None</code> | Narrow within the graded cohort: `S` keeps S, `A` keeps S and A, `B` (default) keeps S, A and B. `C`, `D` and `F` are rejected with 400: the route lists the S/A/B cohort only. The cohort is the wallet's current grade (`traders.latest_grade`), so no value here reaches a C, D, F or ungraded holder; those are counted only in `scan.wallet_count`. `min_grade=D` on GET /api/v1/positions does return C and D, which is one of the three reasons the two routes' counts differ for the same market.<br>**Default**: <code>MinGrade3.B</code> |
+| <code>outcome</code> | <code>[OutcomeGetMarketHoldersOrStr](xinsider_com0/models/enums/outcome_get_market_holders.py) \| None</code> | Keep holders netting one side. `all` (default) lists both.<br>**Default**: <code>OutcomeGetMarketHolders.ALL</code> |
+| <code>min_grade</code> | <code>[MinGradeVariantEjgovvOrStr](xinsider_com0/models/enums/min_grade_variant_ejgovv.py) \| None</code> | Narrow within the graded cohort: `S` keeps S, `A` keeps S and A, `B` (default) keeps S, A and B. `C`, `D` and `F` are rejected with 400: the route lists the S/A/B cohort only. The cohort is the wallet's current grade (`traders.latest_grade`), so no value here reaches a C, D, F or ungraded holder; those are counted only in `scan.wallet_count`. `min_grade=D` on GET /api/v1/positions does return C and D, which is one of the three reasons the two routes' counts differ for the same market.<br>**Default**: <code>MinGradeVariantEjgovv.B</code> |
 | <code>limit</code> | <code>int \| None</code> | Maximum holders per page. Out-of-range values are clamped to 1..100.<br>**Default**: <code>20</code> |
 | <code>cursor</code> | <code>str \| None</code> | Opaque pagination cursor from the previous response's next_cursor. New cursors carry an absolute next offset bound to normalized condition_id, outcome and effective min_grade, so limit can change without skipping or repeating rows on the same roster. Different market/filter bindings return 400 bad_request with param=cursor; omitted filters match all/B and mkt_-prefixed IDs match their raw condition_id. Page-only cursors from before 2026-10-02 are no longer accepted and return 400 bad_request with param=cursor; restart without a cursor. A cursor remains valid across roster refreshes, which can still repeat or skip holders as the live roster changes.<br>**Default**: <code>None</code> |
 | <code>x_query_validation</code> | <code>[XQueryValidationOrStr](xinsider_com0/models/enums/x_query_validation.py) \| None</code> | Opt into strict query-name validation. The default is compatible: unknown names are ignored and reported in X-Query-Ignored. With strict, an unknown name returns 400 bad_request with error.reason unknown_query_parameter before the handler runs, including when its percent escape is incomplete.<br>**Default**: <code>None</code> |
@@ -2998,7 +2998,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_market_snapshot(condition_id: str, *, expand: list[Expand0XinsiderComMarketsApiOrStr] | None = None, expand_query: list[Expand10XinsiderComMarketsApiOrStr] | None = None, x_query_validation: XQueryValidationOrStr | None = None, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiV1MarketSnapshotResponse</code></summary>
+<summary><code>def get_market_snapshot(condition_id: str, *, expand: list[Expand0XinsiderComMarketsApiOrStr] | None = None, expand_query: list[ExpandGetMarketSnapshotOrStr] | None = None, x_query_validation: XQueryValidationOrStr | None = None, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiV1MarketSnapshotResponse</code></summary>
 
 <dl>
 <dd>
@@ -3050,7 +3050,7 @@ except ApiError as e:
 | --- | --- | --- |
 | <code>condition_id</code> | <code>str</code> | Market condition ID. Accepts the raw provider-backed condition_id returned by /api/v1/markets/search or /api/v1/markets/explore, or the mkt_-prefixed market.id emitted by V1 responses. |
 | <code>expand</code> | <code>list&#91;[Expand0XinsiderComMarketsApiOrStr](xinsider_com0/models/enums/expand0_xinsider_com_markets_api.py)&#93; \| None</code> | Backward-compatible alias for expand. Repeatable: trust.<br>**Default**: <code>None</code> |
-| <code>expand_query</code> | <code>list&#91;[Expand10XinsiderComMarketsApiOrStr](xinsider_com0/models/enums/expand10_xinsider_com_markets_api.py)&#93; \| None</code> | Include trust metadata for current_price and spread_bps. Repeatable: trust.<br>**Default**: <code>None</code> |
+| <code>expand_query</code> | <code>list&#91;[ExpandGetMarketSnapshotOrStr](xinsider_com0/models/enums/expand_get_market_snapshot.py)&#93; \| None</code> | Include trust metadata for current_price and spread_bps. Repeatable: trust.<br>**Default**: <code>None</code> |
 | <code>x_query_validation</code> | <code>[XQueryValidationOrStr](xinsider_com0/models/enums/x_query_validation.py) \| None</code> | Opt into strict query-name validation. The default is compatible: unknown names are ignored and reported in X-Query-Ignored. With strict, an unknown name returns 400 bad_request with error.reason unknown_query_parameter before the handler runs, including when its percent escape is incomplete.<br>**Default**: <code>None</code> |
 | <code>if_none_match</code> | <code>str \| None</code> | Conditional GET validator from a previous ETag. Matching values return 304 Not Modified with an empty body.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](xinsider_com0/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
@@ -3239,7 +3239,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def list_sharp_money_flows(*, timeframe: TimeframeOrStr | None = Timeframe._24H, limit: int | None = 20, cursor: str | None = None, category: str | None = None, platform: PlatformOrStr | None = Platform.ALL, min_grade: MinGrade1OrStr | None = MinGrade1.B, direction: DirectionOrStr | None = None, x_query_validation: XQueryValidationOrStr | None = None, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiV1MarketsSharpMoneyFlowsResponse</code></summary>
+<summary><code>def list_sharp_money_flows(*, timeframe: TimeframeOrStr | None = Timeframe._24H, limit: int | None = 20, cursor: str | None = None, category: str | None = None, platform: PlatformAllOrStr | None = PlatformAll.ALL, min_grade: MinGradeCOrStr | None = MinGradeC.B, direction: DirectionOrStr | None = None, x_query_validation: XQueryValidationOrStr | None = None, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiV1MarketsSharpMoneyFlowsResponse</code></summary>
 
 <dl>
 <dd>
@@ -3293,8 +3293,8 @@ except ApiError as e:
 | <code>limit</code> | <code>int \| None</code> | Page size. Out-of-range values are clamped to 1..100.<br>**Default**: <code>20</code> |
 | <code>cursor</code> | <code>str \| None</code> | Opaque cursor from previous response's next_cursor. Encodes the first-page as_of timestamp, normalized effective filters, ranking and aggregate collection revisions, plus the last row's absolute net flow and condition_id. A changed filter or collection returns cursor_expired; request the first page again.<br>**Default**: <code>None</code> |
 | <code>category</code> | <code>str \| None</code> | Filter by market category (case-insensitive). A canonical bucket name (e.g. Basketball) matches every provider member that folds into it (NBA, WNBA, NCAAB); a raw provider value also resolves to its bucket. Sports and esports only (#27306): a category outside them returns 400 bad_request with param category and names the accepted buckets.<br>**Default**: <code>None</code> |
-| <code>platform</code> | <code>[PlatformOrStr](xinsider_com0/models/enums/platform.py) \| None</code> | Filter by source platform. all is a request-side no-op.<br>**Default**: <code>Platform.ALL</code> |
-| <code>min_grade</code> | <code>[MinGrade1OrStr](xinsider_com0/models/enums/min_grade1.py) \| None</code> | Minimum latest trader grade included in the flow. Default B means S/A/B only; unranked traders are excluded.<br>**Default**: <code>MinGrade1.B</code> |
+| <code>platform</code> | <code>[PlatformAllOrStr](xinsider_com0/models/enums/platform_all.py) \| None</code> | Filter by source platform. all is a request-side no-op.<br>**Default**: <code>PlatformAll.ALL</code> |
+| <code>min_grade</code> | <code>[MinGradeCOrStr](xinsider_com0/models/enums/min_grade_c.py) \| None</code> | Minimum latest trader grade included in the flow. Default B means S/A/B only; unranked traders are excluded.<br>**Default**: <code>MinGradeC.B</code> |
 | <code>direction</code> | <code>[DirectionOrStr](xinsider_com0/models/enums/direction.py) \| None</code> | Optional post-aggregate flow direction filter.<br>**Default**: <code>None</code> |
 | <code>x_query_validation</code> | <code>[XQueryValidationOrStr](xinsider_com0/models/enums/x_query_validation.py) \| None</code> | Opt into strict query-name validation. The default is compatible: unknown names are ignored and reported in X-Query-Ignored. With strict, an unknown name returns 400 bad_request with error.reason unknown_query_parameter before the handler runs, including when its percent escape is incomplete.<br>**Default**: <code>None</code> |
 | <code>if_none_match</code> | <code>str \| None</code> | Conditional GET validator from a previous ETag. Matching values return 304 Not Modified with an empty body.<br>**Default**: <code>None</code> |
@@ -3328,7 +3328,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def list_smart_money_flows(*, timeframe: TimeframeOrStr | None = Timeframe._24H, limit: int | None = 20, cursor: str | None = None, category: str | None = None, platform: PlatformOrStr | None = Platform.ALL, min_grade: MinGrade1OrStr | None = MinGrade1.B, direction: DirectionOrStr | None = None, x_query_validation: XQueryValidationOrStr | None = None, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiV1MarketsSmartMoneyFlowsResponse</code></summary>
+<summary><code>def list_smart_money_flows(*, timeframe: TimeframeOrStr | None = Timeframe._24H, limit: int | None = 20, cursor: str | None = None, category: str | None = None, platform: PlatformAllOrStr | None = PlatformAll.ALL, min_grade: MinGradeCOrStr | None = MinGradeC.B, direction: DirectionOrStr | None = None, x_query_validation: XQueryValidationOrStr | None = None, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiV1MarketsSmartMoneyFlowsResponse</code></summary>
 
 <dl>
 <dd>
@@ -3382,8 +3382,8 @@ except ApiError as e:
 | <code>limit</code> | <code>int \| None</code> | Page size. Out-of-range values are clamped to 1..100.<br>**Default**: <code>20</code> |
 | <code>cursor</code> | <code>str \| None</code> | Opaque cursor from previous response's next_cursor. Encodes the first-page as_of timestamp, normalized effective filters, ranking and aggregate collection revisions, plus the last row's absolute net flow and condition_id. A changed filter or collection returns cursor_expired; request the first page again.<br>**Default**: <code>None</code> |
 | <code>category</code> | <code>str \| None</code> | Filter by market category (case-insensitive). A canonical bucket name (e.g. Basketball) matches every provider member that folds into it (NBA, WNBA, NCAAB); a raw provider value also resolves to its bucket. Sports and esports only (#27306): a category outside them returns 400 bad_request with param category and names the accepted buckets.<br>**Default**: <code>None</code> |
-| <code>platform</code> | <code>[PlatformOrStr](xinsider_com0/models/enums/platform.py) \| None</code> | Filter by source platform. all is a request-side no-op.<br>**Default**: <code>Platform.ALL</code> |
-| <code>min_grade</code> | <code>[MinGrade1OrStr](xinsider_com0/models/enums/min_grade1.py) \| None</code> | Minimum latest trader grade included in the flow. Default B means S/A/B only; unranked traders are excluded.<br>**Default**: <code>MinGrade1.B</code> |
+| <code>platform</code> | <code>[PlatformAllOrStr](xinsider_com0/models/enums/platform_all.py) \| None</code> | Filter by source platform. all is a request-side no-op.<br>**Default**: <code>PlatformAll.ALL</code> |
+| <code>min_grade</code> | <code>[MinGradeCOrStr](xinsider_com0/models/enums/min_grade_c.py) \| None</code> | Minimum latest trader grade included in the flow. Default B means S/A/B only; unranked traders are excluded.<br>**Default**: <code>MinGradeC.B</code> |
 | <code>direction</code> | <code>[DirectionOrStr](xinsider_com0/models/enums/direction.py) \| None</code> | Optional post-aggregate flow direction filter.<br>**Default**: <code>None</code> |
 | <code>x_query_validation</code> | <code>[XQueryValidationOrStr](xinsider_com0/models/enums/x_query_validation.py) \| None</code> | Opt into strict query-name validation. The default is compatible: unknown names are ignored and reported in X-Query-Ignored. With strict, an unknown name returns 400 bad_request with error.reason unknown_query_parameter before the handler runs, including when its percent escape is incomplete.<br>**Default**: <code>None</code> |
 | <code>if_none_match</code> | <code>str \| None</code> | Conditional GET validator from a previous ETag. Matching values return 304 Not Modified with an empty body.<br>**Default**: <code>None</code> |
@@ -3573,7 +3573,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def search_markets(q: str, *, limit: int | None = 20, cursor: str | None = None, status: Status14OrStr | None = Status14.ALL, category: str | None = None, x_query_validation: XQueryValidationOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiV1MarketsSearchResponse</code></summary>
+<summary><code>def search_markets(q: str, *, limit: int | None = 20, cursor: str | None = None, status: StatusActiveAllOrStr | None = StatusActiveAll.ALL, category: str | None = None, x_query_validation: XQueryValidationOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiV1MarketsSearchResponse</code></summary>
 
 <dl>
 <dd>
@@ -3626,7 +3626,7 @@ except ApiError as e:
 | <code>q</code> | <code>str</code> | Search query. Must be 1-512 characters before whitespace trimming and non-empty after trimming. |
 | <code>limit</code> | <code>int \| None</code> | Maximum number of matching markets to return. Out-of-range values are clamped to 1..100.<br>**Default**: <code>20</code> |
 | <code>cursor</code> | <code>str \| None</code> | Pagination cursor from previous response's next_cursor.<br>**Default**: <code>None</code> |
-| <code>status</code> | <code>[Status14OrStr](xinsider_com0/models/enums/status14.py) \| None</code> | Filter by market status. A market is closed once Polymarket has closed trading or it has resolved, and active otherwise; all returns both.<br>**Default**: <code>Status14.ALL</code> |
+| <code>status</code> | <code>[StatusActiveAllOrStr](xinsider_com0/models/enums/status_active_all.py) \| None</code> | Filter by market status. A market is closed once Polymarket has closed trading or it has resolved, and active otherwise; all returns both.<br>**Default**: <code>StatusActiveAll.ALL</code> |
 | <code>category</code> | <code>str \| None</code> | Filter by category. Sports and esports only (#27411): a category outside them returns 400 bad_request with param category and names the accepted buckets.<br>**Default**: <code>None</code> |
 | <code>x_query_validation</code> | <code>[XQueryValidationOrStr](xinsider_com0/models/enums/x_query_validation.py) \| None</code> | Opt into strict query-name validation. The default is compatible: unknown names are ignored and reported in X-Query-Ignored. With strict, an unknown name returns 400 bad_request with error.reason unknown_query_parameter before the handler runs, including when its percent escape is incomplete.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](xinsider_com0/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
@@ -4020,7 +4020,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_pick_of_the_day_ledger_entry(pick_id: str, *, x_query_validation: XQueryValidationOrStr | None = None, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiV1PickOfTheDayLedgerResponse1</code></summary>
+<summary><code>def get_pick_of_the_day_ledger_entry(pick_id: str, *, x_query_validation: XQueryValidationOrStr | None = None, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiV1PickOfTheDayLedgerResponseGetPickOfTheDayLedgerEntry</code></summary>
 
 <dl>
 <dd>
@@ -4045,7 +4045,7 @@ Public read of one published pick by its stable decimal-string pick_id. Same pro
 ```python
 try:
     response = client.pick_of_the_day_api.get_pick_of_the_day_ledger_entry("some example string")
-    # TODO: Handle 'response' of type ApiV1PickOfTheDayLedgerResponse1
+    # TODO: Handle 'response' of type ApiV1PickOfTheDayLedgerResponseGetPickOfTheDayLedgerEntry
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetPickOfTheDayLedgerEntryErrorBody
 ```
@@ -4055,7 +4055,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.pick_of_the_day_api.get_pick_of_the_day_ledger_entry("some example string")
-    # TODO: Handle 'response' of type ApiV1PickOfTheDayLedgerResponse1
+    # TODO: Handle 'response' of type ApiV1PickOfTheDayLedgerResponseGetPickOfTheDayLedgerEntry
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetPickOfTheDayLedgerEntryErrorBody
 ```
@@ -4083,7 +4083,7 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV1PickOfTheDayLedgerResponse1](xinsider_com0/models/api_v1_pick_of_the_day_ledger_response1.py)</code> -- Pick of the Day commitment ledger
+**OnSuccess**: <code>[ApiV1PickOfTheDayLedgerResponseGetPickOfTheDayLedgerEntry](xinsider_com0/models/api_v1_pick_of_the_day_ledger_response_get_pick_of_the_day_ledger_entry.py)</code> -- Pick of the Day commitment ledger
 
 **OnError**: <code>[ApiError](xinsider_com0/core/exceptions.py)&#91;[GetPickOfTheDayLedgerEntryErrorBody](xinsider_com0/errors/get_pick_of_the_day_ledger_entry_error.py)&#93;</code>
 
@@ -4107,7 +4107,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 > Source: [Positions](xinsider_com0/apis/positions.py)
 
 <details>
-<summary><code>def list_positions(*, limit: int | None = 20, cursor: str | None = None, consistency: ConsistencyOrStr | None = Consistency.LIVE, min_size: float | None = 100.0, category: str | None = None, condition_id: str | None = None, wallet: list[str] | None = None, wallet_query: list[str] | None = None, min_grade: MinGradeOrStr | None = None, side: Side2OrStr | None = None, x_query_validation: XQueryValidationOrStr | None = None, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiV1PositionsResponse</code></summary>
+<summary><code>def list_positions(*, limit: int | None = 20, cursor: str | None = None, consistency: ConsistencyOrStr | None = Consistency.LIVE, min_size: float | None = 100.0, category: str | None = None, condition_id: str | None = None, wallet: list[str] | None = None, wallet_query: list[str] | None = None, min_grade: MinGradeOrStr | None = None, side: SideListPositionsOrStr | None = None, x_query_validation: XQueryValidationOrStr | None = None, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiV1PositionsResponse</code></summary>
 
 <dl>
 <dd>
@@ -4166,7 +4166,7 @@ except ApiError as e:
 | <code>wallet</code> | <code>list&#91;str&#93; \| None</code> | Scope to one wallet or a book of wallets (repeatable, up to 25 per request; comma-separated values inside one occurrence also work). Each value is a wallet address, a known username, or a trd_-prefixed trader id, resolved like /api/v1/trader/{address}. The response keeps the board's order and cursor, so pages of a book interleave wallets by current_value_usd. An address this API has never tracked returns its mirror rows or an empty list; a username or trader id that resolves to nothing is a 404 naming wallet; more than 25 values is a 400. min_size defaults to 0 when wallet is present.<br>**Default**: <code>None</code> |
 | <code>wallet_query</code> | <code>list&#91;str&#93; \| None</code> | Backward-compatible bracket alias for wallet. Repeatable; same values and limits.<br>**Default**: <code>None</code> |
 | <code>min_grade</code> | <code>[MinGradeOrStr](xinsider_com0/models/enums/min_grade.py) \| None</code> | Minimum trader grade allowlist. `A` matches S and A; `B` matches S, A, B; etc.<br>**Default**: <code>None</code> |
-| <code>side</code> | <code>[Side2OrStr](xinsider_com0/models/enums/side2.py) \| None</code> | Filter by the binary outcome side. `yes` maps to outcome_index=0, `no` to outcome_index=1.<br>**Default**: <code>None</code> |
+| <code>side</code> | <code>[SideListPositionsOrStr](xinsider_com0/models/enums/side_list_positions.py) \| None</code> | Filter by the binary outcome side. `yes` maps to outcome_index=0, `no` to outcome_index=1.<br>**Default**: <code>None</code> |
 | <code>x_query_validation</code> | <code>[XQueryValidationOrStr](xinsider_com0/models/enums/x_query_validation.py) \| None</code> | Opt into strict query-name validation. The default is compatible: unknown names are ignored and reported in X-Query-Ignored. With strict, an unknown name returns 400 bad_request with error.reason unknown_query_parameter before the handler runs, including when its percent escape is incomplete.<br>**Default**: <code>None</code> |
 | <code>if_none_match</code> | <code>str \| None</code> | Conditional GET validator from a previous ETag. Matching values return 304 Not Modified with an empty body.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](xinsider_com0/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
@@ -4631,7 +4631,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 > Source: [SuspiciousTrades](xinsider_com0/apis/suspicious_trades.py)
 
 <details>
-<summary><code>def get_suspicious_trade(id_: str, *, x_query_validation: XQueryValidationOrStr | None = None, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiV1SuspiciousTradesResponse1</code></summary>
+<summary><code>def get_suspicious_trade(id_: str, *, x_query_validation: XQueryValidationOrStr | None = None, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiV1SuspiciousTradesResponseGetSuspiciousTrade</code></summary>
 
 <dl>
 <dd>
@@ -4656,7 +4656,7 @@ Returns one suspicious trade by raw whale_alerts.id or the rf_-prefixed id emitt
 ```python
 try:
     response = client.suspicious_trades.get_suspicious_trade("some example string")
-    # TODO: Handle 'response' of type ApiV1SuspiciousTradesResponse1
+    # TODO: Handle 'response' of type ApiV1SuspiciousTradesResponseGetSuspiciousTrade
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetSuspiciousTradeErrorBody
 ```
@@ -4666,7 +4666,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.suspicious_trades.get_suspicious_trade("some example string")
-    # TODO: Handle 'response' of type ApiV1SuspiciousTradesResponse1
+    # TODO: Handle 'response' of type ApiV1SuspiciousTradesResponseGetSuspiciousTrade
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetSuspiciousTradeErrorBody
 ```
@@ -4694,7 +4694,7 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV1SuspiciousTradesResponse1](xinsider_com0/models/api_v1_suspicious_trades_response1.py)</code> -- Suspicious trade
+**OnSuccess**: <code>[ApiV1SuspiciousTradesResponseGetSuspiciousTrade](xinsider_com0/models/api_v1_suspicious_trades_response_get_suspicious_trade.py)</code> -- Suspicious trade
 
 **OnError**: <code>[ApiError](xinsider_com0/core/exceptions.py)&#91;[GetSuspiciousTradeErrorBody](xinsider_com0/errors/get_suspicious_trade_error.py)&#93;</code>
 
@@ -5239,8 +5239,7 @@ Returns traders for 1-25 wallet addresses or known usernames. Results preserve r
 try:
     response = client.traders.batch_get_traders(
         ApiV1TradersBatchRequest(
-            traders=["swisstony", "0x0000000000000000000000000000000000000000"],
-            expand=[Expand10XinsiderComTradersApi.STRATEGY],
+            traders=["swisstony", "0x0000000000000000000000000000000000000000"], expand=[ExpandVariantKiupkc.STRATEGY]
         ),
     )
     # TODO: Handle 'response' of type ApiV1TradersBatchResponse
@@ -5254,8 +5253,7 @@ except ApiError as e:
 try:
     response = await async_client.traders.batch_get_traders(
         ApiV1TradersBatchRequest(
-            traders=["swisstony", "0x0000000000000000000000000000000000000000"],
-            expand=[Expand10XinsiderComTradersApi.STRATEGY],
+            traders=["swisstony", "0x0000000000000000000000000000000000000000"], expand=[ExpandVariantKiupkc.STRATEGY]
         ),
     )
     # TODO: Handle 'response' of type ApiV1TradersBatchResponse
@@ -5801,7 +5799,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_trader(address: str, *, expand: list[Expand0XinsiderComTradersApiOrStr] | None = None, expand_query: list[Expand10XinsiderComTradersApiOrStr] | None = None, max_age_s: int | None = None, x_query_validation: XQueryValidationOrStr | None = None, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiV1TraderResponse</code></summary>
+<summary><code>def get_trader(address: str, *, expand: list[Expand0XinsiderComTradersApiOrStr] | None = None, expand_query: list[ExpandVariantKiupkcOrStr] | None = None, max_age_s: int | None = None, x_query_validation: XQueryValidationOrStr | None = None, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiV1TraderResponse</code></summary>
 
 <dl>
 <dd>
@@ -5853,7 +5851,7 @@ except ApiError as e:
 | --- | --- | --- |
 | <code>address</code> | <code>str</code> | Ethereum wallet address (0x...), known trader username, or trd_-prefixed trader ID emitted by this API. |
 | <code>expand</code> | <code>list&#91;[Expand0XinsiderComTradersApiOrStr](xinsider_com0/models/enums/expand0_xinsider_com_traders_api.py)&#93; \| None</code> | Backward-compatible alias for expand. Repeatable: strategy, categories, trust. quant_metrics is accepted and returns nothing since 2026-10-27.<br>**Default**: <code>None</code> |
-| <code>expand_query</code> | <code>list&#91;[Expand10XinsiderComTradersApiOrStr](xinsider_com0/models/enums/expand10_xinsider_com_traders_api.py)&#93; \| None</code> | Include heavy fields and trust metadata. Repeatable: strategy, categories, trust. quant_metrics is accepted and returns nothing since 2026-10-27.<br>**Default**: <code>None</code> |
+| <code>expand_query</code> | <code>list&#91;[ExpandVariantKiupkcOrStr](xinsider_com0/models/enums/expand_variant_kiupkc.py)&#93; \| None</code> | Include heavy fields and trust metadata. Repeatable: strategy, categories, trust. quant_metrics is accepted and returns nothing since 2026-10-27.<br>**Default**: <code>None</code> |
 | <code>max_age_s</code> | <code>int \| None</code> | Opt into a whole-response freshness ceiling in seconds. The server returns 200 only when data_quality.status is fresh and data_quality.as_of is no older than this value; otherwise it returns 409 with error.reason=freshness_ceiling_unsatisfied. No refresh or alternate read is attempted.<br>**Default**: <code>None</code> |
 | <code>x_query_validation</code> | <code>[XQueryValidationOrStr](xinsider_com0/models/enums/x_query_validation.py) \| None</code> | Opt into strict query-name validation. The default is compatible: unknown names are ignored and reported in X-Query-Ignored. With strict, an unknown name returns 400 bad_request with error.reason unknown_query_parameter before the handler runs, including when its percent escape is incomplete.<br>**Default**: <code>None</code> |
 | <code>if_none_match</code> | <code>str \| None</code> | Conditional GET validator from a previous ETag. Matching values return 304 Not Modified with an empty body.<br>**Default**: <code>None</code> |
@@ -6904,7 +6902,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def create_webhook(body: CreateWebhookRequest | CreateWebhookRequestDict, *, x_query_validation: XQueryValidationOrStr | None = None, idempotency_key: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiV1WebhooksResponse1</code></summary>
+<summary><code>def create_webhook(body: CreateWebhookRequest | CreateWebhookRequestDict, *, x_query_validation: XQueryValidationOrStr | None = None, idempotency_key: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiV1WebhooksResponseWithoutHasMore</code></summary>
 
 <dl>
 <dd>
@@ -6936,7 +6934,7 @@ try:
         ),
         idempotency_key="wh_idem_01HX7Y9ZQ4K7Z0Q2E4N6A8C1BF",
     )
-    # TODO: Handle 'response' of type ApiV1WebhooksResponse1
+    # TODO: Handle 'response' of type ApiV1WebhooksResponseWithoutHasMore
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateWebhookErrorBody
 ```
@@ -6953,7 +6951,7 @@ try:
         ),
         idempotency_key="wh_idem_01HX7Y9ZQ4K7Z0Q2E4N6A8C1BF",
     )
-    # TODO: Handle 'response' of type ApiV1WebhooksResponse1
+    # TODO: Handle 'response' of type ApiV1WebhooksResponseWithoutHasMore
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateWebhookErrorBody
 ```
@@ -6981,7 +6979,7 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV1WebhooksResponse1](xinsider_com0/models/api_v1_webhooks_response1.py)</code> -- Webhook destination
+**OnSuccess**: <code>[ApiV1WebhooksResponseWithoutHasMore](xinsider_com0/models/api_v1_webhooks_response_without_has_more.py)</code> -- Webhook destination
 
 **OnError**: <code>[ApiError](xinsider_com0/core/exceptions.py)&#91;[CreateWebhookErrorBody](xinsider_com0/errors/create_webhook_error.py)&#93;</code>
 
@@ -7093,7 +7091,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def delete_webhook(id_: int, *, x_query_validation: XQueryValidationOrStr | None = None, idempotency_key: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiV1WebhooksResponse1</code></summary>
+<summary><code>def delete_webhook(id_: int, *, x_query_validation: XQueryValidationOrStr | None = None, idempotency_key: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiV1WebhooksResponseWithoutHasMore</code></summary>
 
 <dl>
 <dd>
@@ -7118,7 +7116,7 @@ Soft-deletes a webhook destination owned by the authenticated API key user. Exis
 ```python
 try:
     response = client.webhooks_api.delete_webhook(1, idempotency_key="wh_idem_01HX7Y9ZQ4K7Z0Q2E4N6A8C1BF")
-    # TODO: Handle 'response' of type ApiV1WebhooksResponse1
+    # TODO: Handle 'response' of type ApiV1WebhooksResponseWithoutHasMore
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type DeleteWebhookErrorBody
 ```
@@ -7128,7 +7126,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.webhooks_api.delete_webhook(1, idempotency_key="wh_idem_01HX7Y9ZQ4K7Z0Q2E4N6A8C1BF")
-    # TODO: Handle 'response' of type ApiV1WebhooksResponse1
+    # TODO: Handle 'response' of type ApiV1WebhooksResponseWithoutHasMore
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type DeleteWebhookErrorBody
 ```
@@ -7156,7 +7154,7 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV1WebhooksResponse1](xinsider_com0/models/api_v1_webhooks_response1.py)</code> -- Webhook destination
+**OnSuccess**: <code>[ApiV1WebhooksResponseWithoutHasMore](xinsider_com0/models/api_v1_webhooks_response_without_has_more.py)</code> -- Webhook destination
 
 **OnError**: <code>[ApiError](xinsider_com0/core/exceptions.py)&#91;[DeleteWebhookErrorBody](xinsider_com0/errors/delete_webhook_error.py)&#93;</code>
 
@@ -7176,7 +7174,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_webhook(id_: int, *, x_query_validation: XQueryValidationOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiV1WebhooksResponse1</code></summary>
+<summary><code>def get_webhook(id_: int, *, x_query_validation: XQueryValidationOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiV1WebhooksResponseWithoutHasMore</code></summary>
 
 <dl>
 <dd>
@@ -7201,7 +7199,7 @@ Returns one webhook destination owned by the authenticated API key user.
 ```python
 try:
     response = client.webhooks_api.get_webhook(1)
-    # TODO: Handle 'response' of type ApiV1WebhooksResponse1
+    # TODO: Handle 'response' of type ApiV1WebhooksResponseWithoutHasMore
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetWebhookErrorBody
 ```
@@ -7211,7 +7209,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.webhooks_api.get_webhook(1)
-    # TODO: Handle 'response' of type ApiV1WebhooksResponse1
+    # TODO: Handle 'response' of type ApiV1WebhooksResponseWithoutHasMore
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetWebhookErrorBody
 ```
@@ -7238,7 +7236,7 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV1WebhooksResponse1](xinsider_com0/models/api_v1_webhooks_response1.py)</code> -- Webhook destination
+**OnSuccess**: <code>[ApiV1WebhooksResponseWithoutHasMore](xinsider_com0/models/api_v1_webhooks_response_without_has_more.py)</code> -- Webhook destination
 
 **OnError**: <code>[ApiError](xinsider_com0/core/exceptions.py)&#91;[GetWebhookErrorBody](xinsider_com0/errors/get_webhook_error.py)&#93;</code>
 
@@ -7930,7 +7928,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def update_webhook(id_: int, body: UpdateWebhookRequest | UpdateWebhookRequestDict, *, x_query_validation: XQueryValidationOrStr | None = None, idempotency_key: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiV1WebhooksResponse1</code></summary>
+<summary><code>def update_webhook(id_: int, body: UpdateWebhookRequest | UpdateWebhookRequestDict, *, x_query_validation: XQueryValidationOrStr | None = None, idempotency_key: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiV1WebhooksResponseWithoutHasMore</code></summary>
 
 <dl>
 <dd>
@@ -7959,7 +7957,7 @@ try:
         UpdateWebhookRequest(name="Updated webhook", enabled=True),
         idempotency_key="wh_idem_01HX7Y9ZQ4K7Z0Q2E4N6A8C1BF",
     )
-    # TODO: Handle 'response' of type ApiV1WebhooksResponse1
+    # TODO: Handle 'response' of type ApiV1WebhooksResponseWithoutHasMore
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UpdateWebhookErrorBody
 ```
@@ -7973,7 +7971,7 @@ try:
         UpdateWebhookRequest(name="Updated webhook", enabled=True),
         idempotency_key="wh_idem_01HX7Y9ZQ4K7Z0Q2E4N6A8C1BF",
     )
-    # TODO: Handle 'response' of type ApiV1WebhooksResponse1
+    # TODO: Handle 'response' of type ApiV1WebhooksResponseWithoutHasMore
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UpdateWebhookErrorBody
 ```
@@ -8002,7 +8000,7 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV1WebhooksResponse1](xinsider_com0/models/api_v1_webhooks_response1.py)</code> -- Webhook destination
+**OnSuccess**: <code>[ApiV1WebhooksResponseWithoutHasMore](xinsider_com0/models/api_v1_webhooks_response_without_has_more.py)</code> -- Webhook destination
 
 **OnError**: <code>[ApiError](xinsider_com0/core/exceptions.py)&#91;[UpdateWebhookErrorBody](xinsider_com0/errors/update_webhook_error.py)&#93;</code>
 

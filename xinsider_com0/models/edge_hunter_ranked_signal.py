@@ -5,9 +5,9 @@ from typing_extensions import TypedDict
 from ..core import RFC3339DateTime, SdkBaseModel
 from .edge_hunter_category_skill import EdgeHunterCategorySkill, EdgeHunterCategorySkillDict
 from .edge_hunter_market_context import EdgeHunterMarketContext, EdgeHunterMarketContextDict
-from .enums.category2 import Category2OrStr
+from .enums.category_edge_hunter_ranked_signal import CategoryEdgeHunterRankedSignalOrStr
 from .enums.net_side import NetSideOrStr
-from .enums.top_grade2 import TopGrade2OrStr
+from .enums.top_grade_edge_hunter_ranked_signal import TopGradeEdgeHunterRankedSignalOrStr
 
 
 class EdgeHunterRankedSignal(SdkBaseModel):
@@ -41,7 +41,7 @@ class EdgeHunterRankedSignal(SdkBaseModel):
     token_id: str | None
     """Polymarket CLOB token id (ERC1155 asset id, decimal string) for the PILED outcome; null when unavailable."""
 
-    category: Category2OrStr | None
+    category: CategoryEdgeHunterRankedSignalOrStr | None
     """Canonical sport bucket (e.g. Basketball, Tennis); null when the raw category has no canonical mapping."""
 
     raw_category: str | None
@@ -82,7 +82,7 @@ class EdgeHunterRankedSignal(SdkBaseModel):
     graded_holders: int
     """Piled-side graded holder count (s_count + a_count + b_count)."""
 
-    top_grade: TopGrade2OrStr | None
+    top_grade: TopGradeEdgeHunterRankedSignalOrStr | None
     """Best grade present on the piled side; null when none."""
 
     smart_score: float | None
@@ -143,7 +143,7 @@ class EdgeHunterRankedSignalDict(TypedDict):
     condition_id: str
     signal_created_at: RFC3339DateTime
     token_id: str | None
-    category: Category2OrStr | None
+    category: CategoryEdgeHunterRankedSignalOrStr | None
     raw_category: str | None
     title: str | None
     event_slug: str | None
@@ -156,7 +156,7 @@ class EdgeHunterRankedSignalDict(TypedDict):
     a_count: int
     b_count: int
     graded_holders: int
-    top_grade: TopGrade2OrStr | None
+    top_grade: TopGradeEdgeHunterRankedSignalOrStr | None
     smart_score: float | None
     volume: float | None
     net_side: NetSideOrStr | None

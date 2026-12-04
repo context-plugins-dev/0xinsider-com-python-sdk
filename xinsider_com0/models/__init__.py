@@ -4,12 +4,14 @@ from .agent_registration import AgentRegistration, AgentRegistrationDict
 from .all import All, AllDict
 from .anchor import Anchor, AnchorDict
 from .api_discovery import ApiDiscovery, ApiDiscoveryDict
+from .api_error0_xinsider_com_mcp_api import ApiError0XinsiderComMcpApi, ApiError0XinsiderComMcpApiDict
 from .api_error_body import ApiErrorBody, ApiErrorBodyDict
 from .api_error_body0_xinsider_com_traders_api import (
     ApiErrorBody0XinsiderComTradersApi,
     ApiErrorBody0XinsiderComTradersApiDict,
 )
 from .api_error_error import ApiErrorError, ApiErrorErrorDict
+from .api_error_error0_xinsider_com_mcp_api import ApiErrorError0XinsiderComMcpApi, ApiErrorError0XinsiderComMcpApiDict
 from .api_error_model import ApiErrorModel, ApiErrorModelDict
 from .api_v1_agents_register_response import ApiV1AgentsRegisterResponse, ApiV1AgentsRegisterResponseDict
 from .api_v1_content_search_response import ApiV1ContentSearchResponse, ApiV1ContentSearchResponseDict
@@ -17,10 +19,13 @@ from .api_v1_coverage_response import ApiV1CoverageResponse, ApiV1CoverageRespon
 from .api_v1_datasets_whale_trades_request import ApiV1DatasetsWhaleTradesRequest, ApiV1DatasetsWhaleTradesRequestDict
 from .api_v1_events_feed_since_response import ApiV1EventsFeedSinceResponse, ApiV1EventsFeedSinceResponseDict
 from .api_v1_games_response import ApiV1GamesResponse, ApiV1GamesResponseDict
-from .api_v1_games_response1 import ApiV1GamesResponse1, ApiV1GamesResponse1Dict
+from .api_v1_games_response_get_game import ApiV1GamesResponseGetGame, ApiV1GamesResponseGetGameDict
 from .api_v1_health_response import ApiV1HealthResponse, ApiV1HealthResponseDict
 from .api_v1_insider_radar_response import ApiV1InsiderRadarResponse, ApiV1InsiderRadarResponseDict
-from .api_v1_insider_radar_response1 import ApiV1InsiderRadarResponse1, ApiV1InsiderRadarResponse1Dict
+from .api_v1_insider_radar_response_get_insider_radar_flag import (
+    ApiV1InsiderRadarResponseGetInsiderRadarFlag,
+    ApiV1InsiderRadarResponseGetInsiderRadarFlagDict,
+)
 from .api_v1_large_positions_response import ApiV1LargePositionsResponse, ApiV1LargePositionsResponseDict
 from .api_v1_large_trades_counterparties_executions_makers_response import (
     ApiV1LargeTradesCounterpartiesExecutionsMakersResponse,
@@ -32,7 +37,10 @@ from .api_v1_large_trades_counterparties_executions_response import (
 )
 from .api_v1_large_trades_history_response import ApiV1LargeTradesHistoryResponse, ApiV1LargeTradesHistoryResponseDict
 from .api_v1_large_trades_response import ApiV1LargeTradesResponse, ApiV1LargeTradesResponseDict
-from .api_v1_large_trades_response1 import ApiV1LargeTradesResponse1, ApiV1LargeTradesResponse1Dict
+from .api_v1_large_trades_response_get_large_trade import (
+    ApiV1LargeTradesResponseGetLargeTrade,
+    ApiV1LargeTradesResponseGetLargeTradeDict,
+)
 from .api_v1_leaderboard_response import ApiV1LeaderboardResponse, ApiV1LeaderboardResponseDict
 from .api_v1_leaderboard_trending_response import ApiV1LeaderboardTrendingResponse, ApiV1LeaderboardTrendingResponseDict
 from .api_v1_market_candles_response import ApiV1MarketCandlesResponse, ApiV1MarketCandlesResponseDict
@@ -61,9 +69,9 @@ from .api_v1_pick_of_the_day_archive_response import (
     ApiV1PickOfTheDayArchiveResponseDict,
 )
 from .api_v1_pick_of_the_day_ledger_response import ApiV1PickOfTheDayLedgerResponse, ApiV1PickOfTheDayLedgerResponseDict
-from .api_v1_pick_of_the_day_ledger_response1 import (
-    ApiV1PickOfTheDayLedgerResponse1,
-    ApiV1PickOfTheDayLedgerResponse1Dict,
+from .api_v1_pick_of_the_day_ledger_response_get_pick_of_the_day_ledger_entry import (
+    ApiV1PickOfTheDayLedgerResponseGetPickOfTheDayLedgerEntry,
+    ApiV1PickOfTheDayLedgerResponseGetPickOfTheDayLedgerEntryDict,
 )
 from .api_v1_pick_of_the_day_response import ApiV1PickOfTheDayResponse, ApiV1PickOfTheDayResponseDict
 from .api_v1_platforms_response import ApiV1PlatformsResponse, ApiV1PlatformsResponseDict
@@ -74,7 +82,10 @@ from .api_v1_reports_response import ApiV1ReportsResponse, ApiV1ReportsResponseD
 from .api_v1_reports_weekly_response import ApiV1ReportsWeeklyResponse, ApiV1ReportsWeeklyResponseDict
 from .api_v1_response import ApiV1Response, ApiV1ResponseDict
 from .api_v1_suspicious_trades_response import ApiV1SuspiciousTradesResponse, ApiV1SuspiciousTradesResponseDict
-from .api_v1_suspicious_trades_response1 import ApiV1SuspiciousTradesResponse1, ApiV1SuspiciousTradesResponse1Dict
+from .api_v1_suspicious_trades_response_get_suspicious_trade import (
+    ApiV1SuspiciousTradesResponseGetSuspiciousTrade,
+    ApiV1SuspiciousTradesResponseGetSuspiciousTradeDict,
+)
 from .api_v1_trader_categories_response import ApiV1TraderCategoriesResponse, ApiV1TraderCategoriesResponseDict
 from .api_v1_trader_context_response import ApiV1TraderContextResponse, ApiV1TraderContextResponseDict
 from .api_v1_trader_export_response import ApiV1TraderExportResponse, ApiV1TraderExportResponseDict
@@ -98,7 +109,10 @@ from .api_v1_webhooks_deliveries_redeliver_response import (
 from .api_v1_webhooks_deliveries_response import ApiV1WebhooksDeliveriesResponse, ApiV1WebhooksDeliveriesResponseDict
 from .api_v1_webhooks_events_response import ApiV1WebhooksEventsResponse, ApiV1WebhooksEventsResponseDict
 from .api_v1_webhooks_response import ApiV1WebhooksResponse, ApiV1WebhooksResponseDict
-from .api_v1_webhooks_response1 import ApiV1WebhooksResponse1, ApiV1WebhooksResponse1Dict
+from .api_v1_webhooks_response_without_has_more import (
+    ApiV1WebhooksResponseWithoutHasMore,
+    ApiV1WebhooksResponseWithoutHasMoreDict,
+)
 from .api_v1_webhooks_rotate_secret_activate_response import (
     ApiV1WebhooksRotateSecretActivateResponse,
     ApiV1WebhooksRotateSecretActivateResponseDict,
@@ -130,9 +144,12 @@ from .api_v1_whale_trades_counterparties_executions_response import (
 )
 from .api_v1_whale_trades_history_response import ApiV1WhaleTradesHistoryResponse, ApiV1WhaleTradesHistoryResponseDict
 from .api_v1_whale_trades_response import ApiV1WhaleTradesResponse, ApiV1WhaleTradesResponseDict
-from .api_v1_whale_trades_response1 import ApiV1WhaleTradesResponse1, ApiV1WhaleTradesResponse1Dict
+from .api_v1_whale_trades_response_get_whale_trade import (
+    ApiV1WhaleTradesResponseGetWhaleTrade,
+    ApiV1WhaleTradesResponseGetWhaleTradeDict,
+)
 from .artifact import Artifact, ArtifactDict
-from .artifact1 import Artifact1, Artifact1Dict
+from .artifact_data import ArtifactData, ArtifactDataDict
 from .background_jobs import BackgroundJobs, BackgroundJobsDict
 from .batch_market_flow_item import BatchMarketFlowItem, BatchMarketFlowItemDict
 from .batch_rate_limit_meta import BatchRateLimitMeta, BatchRateLimitMetaDict
@@ -142,10 +159,6 @@ from .candle import Candle, CandleDict
 from .category_skill_model_readiness import CategorySkillModelReadiness, CategorySkillModelReadinessDict
 from .category_skill_status_counts import CategorySkillStatusCounts, CategorySkillStatusCountsDict
 from .category_skill_v2 import CategorySkillV2, CategorySkillV2Dict
-from .category_skill_v20_xinsider_com_traders_api import (
-    CategorySkillV20XinsiderComTradersApi,
-    CategorySkillV20XinsiderComTradersApiDict,
-)
 from .category_win_record import CategoryWinRecord, CategoryWinRecordDict
 from .category_win_record0_xinsider_com_pick_of_the_day_api import (
     CategoryWinRecord0XinsiderComPickOfTheDayApi,
@@ -189,27 +202,27 @@ from .data import Data, DataDict
 from .data0_xinsider_com_system_api import Data0XinsiderComSystemApi, Data0XinsiderComSystemApiDict
 from .data0_xinsider_com_traders_api import Data0XinsiderComTradersApi, Data0XinsiderComTradersApiDict
 from .data0_xinsider_com_usage_api import Data0XinsiderComUsageApi, Data0XinsiderComUsageApiDict
-from .data1 import Data1, Data1Dict
 from .data_quality import DataQuality, DataQualityDict
 from .data_quality0_xinsider_com_traders_api import (
     DataQuality0XinsiderComTradersApi,
     DataQuality0XinsiderComTradersApiDict,
 )
-from .data_quality1 import DataQuality1, DataQuality1Dict
-from .data_quality10_xinsider_com_traders_api import (
-    DataQuality10XinsiderComTradersApi,
-    DataQuality10XinsiderComTradersApiDict,
+from .data_quality_api_v1_positions_response import (
+    DataQualityApiV1PositionsResponse,
+    DataQualityApiV1PositionsResponseDict,
 )
 from .data_quality_group import DataQualityGroup, DataQualityGroupDict
-from .data_quality_group0_xinsider_com_traders_api import (
-    DataQualityGroup0XinsiderComTradersApi,
-    DataQualityGroup0XinsiderComTradersApiDict,
-)
+from .data_quality_trader import DataQualityTrader, DataQualityTraderDict
+from .data_quality_variant_zujkps import DataQualityVariantZujkps, DataQualityVariantZujkpsDict
+from .data_whale_dataset_job import DataWhaleDatasetJob, DataWhaleDatasetJobDict
 from .drawdown import Drawdown, DrawdownDict
 from .edge_hunter_board import EdgeHunterBoard, EdgeHunterBoardDict
 from .edge_hunter_board_response import EdgeHunterBoardResponse, EdgeHunterBoardResponseDict
 from .edge_hunter_category_skill import EdgeHunterCategorySkill, EdgeHunterCategorySkillDict
-from .edge_hunter_category_skill2 import EdgeHunterCategorySkill2, EdgeHunterCategorySkill2Dict
+from .edge_hunter_category_skill_edge_hunter_signal import (
+    EdgeHunterCategorySkillEdgeHunterSignal,
+    EdgeHunterCategorySkillEdgeHunterSignalDict,
+)
 from .edge_hunter_funnel_report import EdgeHunterFunnelReport, EdgeHunterFunnelReportDict
 from .edge_hunter_market_context import EdgeHunterMarketContext, EdgeHunterMarketContextDict
 from .edge_hunter_observation import EdgeHunterObservation, EdgeHunterObservationDict
@@ -226,26 +239,25 @@ from .edge_hunter_price import EdgeHunterPrice, EdgeHunterPriceDict
 from .edge_hunter_ranked_signal import EdgeHunterRankedSignal, EdgeHunterRankedSignalDict
 from .edge_hunter_row import EdgeHunterRow, EdgeHunterRowDict
 from .edge_hunter_selection import EdgeHunterSelection, EdgeHunterSelectionDict
-from .edge_hunter_selection1 import EdgeHunterSelection1, EdgeHunterSelection1Dict
+from .edge_hunter_selection_variant_kmgtju import EdgeHunterSelectionVariantKmgtju, EdgeHunterSelectionVariantKmgtjuDict
 from .edge_hunter_signal import EdgeHunterSignal, EdgeHunterSignalDict
 from .edge_hunter_signals_response import EdgeHunterSignalsResponse, EdgeHunterSignalsResponseDict
 from .edge_hunter_sport_funnel_report import EdgeHunterSportFunnelReport, EdgeHunterSportFunnelReportDict
 from .entitlement import Entitlement, EntitlementDict
 from .entry import Entry, EntryDict
 from .error import Error, ErrorDict
+from .error0_xinsider_com_games_api import Error0XinsiderComGamesApi, Error0XinsiderComGamesApiDict
 from .error0_xinsider_com_markets_api import Error0XinsiderComMarketsApi, Error0XinsiderComMarketsApiDict
 from .error0_xinsider_com_mcp_api import Error0XinsiderComMcpApi, Error0XinsiderComMcpApiDict
+from .error_with_doc_url import ErrorWithDocUrl, ErrorWithDocUrlDict
 from .event_replay_event import EventReplayEvent, EventReplayEventDict
 from .event_replay_freshness import EventReplayFreshness, EventReplayFreshnessDict
 from .event_replay_meta import EventReplayMeta, EventReplayMetaDict
 from .event_replay_source import EventReplaySource, EventReplaySourceDict
 from .exact_decimal import ExactDecimal, ExactDecimalDict
-from .exact_decimal1 import ExactDecimal1, ExactDecimal1Dict
-from .exact_decimal3 import ExactDecimal3, ExactDecimal3Dict
-from .exact_decimal10_xinsider_com_traders_api import (
-    ExactDecimal10XinsiderComTradersApi,
-    ExactDecimal10XinsiderComTradersApiDict,
-)
+from .exact_decimal_position_exact import ExactDecimalPositionExact, ExactDecimalPositionExactDict
+from .exact_decimal_trader_pnl_exact import ExactDecimalTraderPnlExact, ExactDecimalTraderPnlExactDict
+from .exact_decimal_trader_stats_exact import ExactDecimalTraderStatsExact, ExactDecimalTraderStatsExactDict
 from .explore_facet_value import ExploreFacetValue, ExploreFacetValueDict
 from .explore_facets import ExploreFacets, ExploreFacetsDict
 from .explore_group import ExploreGroup, ExploreGroupDict
@@ -265,8 +277,8 @@ from .export_source_range import ExportSourceRange, ExportSourceRangeDict
 from .export_volume_reconciliation import ExportVolumeReconciliation, ExportVolumeReconciliationDict
 from .filters import Filters, FiltersDict
 from .freshness import Freshness, FreshnessDict
-from .freshness1 import Freshness1, Freshness1Dict
 from .freshness_failure import FreshnessFailure, FreshnessFailureDict
+from .freshness_market_snapshot import FreshnessMarketSnapshot, FreshnessMarketSnapshotDict
 from .game import Game, GameDict
 from .game_competitor import GameCompetitor, GameCompetitorDict
 from .game_coverage import GameCoverage, GameCoverageDict
@@ -277,7 +289,7 @@ from .game_market_price_incomplete import GameMarketPriceIncomplete, GameMarketP
 from .game_market_price_invalid import GameMarketPriceInvalid, GameMarketPriceInvalidDict
 from .game_market_price_paired import GameMarketPricePaired, GameMarketPricePairedDict
 from .game_market_prices import GameMarketPrices, GameMarketPricesDict
-from .game_market_prices2 import GameMarketPrices2, GameMarketPrices2Dict
+from .game_market_prices_game_market import GameMarketPricesGameMarket, GameMarketPricesGameMarketDict
 from .game_status import GameStatus, GameStatusDict
 from .games_coverage import GamesCoverage, GamesCoverageDict
 from .holder_category_evidence import HolderCategoryEvidence, HolderCategoryEvidenceDict
@@ -314,8 +326,6 @@ from .market0_xinsider_com_large_positions_api import (
 )
 from .market0_xinsider_com_markets_api import Market0XinsiderComMarketsApi, Market0XinsiderComMarketsApiDict
 from .market0_xinsider_com_positions_api import Market0XinsiderComPositionsApi, Market0XinsiderComPositionsApiDict
-from .market1 import Market1, Market1Dict
-from .market2 import Market2, Market2Dict
 from .market_candles import MarketCandles, MarketCandlesDict
 from .market_flow import MarketFlow, MarketFlowDict
 from .market_holder import MarketHolder, MarketHolderDict
@@ -323,24 +333,29 @@ from .market_holders_market import MarketHoldersMarket, MarketHoldersMarketDict
 from .market_holders_scan import MarketHoldersScan, MarketHoldersScanDict
 from .market_holders_side_grades import MarketHoldersSideGrades, MarketHoldersSideGradesDict
 from .market_holders_totals import MarketHoldersTotals, MarketHoldersTotalsDict
+from .market_market_snapshot import MarketMarketSnapshot, MarketMarketSnapshotDict
 from .market_search_result import MarketSearchResult, MarketSearchResultDict
+from .market_smart_money_flow_market import MarketSmartMoneyFlowMarket, MarketSmartMoneyFlowMarketDict
 from .market_snapshot import MarketSnapshot, MarketSnapshotDict
 from .market_snapshot_freshness import MarketSnapshotFreshness, MarketSnapshotFreshnessDict
-from .market_snapshot_freshness1 import MarketSnapshotFreshness1, MarketSnapshotFreshness1Dict
+from .market_snapshot_freshness_freshness import MarketSnapshotFreshnessFreshness, MarketSnapshotFreshnessFreshnessDict
 from .market_snapshot_top_of_book import MarketSnapshotTopOfBook, MarketSnapshotTopOfBookDict
 from .market_snapshot_trust import MarketSnapshotTrust, MarketSnapshotTrustDict
-from .market_snapshot_trust1 import MarketSnapshotTrust1, MarketSnapshotTrust1Dict
+from .market_snapshot_trust_market_snapshot import (
+    MarketSnapshotTrustMarketSnapshot,
+    MarketSnapshotTrustMarketSnapshotDict,
+)
 from .mcp_json_rpc_error import McpJsonRpcError, McpJsonRpcErrorDict
 from .mcp_json_rpc_error_error import McpJsonRpcErrorError, McpJsonRpcErrorErrorDict
 from .monthly import Monthly, MonthlyDict
 from .monthly_quota import MonthlyQuota, MonthlyQuotaDict
 from .observation import Observation, ObservationDict
-from .outcome1 import Outcome1, Outcome1Dict
 from .outcome_candles import OutcomeCandles, OutcomeCandlesDict
+from .outcome_market_snapshot import OutcomeMarketSnapshot, OutcomeMarketSnapshotDict
 from .payload import Payload, PayloadDict
 from .pick_holder import PickHolder, PickHolderDict
 from .pick_lead_backer import PickLeadBacker, PickLeadBackerDict
-from .pick_lead_backer1 import PickLeadBacker1, PickLeadBacker1Dict
+from .pick_lead_backer_pick_of_the_day import PickLeadBackerPickOfTheDay, PickLeadBackerPickOfTheDayDict
 from .pick_of_the_day import PickOfTheDay, PickOfTheDayDict
 from .pick_of_the_day_archive import PickOfTheDayArchive, PickOfTheDayArchiveDict
 from .pick_of_the_day_archive_day import PickOfTheDayArchiveDay, PickOfTheDayArchiveDayDict
@@ -361,22 +376,22 @@ from .pick_sports_context import PickSportsContext, PickSportsContextDict
 from .pick_sports_team import PickSportsTeam, PickSportsTeamDict
 from .platform_capabilities import PlatformCapabilities, PlatformCapabilitiesDict
 from .platforms import Platforms, PlatformsDict
-from .platforms1 import Platforms1, Platforms1Dict
+from .platforms_with_polymarket import PlatformsWithPolymarket, PlatformsWithPolymarketDict
 from .pnl import Pnl, PnlDict
 from .pnl_correction import PnlCorrection, PnlCorrectionDict
-from .pnl_correction2 import PnlCorrection2, PnlCorrection2Dict
-from .pnl_correction3 import PnlCorrection3, PnlCorrection3Dict
-from .pnl_correction20_xinsider_com_traders_api import (
-    PnlCorrection20XinsiderComTradersApi,
-    PnlCorrection20XinsiderComTradersApiDict,
-)
+from .pnl_correction_leaderboard_entry import PnlCorrectionLeaderboardEntry, PnlCorrectionLeaderboardEntryDict
+from .pnl_correction_pnl import PnlCorrectionPnl, PnlCorrectionPnlDict
+from .pnl_correction_trending_wallet import PnlCorrectionTrendingWallet, PnlCorrectionTrendingWalletDict
 from .position import Position, PositionDict
 from .position_exact import PositionExact, PositionExactDict
-from .position_exact2 import PositionExact2, PositionExact2Dict
+from .position_exact_position import PositionExactPosition, PositionExactPositionDict
 from .position_summary import PositionSummary, PositionSummaryDict
 from .position_timeline_event import PositionTimelineEvent, PositionTimelineEventDict
 from .potd_entry_authorization import PotdEntryAuthorization, PotdEntryAuthorizationDict
-from .potd_entry_authorization2 import PotdEntryAuthorization2, PotdEntryAuthorization2Dict
+from .potd_entry_authorization_pick_of_the_day import (
+    PotdEntryAuthorizationPickOfTheDay,
+    PotdEntryAuthorizationPickOfTheDayDict,
+)
 from .proof_pending_pick_slot import ProofPendingPickSlot, ProofPendingPickSlotDict
 from .qualifying_expert import QualifyingExpert, QualifyingExpertDict
 from .quant_metrics import QuantMetrics, QuantMetricsDict
@@ -399,13 +414,13 @@ from .scores0_xinsider_com_insider_radar_api import (
 )
 from .series import Series, SeriesDict
 from .sharp_money import SharpMoney, SharpMoneyDict
-from .sharp_money1 import SharpMoney1, SharpMoney1Dict
 from .sharp_money_flow_detected_data import SharpMoneyFlowDetectedData, SharpMoneyFlowDetectedDataDict
 from .sharp_money_flow_detected_request import SharpMoneyFlowDetectedRequest, SharpMoneyFlowDetectedRequestDict
+from .sharp_money_smart_money_flow_market import SharpMoneySmartMoneyFlowMarket, SharpMoneySmartMoneyFlowMarketDict
 from .smart_money import SmartMoney, SmartMoneyDict
-from .smart_money1 import SmartMoney1, SmartMoney1Dict
 from .smart_money_flow_detected_request import SmartMoneyFlowDetectedRequest, SmartMoneyFlowDetectedRequestDict
 from .smart_money_flow_market import SmartMoneyFlowMarket, SmartMoneyFlowMarketDict
+from .smart_money_smart_money_flow_market import SmartMoneySmartMoneyFlowMarket, SmartMoneySmartMoneyFlowMarketDict
 from .snapshot import Snapshot, SnapshotDict
 from .snapshot_completeness import SnapshotCompleteness, SnapshotCompletenessDict
 from .snapshot_state import SnapshotState, SnapshotStateDict
@@ -415,7 +430,7 @@ from .source0_xinsider_com_large_trades_api import (
 )
 from .sports import Sports, SportsDict
 from .stats import Stats, StatsDict
-from .stats1 import Stats1, Stats1Dict
+from .stats_trader_pnl import StatsTraderPnl, StatsTraderPnlDict
 from .strategy0_xinsider_com_traders_api import Strategy0XinsiderComTradersApi, Strategy0XinsiderComTradersApiDict
 from .subsystems import Subsystems, SubsystemsDict
 from .suspicious_trade import SuspiciousTrade, SuspiciousTradeDict
@@ -453,31 +468,49 @@ from .trader_export_trade_watermark import TraderExportTradeWatermark, TraderExp
 from .trader_grade_at import TraderGradeAt, TraderGradeAtDict
 from .trader_pnl import TraderPnl, TraderPnlDict
 from .trader_pnl_exact import TraderPnlExact, TraderPnlExactDict
-from .trader_pnl_exact1 import TraderPnlExact1, TraderPnlExact1Dict
+from .trader_pnl_exact_pnl import TraderPnlExactPnl, TraderPnlExactPnlDict
 from .trader_pnl_in_scope import TraderPnlInScope, TraderPnlInScopeDict
-from .trader_pnl_in_scope1 import TraderPnlInScope1, TraderPnlInScope1Dict
-from .trader_pnl_in_scope10_xinsider_com_traders_api import (
-    TraderPnlInScope10XinsiderComTradersApi,
-    TraderPnlInScope10XinsiderComTradersApiDict,
+from .trader_pnl_in_scope_leaderboard_entry import (
+    TraderPnlInScopeLeaderboardEntry,
+    TraderPnlInScopeLeaderboardEntryDict,
 )
+from .trader_pnl_in_scope_pnl import TraderPnlInScopePnl, TraderPnlInScopePnlDict
 from .trader_stats_exact import TraderStatsExact, TraderStatsExactDict
-from .trader_stats_exact2 import TraderStatsExact2, TraderStatsExact2Dict
+from .trader_stats_exact_stats import TraderStatsExactStats, TraderStatsExactStatsDict
 from .trader_synced_data import TraderSyncedData, TraderSyncedDataDict
 from .trader_synced_request import TraderSyncedRequest, TraderSyncedRequestDict
 from .trader_trust import TraderTrust, TraderTrustDict
-from .trader_trust2 import TraderTrust2, TraderTrust2Dict
+from .trader_trust_trader import TraderTrustTrader, TraderTrustTraderDict
 from .trending_wallet import TrendingWallet, TrendingWalletDict
 from .trust_completeness import TrustCompleteness, TrustCompletenessDict
 from .trust_freshness import TrustFreshness, TrustFreshnessDict
 from .trust_metadata import TrustMetadata, TrustMetadataDict
-from .trust_metadata1 import TrustMetadata1, TrustMetadata1Dict
-from .trust_metadata2 import TrustMetadata2, TrustMetadata2Dict
-from .trust_metadata3 import TrustMetadata3, TrustMetadata3Dict
-from .trust_metadata5 import TrustMetadata5, TrustMetadata5Dict
-from .trust_metadata6 import TrustMetadata6, TrustMetadata6Dict
-from .trust_metadata7 import TrustMetadata7, TrustMetadata7Dict
-from .trust_metadata8 import TrustMetadata8, TrustMetadata8Dict
-from .trust_metadata9 import TrustMetadata9, TrustMetadata9Dict
+from .trust_metadata_trader_trust import TrustMetadataTraderTrust, TrustMetadataTraderTrustDict
+from .trust_metadata_trader_trust_variant_fgmfgx import (
+    TrustMetadataTraderTrustVariantFgmfgx,
+    TrustMetadataTraderTrustVariantFgmfgxDict,
+)
+from .trust_metadata_trader_trust_variant_hlytew import (
+    TrustMetadataTraderTrustVariantHlytew,
+    TrustMetadataTraderTrustVariantHlytewDict,
+)
+from .trust_metadata_trader_trust_variant_nmifkl import (
+    TrustMetadataTraderTrustVariantNmifkl,
+    TrustMetadataTraderTrustVariantNmifklDict,
+)
+from .trust_metadata_trader_trust_variant_qvrawz import (
+    TrustMetadataTraderTrustVariantQvrawz,
+    TrustMetadataTraderTrustVariantQvrawzDict,
+)
+from .trust_metadata_trader_trust_variant_retkza import (
+    TrustMetadataTraderTrustVariantRetkza,
+    TrustMetadataTraderTrustVariantRetkzaDict,
+)
+from .trust_metadata_trader_trust_variant_ykhbuc import (
+    TrustMetadataTraderTrustVariantYkhbuc,
+    TrustMetadataTraderTrustVariantYkhbucDict,
+)
+from .trust_metadata_variant_oybern import TrustMetadataVariantOybern, TrustMetadataVariantOybernDict
 from .trust_reconciliation import TrustReconciliation, TrustReconciliationDict
 from .trust_source import TrustSource, TrustSourceDict
 from .unions import (
@@ -492,8 +525,8 @@ from .unions import (
     GameMarketProviderPrices,
     GameMarketProviderPricesDict,
     Id,
-    Id1,
-    Id1Dict,
+    IdApiV1McpRequest,
+    IdApiV1McpRequestDict,
     IdDict,
     MinSize,
     MinSizeDict,
@@ -538,11 +571,15 @@ __all__ = [
     "AnchorDict",
     "ApiDiscovery",
     "ApiDiscoveryDict",
+    "ApiError0XinsiderComMcpApi",
+    "ApiError0XinsiderComMcpApiDict",
     "ApiErrorBody",
     "ApiErrorBody0XinsiderComTradersApi",
     "ApiErrorBody0XinsiderComTradersApiDict",
     "ApiErrorBodyDict",
     "ApiErrorError",
+    "ApiErrorError0XinsiderComMcpApi",
+    "ApiErrorError0XinsiderComMcpApiDict",
     "ApiErrorErrorDict",
     "ApiErrorModel",
     "ApiErrorModelDict",
@@ -559,15 +596,15 @@ __all__ = [
     "ApiV1EventsFeedSinceResponse",
     "ApiV1EventsFeedSinceResponseDict",
     "ApiV1GamesResponse",
-    "ApiV1GamesResponse1",
-    "ApiV1GamesResponse1Dict",
     "ApiV1GamesResponseDict",
+    "ApiV1GamesResponseGetGame",
+    "ApiV1GamesResponseGetGameDict",
     "ApiV1HealthResponse",
     "ApiV1HealthResponseDict",
     "ApiV1InsiderRadarResponse",
-    "ApiV1InsiderRadarResponse1",
-    "ApiV1InsiderRadarResponse1Dict",
     "ApiV1InsiderRadarResponseDict",
+    "ApiV1InsiderRadarResponseGetInsiderRadarFlag",
+    "ApiV1InsiderRadarResponseGetInsiderRadarFlagDict",
     "ApiV1LargePositionsResponse",
     "ApiV1LargePositionsResponseDict",
     "ApiV1LargeTradesCounterpartiesExecutionsMakersResponse",
@@ -577,9 +614,9 @@ __all__ = [
     "ApiV1LargeTradesHistoryResponse",
     "ApiV1LargeTradesHistoryResponseDict",
     "ApiV1LargeTradesResponse",
-    "ApiV1LargeTradesResponse1",
-    "ApiV1LargeTradesResponse1Dict",
     "ApiV1LargeTradesResponseDict",
+    "ApiV1LargeTradesResponseGetLargeTrade",
+    "ApiV1LargeTradesResponseGetLargeTradeDict",
     "ApiV1LeaderboardResponse",
     "ApiV1LeaderboardResponseDict",
     "ApiV1LeaderboardTrendingResponse",
@@ -617,9 +654,9 @@ __all__ = [
     "ApiV1PickOfTheDayArchiveResponse",
     "ApiV1PickOfTheDayArchiveResponseDict",
     "ApiV1PickOfTheDayLedgerResponse",
-    "ApiV1PickOfTheDayLedgerResponse1",
-    "ApiV1PickOfTheDayLedgerResponse1Dict",
     "ApiV1PickOfTheDayLedgerResponseDict",
+    "ApiV1PickOfTheDayLedgerResponseGetPickOfTheDayLedgerEntry",
+    "ApiV1PickOfTheDayLedgerResponseGetPickOfTheDayLedgerEntryDict",
     "ApiV1PickOfTheDayResponse",
     "ApiV1PickOfTheDayResponseDict",
     "ApiV1PlatformsResponse",
@@ -637,9 +674,9 @@ __all__ = [
     "ApiV1Response",
     "ApiV1ResponseDict",
     "ApiV1SuspiciousTradesResponse",
-    "ApiV1SuspiciousTradesResponse1",
-    "ApiV1SuspiciousTradesResponse1Dict",
     "ApiV1SuspiciousTradesResponseDict",
+    "ApiV1SuspiciousTradesResponseGetSuspiciousTrade",
+    "ApiV1SuspiciousTradesResponseGetSuspiciousTradeDict",
     "ApiV1TraderCategoriesResponse",
     "ApiV1TraderCategoriesResponseDict",
     "ApiV1TraderContextResponse",
@@ -667,9 +704,9 @@ __all__ = [
     "ApiV1WebhooksEventsResponse",
     "ApiV1WebhooksEventsResponseDict",
     "ApiV1WebhooksResponse",
-    "ApiV1WebhooksResponse1",
-    "ApiV1WebhooksResponse1Dict",
     "ApiV1WebhooksResponseDict",
+    "ApiV1WebhooksResponseWithoutHasMore",
+    "ApiV1WebhooksResponseWithoutHasMoreDict",
     "ApiV1WebhooksRotateSecretActivateResponse",
     "ApiV1WebhooksRotateSecretActivateResponseDict",
     "ApiV1WebhooksRotateSecretPrepareResponse",
@@ -689,12 +726,12 @@ __all__ = [
     "ApiV1WhaleTradesHistoryResponse",
     "ApiV1WhaleTradesHistoryResponseDict",
     "ApiV1WhaleTradesResponse",
-    "ApiV1WhaleTradesResponse1",
-    "ApiV1WhaleTradesResponse1Dict",
     "ApiV1WhaleTradesResponseDict",
+    "ApiV1WhaleTradesResponseGetWhaleTrade",
+    "ApiV1WhaleTradesResponseGetWhaleTradeDict",
     "Artifact",
-    "Artifact1",
-    "Artifact1Dict",
+    "ArtifactData",
+    "ArtifactDataDict",
     "ArtifactDict",
     "BackgroundJobs",
     "BackgroundJobsDict",
@@ -713,8 +750,6 @@ __all__ = [
     "CategorySkillStatusCounts",
     "CategorySkillStatusCountsDict",
     "CategorySkillV2",
-    "CategorySkillV20XinsiderComTradersApi",
-    "CategorySkillV20XinsiderComTradersApiDict",
     "CategorySkillV2Dict",
     "CategoryWinRecord",
     "CategoryWinRecord0XinsiderComPickOfTheDayApi",
@@ -787,21 +822,21 @@ __all__ = [
     "Data0XinsiderComTradersApiDict",
     "Data0XinsiderComUsageApi",
     "Data0XinsiderComUsageApiDict",
-    "Data1",
-    "Data1Dict",
     "DataDict",
     "DataQuality",
     "DataQuality0XinsiderComTradersApi",
     "DataQuality0XinsiderComTradersApiDict",
-    "DataQuality1",
-    "DataQuality10XinsiderComTradersApi",
-    "DataQuality10XinsiderComTradersApiDict",
-    "DataQuality1Dict",
+    "DataQualityApiV1PositionsResponse",
+    "DataQualityApiV1PositionsResponseDict",
     "DataQualityDict",
     "DataQualityGroup",
-    "DataQualityGroup0XinsiderComTradersApi",
-    "DataQualityGroup0XinsiderComTradersApiDict",
     "DataQualityGroupDict",
+    "DataQualityTrader",
+    "DataQualityTraderDict",
+    "DataQualityVariantZujkps",
+    "DataQualityVariantZujkpsDict",
+    "DataWhaleDatasetJob",
+    "DataWhaleDatasetJobDict",
     "Drawdown",
     "DrawdownDict",
     "EdgeHunterBoard",
@@ -809,9 +844,9 @@ __all__ = [
     "EdgeHunterBoardResponse",
     "EdgeHunterBoardResponseDict",
     "EdgeHunterCategorySkill",
-    "EdgeHunterCategorySkill2",
-    "EdgeHunterCategorySkill2Dict",
     "EdgeHunterCategorySkillDict",
+    "EdgeHunterCategorySkillEdgeHunterSignal",
+    "EdgeHunterCategorySkillEdgeHunterSignalDict",
     "EdgeHunterFunnelReport",
     "EdgeHunterFunnelReportDict",
     "EdgeHunterMarketContext",
@@ -837,9 +872,9 @@ __all__ = [
     "EdgeHunterRow",
     "EdgeHunterRowDict",
     "EdgeHunterSelection",
-    "EdgeHunterSelection1",
-    "EdgeHunterSelection1Dict",
     "EdgeHunterSelectionDict",
+    "EdgeHunterSelectionVariantKmgtju",
+    "EdgeHunterSelectionVariantKmgtjuDict",
     "EdgeHunterSignal",
     "EdgeHunterSignalDict",
     "EdgeHunterSignalsResponse",
@@ -851,11 +886,15 @@ __all__ = [
     "Entry",
     "EntryDict",
     "Error",
+    "Error0XinsiderComGamesApi",
+    "Error0XinsiderComGamesApiDict",
     "Error0XinsiderComMarketsApi",
     "Error0XinsiderComMarketsApiDict",
     "Error0XinsiderComMcpApi",
     "Error0XinsiderComMcpApiDict",
     "ErrorDict",
+    "ErrorWithDocUrl",
+    "ErrorWithDocUrlDict",
     "EventReplayEvent",
     "EventReplayEventDict",
     "EventReplayFreshness",
@@ -865,13 +904,13 @@ __all__ = [
     "EventReplaySource",
     "EventReplaySourceDict",
     "ExactDecimal",
-    "ExactDecimal1",
-    "ExactDecimal10XinsiderComTradersApi",
-    "ExactDecimal10XinsiderComTradersApiDict",
-    "ExactDecimal1Dict",
-    "ExactDecimal3",
-    "ExactDecimal3Dict",
     "ExactDecimalDict",
+    "ExactDecimalPositionExact",
+    "ExactDecimalPositionExactDict",
+    "ExactDecimalTraderPnlExact",
+    "ExactDecimalTraderPnlExactDict",
+    "ExactDecimalTraderStatsExact",
+    "ExactDecimalTraderStatsExactDict",
     "ExploreEntry",
     "ExploreEntryDict",
     "ExploreFacetValue",
@@ -911,11 +950,11 @@ __all__ = [
     "Filters",
     "FiltersDict",
     "Freshness",
-    "Freshness1",
-    "Freshness1Dict",
     "FreshnessDict",
     "FreshnessFailure",
     "FreshnessFailureDict",
+    "FreshnessMarketSnapshot",
+    "FreshnessMarketSnapshotDict",
     "Game",
     "GameCompetitor",
     "GameCompetitorDict",
@@ -935,9 +974,9 @@ __all__ = [
     "GameMarketPricePaired",
     "GameMarketPricePairedDict",
     "GameMarketPrices",
-    "GameMarketPrices2",
-    "GameMarketPrices2Dict",
     "GameMarketPricesDict",
+    "GameMarketPricesGameMarket",
+    "GameMarketPricesGameMarketDict",
     "GameMarketProviderPrices",
     "GameMarketProviderPricesDict",
     "GameStatus",
@@ -949,8 +988,8 @@ __all__ = [
     "Holding",
     "HoldingDict",
     "Id",
-    "Id1",
-    "Id1Dict",
+    "IdApiV1McpRequest",
+    "IdApiV1McpRequestDict",
     "IdDict",
     "InsiderRadarFlagRaisedRequest",
     "InsiderRadarFlagRaisedRequestDict",
@@ -1003,10 +1042,6 @@ __all__ = [
     "Market0XinsiderComMarketsApiDict",
     "Market0XinsiderComPositionsApi",
     "Market0XinsiderComPositionsApiDict",
-    "Market1",
-    "Market1Dict",
-    "Market2",
-    "Market2Dict",
     "MarketCandles",
     "MarketCandlesDict",
     "MarketDict",
@@ -1022,20 +1057,24 @@ __all__ = [
     "MarketHoldersSideGradesDict",
     "MarketHoldersTotals",
     "MarketHoldersTotalsDict",
+    "MarketMarketSnapshot",
+    "MarketMarketSnapshotDict",
     "MarketSearchResult",
     "MarketSearchResultDict",
+    "MarketSmartMoneyFlowMarket",
+    "MarketSmartMoneyFlowMarketDict",
     "MarketSnapshot",
     "MarketSnapshotDict",
     "MarketSnapshotFreshness",
-    "MarketSnapshotFreshness1",
-    "MarketSnapshotFreshness1Dict",
     "MarketSnapshotFreshnessDict",
+    "MarketSnapshotFreshnessFreshness",
+    "MarketSnapshotFreshnessFreshnessDict",
     "MarketSnapshotTopOfBook",
     "MarketSnapshotTopOfBookDict",
     "MarketSnapshotTrust",
-    "MarketSnapshotTrust1",
-    "MarketSnapshotTrust1Dict",
     "MarketSnapshotTrustDict",
+    "MarketSnapshotTrustMarketSnapshot",
+    "MarketSnapshotTrustMarketSnapshotDict",
     "McpJsonRpcError",
     "McpJsonRpcErrorDict",
     "McpJsonRpcErrorError",
@@ -1048,18 +1087,18 @@ __all__ = [
     "MonthlyQuotaDict",
     "Observation",
     "ObservationDict",
-    "Outcome1",
-    "Outcome1Dict",
     "OutcomeCandles",
     "OutcomeCandlesDict",
+    "OutcomeMarketSnapshot",
+    "OutcomeMarketSnapshotDict",
     "Payload",
     "PayloadDict",
     "PickHolder",
     "PickHolderDict",
     "PickLeadBacker",
-    "PickLeadBacker1",
-    "PickLeadBacker1Dict",
     "PickLeadBackerDict",
+    "PickLeadBackerPickOfTheDay",
+    "PickLeadBackerPickOfTheDayDict",
     "PickOfTheDay",
     "PickOfTheDayArchive",
     "PickOfTheDayArchiveDay",
@@ -1097,33 +1136,33 @@ __all__ = [
     "PlatformCapabilities",
     "PlatformCapabilitiesDict",
     "Platforms",
-    "Platforms1",
-    "Platforms1Dict",
     "PlatformsDict",
+    "PlatformsWithPolymarket",
+    "PlatformsWithPolymarketDict",
     "Pnl",
     "PnlCorrection",
-    "PnlCorrection2",
-    "PnlCorrection20XinsiderComTradersApi",
-    "PnlCorrection20XinsiderComTradersApiDict",
-    "PnlCorrection2Dict",
-    "PnlCorrection3",
-    "PnlCorrection3Dict",
     "PnlCorrectionDict",
+    "PnlCorrectionLeaderboardEntry",
+    "PnlCorrectionLeaderboardEntryDict",
+    "PnlCorrectionPnl",
+    "PnlCorrectionPnlDict",
+    "PnlCorrectionTrendingWallet",
+    "PnlCorrectionTrendingWalletDict",
     "PnlDict",
     "Position",
     "PositionDict",
     "PositionExact",
-    "PositionExact2",
-    "PositionExact2Dict",
     "PositionExactDict",
+    "PositionExactPosition",
+    "PositionExactPositionDict",
     "PositionSummary",
     "PositionSummaryDict",
     "PositionTimelineEvent",
     "PositionTimelineEventDict",
     "PotdEntryAuthorization",
-    "PotdEntryAuthorization2",
-    "PotdEntryAuthorization2Dict",
     "PotdEntryAuthorizationDict",
+    "PotdEntryAuthorizationPickOfTheDay",
+    "PotdEntryAuthorizationPickOfTheDayDict",
     "ProofPendingPickSlot",
     "ProofPendingPickSlotDict",
     "QualifyingExpert",
@@ -1161,21 +1200,21 @@ __all__ = [
     "Series",
     "SeriesDict",
     "SharpMoney",
-    "SharpMoney1",
-    "SharpMoney1Dict",
     "SharpMoneyDict",
     "SharpMoneyFlowDetectedData",
     "SharpMoneyFlowDetectedDataDict",
     "SharpMoneyFlowDetectedRequest",
     "SharpMoneyFlowDetectedRequestDict",
+    "SharpMoneySmartMoneyFlowMarket",
+    "SharpMoneySmartMoneyFlowMarketDict",
     "SmartMoney",
-    "SmartMoney1",
-    "SmartMoney1Dict",
     "SmartMoneyDict",
     "SmartMoneyFlowDetectedRequest",
     "SmartMoneyFlowDetectedRequestDict",
     "SmartMoneyFlowMarket",
     "SmartMoneyFlowMarketDict",
+    "SmartMoneySmartMoneyFlowMarket",
+    "SmartMoneySmartMoneyFlowMarketDict",
     "Snapshot",
     "SnapshotCompleteness",
     "SnapshotCompletenessDict",
@@ -1187,9 +1226,9 @@ __all__ = [
     "Sports",
     "SportsDict",
     "Stats",
-    "Stats1",
-    "Stats1Dict",
     "StatsDict",
+    "StatsTraderPnl",
+    "StatsTraderPnlDict",
     "Strategy0XinsiderComTradersApi",
     "Strategy0XinsiderComTradersApiDict",
     "Subsystems",
@@ -1251,27 +1290,27 @@ __all__ = [
     "TraderPnl",
     "TraderPnlDict",
     "TraderPnlExact",
-    "TraderPnlExact1",
-    "TraderPnlExact1Dict",
     "TraderPnlExactDict",
+    "TraderPnlExactPnl",
+    "TraderPnlExactPnlDict",
     "TraderPnlInScope",
-    "TraderPnlInScope1",
-    "TraderPnlInScope10XinsiderComTradersApi",
-    "TraderPnlInScope10XinsiderComTradersApiDict",
-    "TraderPnlInScope1Dict",
     "TraderPnlInScopeDict",
+    "TraderPnlInScopeLeaderboardEntry",
+    "TraderPnlInScopeLeaderboardEntryDict",
+    "TraderPnlInScopePnl",
+    "TraderPnlInScopePnlDict",
     "TraderStatsExact",
-    "TraderStatsExact2",
-    "TraderStatsExact2Dict",
     "TraderStatsExactDict",
+    "TraderStatsExactStats",
+    "TraderStatsExactStatsDict",
     "TraderSyncedData",
     "TraderSyncedDataDict",
     "TraderSyncedRequest",
     "TraderSyncedRequestDict",
     "TraderTrust",
-    "TraderTrust2",
-    "TraderTrust2Dict",
     "TraderTrustDict",
+    "TraderTrustTrader",
+    "TraderTrustTraderDict",
     "TrendingWallet",
     "TrendingWalletDict",
     "TrustCompleteness",
@@ -1279,23 +1318,23 @@ __all__ = [
     "TrustFreshness",
     "TrustFreshnessDict",
     "TrustMetadata",
-    "TrustMetadata1",
-    "TrustMetadata1Dict",
-    "TrustMetadata2",
-    "TrustMetadata2Dict",
-    "TrustMetadata3",
-    "TrustMetadata3Dict",
-    "TrustMetadata5",
-    "TrustMetadata5Dict",
-    "TrustMetadata6",
-    "TrustMetadata6Dict",
-    "TrustMetadata7",
-    "TrustMetadata7Dict",
-    "TrustMetadata8",
-    "TrustMetadata8Dict",
-    "TrustMetadata9",
-    "TrustMetadata9Dict",
     "TrustMetadataDict",
+    "TrustMetadataTraderTrust",
+    "TrustMetadataTraderTrustDict",
+    "TrustMetadataTraderTrustVariantFgmfgx",
+    "TrustMetadataTraderTrustVariantFgmfgxDict",
+    "TrustMetadataTraderTrustVariantHlytew",
+    "TrustMetadataTraderTrustVariantHlytewDict",
+    "TrustMetadataTraderTrustVariantNmifkl",
+    "TrustMetadataTraderTrustVariantNmifklDict",
+    "TrustMetadataTraderTrustVariantQvrawz",
+    "TrustMetadataTraderTrustVariantQvrawzDict",
+    "TrustMetadataTraderTrustVariantRetkza",
+    "TrustMetadataTraderTrustVariantRetkzaDict",
+    "TrustMetadataTraderTrustVariantYkhbuc",
+    "TrustMetadataTraderTrustVariantYkhbucDict",
+    "TrustMetadataVariantOybern",
+    "TrustMetadataVariantOybernDict",
     "TrustReconciliation",
     "TrustReconciliationDict",
     "TrustSource",

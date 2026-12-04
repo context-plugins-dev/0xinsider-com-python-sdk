@@ -74,7 +74,7 @@ class EdgeHunterObservation(SdkBaseModel):
     48 hours, most graded holders first, recomputed every refresh), including a market a default place also evaluates;
     it never appears on a default response."""
 
-    observation_only: Literal["True"] = "True"
+    observation_only: Literal[True] = True
     """Always true. This row must not be routed to an order executor."""
 
     piled_side: str | None
@@ -170,7 +170,7 @@ class EdgeHunterObservationDict(TypedDict):
     observed_at: RFC3339DateTime
     cohort: CohortOrStr
     admitted_by: AdmittedByOrStr
-    observation_only: Literal["True"]
+    observation_only: Literal[True]
     piled_side: str | None
     piled_outcome_index: PiledOutcomeIndexOrInt
     backed_price: float

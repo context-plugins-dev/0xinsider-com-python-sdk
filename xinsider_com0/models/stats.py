@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .trader_stats_exact2 import TraderStatsExact2, TraderStatsExact2Dict
+from .trader_stats_exact_stats import TraderStatsExactStats, TraderStatsExactStatsDict
 
 
 class Stats(SdkBaseModel):
@@ -39,7 +39,7 @@ class Stats(SdkBaseModel):
     wallet's first completed sync and while any stored day's in-scope volume is not computed yet, so a partial sum is
     never served. Polymarket's full-history wallet-wide volume before 2026-10-27 (#29830)."""
 
-    exact: Optional[TraderStatsExact2] = UNSET
+    exact: Optional[TraderStatsExactStats] = UNSET
     """Additive lossless counterpart to ``total_volume``, present exactly when it is."""
 
 
@@ -48,4 +48,4 @@ class StatsDict(TypedDict):
     win_rate: NotRequired[float]
     daily_win_rate: NotRequired[float]
     total_volume: NotRequired[float]
-    exact: NotRequired[TraderStatsExact2Dict]
+    exact: NotRequired[TraderStatsExactStatsDict]

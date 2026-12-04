@@ -14,15 +14,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_game(event_slug: str, *, x_query_validation: XQueryValidationOrStr | None = None, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `event_slug`
 - **Params**: `event_slug` — path · `x_query_validation` — header `X-Query-Validation` · `if_none_match` — header `If-None-Match`
-- **Returns (parsed)**: `ApiV1GamesResponse1`
-- **Returns (raw)**: `ApiResult[ApiV1GamesResponse1, GetGameErrorBody]`
+- **Returns (parsed)**: `ApiV1GamesResponseGetGame`
+- **Returns (raw)**: `ApiResult[ApiV1GamesResponseGetGame, GetGameErrorBody]`
 - **Error**: `GetGameErrorBody` — **Case A (typed)**
 - **Error arms**: `ApiErrorModel` [401, 402, 403, 404, 408, 423, 429, 500, 503] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `XQueryValidationOrStr` | `xinsider_com0/models/enums/x_query_validation.py` |
-| `ApiV1GamesResponse1` | `xinsider_com0/models/api_v1_games_response1.py` |
+| `ApiV1GamesResponseGetGame` | `xinsider_com0/models/api_v1_games_response_get_game.py` |
 | `GetGameErrorBody` | `xinsider_com0/errors/get_game_error.py` |
 | `ApiErrorModel` | `xinsider_com0/models/api_error_model.py` |
 

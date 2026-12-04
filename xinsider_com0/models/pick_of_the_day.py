@@ -9,9 +9,12 @@ from .enums.outcome0_xinsider_com_pick_of_the_day_api import Outcome0XinsiderCom
 from .enums.platform0_xinsider_com_pick_of_the_day_api import Platform0XinsiderComPickOfTheDayApiOrStr
 from .locked_pick import LockedPick, LockedPickDict
 from .pick_holder import PickHolder, PickHolderDict
-from .pick_lead_backer1 import PickLeadBacker1, PickLeadBacker1Dict
+from .pick_lead_backer_pick_of_the_day import PickLeadBackerPickOfTheDay, PickLeadBackerPickOfTheDayDict
 from .pick_sports_context import PickSportsContext, PickSportsContextDict
-from .potd_entry_authorization2 import PotdEntryAuthorization2, PotdEntryAuthorization2Dict
+from .potd_entry_authorization_pick_of_the_day import (
+    PotdEntryAuthorizationPickOfTheDay,
+    PotdEntryAuthorizationPickOfTheDayDict,
+)
 from .proof_pending_pick_slot import ProofPendingPickSlot, ProofPendingPickSlotDict
 from .qualifying_expert import QualifyingExpert, QualifyingExpertDict
 from .scheduled_pick_slot import ScheduledPickSlot, ScheduledPickSlotDict
@@ -239,7 +242,7 @@ class PickOfTheDay(SdkBaseModel):
     """Entitled published picks whose holder proof is unreadable, ordered by rank. Unauthorized ranks appear only in
     locked_picks and cannot trigger proof warming. Read retry_at for the next read."""
 
-    entry_authorization: Optional[PotdEntryAuthorization2] = UNSET
+    entry_authorization: Optional[PotdEntryAuthorizationPickOfTheDay] = UNSET
     """Optional full-response entry authorization. Missing or expired authorization cannot authorize an automated
     entry."""
 
@@ -264,7 +267,7 @@ class PickOfTheDay(SdkBaseModel):
     """Deprecated (#24157): always null. No replacement lineage was ever recorded in this field; the key stays so
     existing V1 clients keep parsing. Identify a pick by pick_id."""
 
-    lead_backer: Optional[PickLeadBacker1] = UNSET
+    lead_backer: Optional[PickLeadBackerPickOfTheDay] = UNSET
     """Optional full-only lead wallet publication facts. Omitted on legacy picks or when the recorded evidence is
     unavailable."""
 
@@ -326,11 +329,11 @@ class PickOfTheDayDict(TypedDict):
     sports_context: NotRequired[PickSportsContextDict]
     disclaimer: NotRequired[str]
     proof_pending_picks: NotRequired[list[ProofPendingPickSlotDict]]
-    entry_authorization: NotRequired[PotdEntryAuthorization2Dict]
+    entry_authorization: NotRequired[PotdEntryAuthorizationPickOfTheDayDict]
     locked_picks: NotRequired[list[LockedPickDict]]
     message: NotRequired[str]
     pick_id: NotRequired[str]
     publication_order: NotRequired[int]
     is_free_selection: NotRequired[bool]
     supersedes_pick_id: str | None
-    lead_backer: NotRequired[PickLeadBacker1Dict]
+    lead_backer: NotRequired[PickLeadBackerPickOfTheDayDict]

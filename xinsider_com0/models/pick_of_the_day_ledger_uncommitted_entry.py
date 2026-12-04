@@ -5,7 +5,7 @@ from typing import Literal
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Date, Optional, OptionalNullable, RFC3339DateTime, SdkBaseModel
-from .enums.outcome20_xinsider_com_pick_of_the_day_api import Outcome20XinsiderComPickOfTheDayApiOrStr
+from .enums.outcome_pick_of_the_day_ledger_uncommitted_entry import OutcomePickOfTheDayLedgerUncommittedEntryOrStr
 from .enums.withdrawal_reason import WithdrawalReasonOrStr
 from .pick_of_the_day_uncommitted_payload import PickOfTheDayUncommittedPayload, PickOfTheDayUncommittedPayloadDict
 
@@ -22,10 +22,10 @@ class PickOfTheDayLedgerUncommittedEntry(SdkBaseModel):
     pick_rank: int
     """Deprecated compatibility daily release slot; use pick_id for identity and publication_order for scheduling."""
 
-    pre_commitment: Literal["True"] = "True"
+    pre_commitment: Literal[True] = True
     """Always true: this pick has no commitment and never will."""
 
-    outcome: Outcome20XinsiderComPickOfTheDayApiOrStr
+    outcome: OutcomePickOfTheDayLedgerUncommittedEntryOrStr
     """How the pick settled, or pending."""
 
     withdrawal_reason: OptionalNullable[WithdrawalReasonOrStr] = UNSET
@@ -74,8 +74,8 @@ class PickOfTheDayLedgerUncommittedEntryDict(TypedDict):
     state: Literal["uncommitted"]
     pick_date: Date
     pick_rank: int
-    pre_commitment: Literal["True"]
-    outcome: Outcome20XinsiderComPickOfTheDayApiOrStr
+    pre_commitment: Literal[True]
+    outcome: OutcomePickOfTheDayLedgerUncommittedEntryOrStr
     withdrawal_reason: NotRequired[WithdrawalReasonOrStr | None]
     matchup: NotRequired[str]
     category: NotRequired[str]

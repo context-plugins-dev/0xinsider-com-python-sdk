@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from collections.abc import Sequence
+import os
+from collections.abc import Callable, Sequence
 from functools import cached_property
 from types import TracebackType
 
@@ -45,11 +46,10 @@ from .core import (
     RetryOptionsOrDict,
     SdkHook,
     SdkHooksDict,
+    UnconfiguredAuthScheme,
     client_secret_basic,
-    no_auth,
     param,
 )
-from .server.environment import Environment
 from .server.server_config import ServerConfigOrDict
 
 
@@ -57,23 +57,18 @@ class XinsiderCom0Client(BaseXinsiderCom0Client[RawClient]):
     def __init__(
         self,
         *,
-        environment: Environment = "production",
-        timeout: float = DEFAULT_TIMEOUT,
         server_config: ServerConfigOrDict | None = None,
+        timeout: float = DEFAULT_TIMEOUT,
         retry_options: int | RetryOptionsOrDict | None = None,
         logging_options: LoggingOptionsOrDict | None = None,
         hooks: Sequence[SdkHook] | SdkHooksDict | None = None,
         custom_http_client: HttpClient | None = None,
-        bearer_auth: str | None = None,
+        bearer_auth: str | Callable[[], str] | None = None,
         oauth2: AuthorizationCodeCredentialsOrDict[Oauth2Scope] | None = None,
         oauth2_token_source: RefreshableTokenSource[AuthorizationCodeCredentials[Oauth2Scope]] | None = None,
     ) -> None:
         super().__init__(
-            environment=environment,
-            timeout=timeout,
-            server_config=server_config,
-            retry_options=retry_options,
-            logging_options=logging_options,
+            server_config=server_config, timeout=timeout, retry_options=retry_options, logging_options=logging_options
         )
         self._raw_client = RawClient(
             http_client=custom_http_client if custom_http_client is not None else Httpx2Client(timeout=timeout),
@@ -89,11 +84,17 @@ class XinsiderCom0Client(BaseXinsiderCom0Client[RawClient]):
                 param[str]("X-APIMatic-Runtime", PYTHON_RUNTIME),
             ],
         )
+        if bearer_auth is None:
+            bearer_auth = os.environ.get("XINSIDER_COM0_BEARER_AUTH", "").strip() or None
         self._auth = AuthSchemes(
-            bearer_auth=BearerAuthScheme(bearer_auth) if bearer_auth is not None else no_auth,
+            bearer_auth=(
+                BearerAuthScheme(bearer_auth) if bearer_auth is not None else UnconfiguredAuthScheme("bearer_auth")
+            ),
             oauth2=(
                 OAuth2RefreshableScheme(
-                    credentials=AuthorizationCodeCredentials[Oauth2Scope].coerce(oauth2),
+                    credentials=AuthorizationCodeCredentials[Oauth2Scope].coerce(
+                        oauth2, default_scopes=["read", "webhooks", "export", "usage"]
+                    ),
                     source=(
                         oauth2_token_source
                         if oauth2_token_source is not None
@@ -107,7 +108,7 @@ class XinsiderCom0Client(BaseXinsiderCom0Client[RawClient]):
                     ),
                 )
                 if oauth2 is not None
-                else no_auth
+                else UnconfiguredAuthScheme("oauth2")
             ),
         )
 

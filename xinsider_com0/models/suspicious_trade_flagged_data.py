@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
-from .enums.side1 import Side1OrStr
+from .enums.side_suspicious_trade_flagged_data import SideSuspiciousTradeFlaggedDataOrStr
 from .enums.track import TrackOrStr
 
 
@@ -31,7 +31,7 @@ class SuspiciousTradeFlaggedData(SdkBaseModel):
     track: TrackOrStr
     """The scoring track that raised the flag."""
 
-    side: Side1OrStr
+    side: SideSuspiciousTradeFlaggedDataOrStr
     """Outcome side the flagged fill took."""
 
     size: float
@@ -48,6 +48,6 @@ class SuspiciousTradeFlaggedDataDict(TypedDict):
     condition_id: str
     suspicion_score: float
     track: TrackOrStr
-    side: Side1OrStr
+    side: SideSuspiciousTradeFlaggedDataOrStr
     size: float
     price: float

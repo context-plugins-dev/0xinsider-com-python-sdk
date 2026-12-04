@@ -8,7 +8,7 @@ from ..core import UNSET, Optional, RFC3339DateTime, SdkBaseModel
 from .enums.freshness0_xinsider_com_positions_api import Freshness0XinsiderComPositionsApiOrStr
 from .enums.side0_xinsider_com_positions_api import Side0XinsiderComPositionsApiOrStr
 from .market0_xinsider_com_positions_api import Market0XinsiderComPositionsApi, Market0XinsiderComPositionsApiDict
-from .position_exact2 import PositionExact2, PositionExact2Dict
+from .position_exact_position import PositionExactPosition, PositionExactPositionDict
 from .trader0_xinsider_com_positions_api import Trader0XinsiderComPositionsApi, Trader0XinsiderComPositionsApiDict
 
 
@@ -45,7 +45,7 @@ class Position(SdkBaseModel):
     realized_pnl: Optional[float] = UNSET
     """Closed-leg P&L rolled up (Polymarket ``realizedPnl``)."""
 
-    exact: Optional[PositionExact2] = UNSET
+    exact: Optional[PositionExactPosition] = UNSET
     """Additive lossless source atoms for the display-safe position fields. Parse every ``value`` with decimal-safe
     arithmetic; never recover exact values from the numeric twins."""
 
@@ -71,7 +71,7 @@ class PositionDict(TypedDict):
     initial_value_usd: NotRequired[float]
     cash_pnl: NotRequired[float]
     realized_pnl: NotRequired[float]
-    exact: NotRequired[PositionExact2Dict]
+    exact: NotRequired[PositionExactPositionDict]
     last_reconciled_at: NotRequired[RFC3339DateTime]
     freshness: Freshness0XinsiderComPositionsApiOrStr
     trader: Trader0XinsiderComPositionsApiDict

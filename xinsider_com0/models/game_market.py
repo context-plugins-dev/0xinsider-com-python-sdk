@@ -6,7 +6,7 @@ from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
 from .enums.side0_xinsider_com_games_api import Side0XinsiderComGamesApiOrStr
-from .game_market_prices2 import GameMarketPrices2, GameMarketPrices2Dict
+from .game_market_prices_game_market import GameMarketPricesGameMarket, GameMarketPricesGameMarketDict
 
 
 class GameMarket(SdkBaseModel):
@@ -43,7 +43,7 @@ class GameMarket(SdkBaseModel):
     """Polymarket CLOB token ids in the provider's own outcome-index order. Omitted when the provider has published none
     for this market."""
 
-    prices: Optional[GameMarketPrices2] = UNSET
+    prices: Optional[GameMarketPricesGameMarket] = UNSET
     """Default provider moneyline state. Omitted when this market has no classified moneyline projection; incomplete and
     invalid projections remain explicit."""
 
@@ -58,4 +58,4 @@ class GameMarketDict(TypedDict):
     outcome_yes: NotRequired[str]
     outcome_no: NotRequired[str]
     outcome_token_ids: NotRequired[list[str]]
-    prices: NotRequired[GameMarketPrices2Dict]
+    prices: NotRequired[GameMarketPricesGameMarketDict]

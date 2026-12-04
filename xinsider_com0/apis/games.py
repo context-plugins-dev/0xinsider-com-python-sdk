@@ -19,7 +19,7 @@ from ..core import (
 from ..errors.get_game_error import GetGameErrorBody, get_game_error_mapper
 from ..errors.list_games_error import ListGamesErrorBody, list_games_error_mapper
 from ..models.api_v1_games_response import ApiV1GamesResponse
-from ..models.api_v1_games_response1 import ApiV1GamesResponse1
+from ..models.api_v1_games_response_get_game import ApiV1GamesResponseGetGame
 from ..models.enums.status0_xinsider_com_games_api import Status0XinsiderComGamesApiOrStr
 from ..models.enums.x_query_validation import XQueryValidationOrStr
 from ..server.server import Server
@@ -36,7 +36,7 @@ class Games:
         x_query_validation: XQueryValidationOrStr | None = None,
         if_none_match: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiV1GamesResponse1:
+    ) -> ApiV1GamesResponseGetGame:
         """The same game object GET /api/v1/games returns, for one event_slug, including soccer 1X2 home, draw and away
         market sides and draw_offered. The slug is the identity the live_sports_updated webhook pulse carries, so a
         receiver can read the full game straight from a pulse. A slug outside the published coverage returns 404,
@@ -237,7 +237,7 @@ class AsyncGames:
         x_query_validation: XQueryValidationOrStr | None = None,
         if_none_match: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiV1GamesResponse1:
+    ) -> ApiV1GamesResponseGetGame:
         """The same game object GET /api/v1/games returns, for one event_slug, including soccer 1X2 home, draw and away
         market sides and draw_offered. The slug is the identity the live_sports_updated webhook pulse carries, so a
         receiver can read the full game straight from a pulse. A slug outside the published coverage returns 404,
@@ -435,7 +435,7 @@ class GamesWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         x_query_validation: XQueryValidationOrStr | None = None,
         if_none_match: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[ApiV1GamesResponse1, GetGameErrorBody]:
+    ) -> ApiResult[ApiV1GamesResponseGetGame, GetGameErrorBody]:
         """The same game object GET /api/v1/games returns, for one event_slug, including soccer 1X2 home, draw and away
         market sides and draw_offered. The slug is the identity the live_sports_updated webhook pulse carries, so a
         receiver can read the full game straight from a pulse. A slug outside the published coverage returns 404,
@@ -465,7 +465,7 @@ class GamesWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
                 param[str | None]("If-None-Match", if_none_match),
             ],
             auth_scheme=AnySchemes(self._auth.bearer_auth, self._auth.oauth2),
-            decoder=json_decoder[ApiV1GamesResponse1],
+            decoder=json_decoder[ApiV1GamesResponseGetGame],
             error_mapper=get_game_error_mapper,
             request_options=request_options,
         )
@@ -554,7 +554,7 @@ class AsyncGamesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         x_query_validation: XQueryValidationOrStr | None = None,
         if_none_match: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[ApiV1GamesResponse1, GetGameErrorBody]:
+    ) -> ApiResult[ApiV1GamesResponseGetGame, GetGameErrorBody]:
         """The same game object GET /api/v1/games returns, for one event_slug, including soccer 1X2 home, draw and away
         market sides and draw_offered. The slug is the identity the live_sports_updated webhook pulse carries, so a
         receiver can read the full game straight from a pulse. A slug outside the published coverage returns 404,
@@ -584,7 +584,7 @@ class AsyncGamesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
                 param[str | None]("If-None-Match", if_none_match),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.bearer_auth, self._auth.oauth2),
-            decoder=async_json_decoder[ApiV1GamesResponse1],
+            decoder=async_json_decoder[ApiV1GamesResponseGetGame],
             error_mapper=get_game_error_mapper,
             request_options=request_options,
         )

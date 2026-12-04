@@ -3,9 +3,11 @@ from __future__ import annotations
 from typing_extensions import TypedDict
 
 from ..core import RFC3339DateTime, SdkBaseModel
-from .enums.admitted_by1 import AdmittedBy1OrStr
-from .enums.category3 import Category3OrStr
-from .enums.edge_hunter_observation_terminal_reason2 import EdgeHunterObservationTerminalReason2OrStr
+from .enums.admitted_by_edge_hunter_observation_departure import AdmittedByEdgeHunterObservationDepartureOrStr
+from .enums.category_edge_hunter_observation_departure import CategoryEdgeHunterObservationDepartureOrStr
+from .enums.edge_hunter_observation_terminal_reason_edge_hunter_observation_departure import (
+    EdgeHunterObservationTerminalReasonEdgeHunterObservationDepartureOrStr,
+)
 
 
 class EdgeHunterObservationDeparture(SdkBaseModel):
@@ -15,10 +17,10 @@ class EdgeHunterObservationDeparture(SdkBaseModel):
     """Raw Polymarket condition id."""
 
     event_slug: str | None
-    category: Category3OrStr
+    category: CategoryEdgeHunterObservationDepartureOrStr
     """Canonical sport bucket the departed card carried."""
 
-    admitted_by: AdmittedBy1OrStr
+    admitted_by: AdmittedByEdgeHunterObservationDepartureOrStr
     """The departed card's admitted_by: most_held_48h on an admission=most_held_48h response."""
 
     game_start_time: RFC3339DateTime
@@ -30,7 +32,7 @@ class EdgeHunterObservationDeparture(SdkBaseModel):
     departed_at: RFC3339DateTime
     """snapshot_as_of of the first snapshot of this selection without the card."""
 
-    reason: EdgeHunterObservationTerminalReason2OrStr
+    reason: EdgeHunterObservationTerminalReasonEdgeHunterObservationDepartureOrStr
     """Why the market has no card: its terminal in this selection's funnel in the snapshot it left, and while that
     terminal reports a read that did not finish (holder_deadline_unavailable, provider_unavailable,
     holder_computation_unavailable, internal_unclassified), the terminal of each later snapshot until one answers; an
@@ -45,9 +47,9 @@ class EdgeHunterObservationDeparture(SdkBaseModel):
 class EdgeHunterObservationDepartureDict(TypedDict):
     condition_id: str
     event_slug: str | None
-    category: Category3OrStr
-    admitted_by: AdmittedBy1OrStr
+    category: CategoryEdgeHunterObservationDepartureOrStr
+    admitted_by: AdmittedByEdgeHunterObservationDepartureOrStr
     game_start_time: RFC3339DateTime
     last_observed_at: RFC3339DateTime
     departed_at: RFC3339DateTime
-    reason: EdgeHunterObservationTerminalReason2OrStr
+    reason: EdgeHunterObservationTerminalReasonEdgeHunterObservationDepartureOrStr

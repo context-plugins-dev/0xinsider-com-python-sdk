@@ -52,7 +52,7 @@ from ..models.api_v1_large_trades_counterparties_executions_response import (
 )
 from ..models.api_v1_large_trades_history_response import ApiV1LargeTradesHistoryResponse
 from ..models.api_v1_large_trades_response import ApiV1LargeTradesResponse
-from ..models.api_v1_large_trades_response1 import ApiV1LargeTradesResponse1
+from ..models.api_v1_large_trades_response_get_large_trade import ApiV1LargeTradesResponseGetLargeTrade
 from ..models.api_v1_whale_trades_counterparties_executions_makers_response import (
     ApiV1WhaleTradesCounterpartiesExecutionsMakersResponse,
 )
@@ -61,7 +61,7 @@ from ..models.api_v1_whale_trades_counterparties_executions_response import (
 )
 from ..models.api_v1_whale_trades_history_response import ApiV1WhaleTradesHistoryResponse
 from ..models.api_v1_whale_trades_response import ApiV1WhaleTradesResponse
-from ..models.api_v1_whale_trades_response1 import ApiV1WhaleTradesResponse1
+from ..models.api_v1_whale_trades_response_get_whale_trade import ApiV1WhaleTradesResponseGetWhaleTrade
 from ..models.enums.min_grade import MinGradeOrStr
 from ..models.enums.platform import PlatformOrStr
 from ..models.enums.sort0_xinsider_com_large_trades_api import (
@@ -83,7 +83,7 @@ class LargeTrades:
         x_query_validation: XQueryValidationOrStr | None = None,
         if_none_match: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiV1LargeTradesResponse1:
+    ) -> ApiV1LargeTradesResponseGetLargeTrade:
         """Returns one large trade by raw whale_alerts.id or the wt_-prefixed id emitted by list and history responses.
 
         Args:
@@ -152,7 +152,7 @@ class LargeTrades:
 
     def get_whale_trade(
         self, id_: str, *, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiV1WhaleTradesResponse1:
+    ) -> ApiV1WhaleTradesResponseGetWhaleTrade:
         """Returns one whale trade by raw whale_alerts.id or the wt_-prefixed id emitted by list and history responses.
         Deprecated alias of GET /api/v1/large-trades/{id}, kept live until its sunset on 2027-02-01 (#16304, #29351);
         every response carries ``Deprecation: @1790132400`` (RFC 9745, 2026-09-23T03:00:00Z) and a ``Link`` to the
@@ -1126,7 +1126,7 @@ class AsyncLargeTrades:
         x_query_validation: XQueryValidationOrStr | None = None,
         if_none_match: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiV1LargeTradesResponse1:
+    ) -> ApiV1LargeTradesResponseGetLargeTrade:
         """Returns one large trade by raw whale_alerts.id or the wt_-prefixed id emitted by list and history responses.
 
         Args:
@@ -1195,7 +1195,7 @@ class AsyncLargeTrades:
 
     async def get_whale_trade(
         self, id_: str, *, if_none_match: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiV1WhaleTradesResponse1:
+    ) -> ApiV1WhaleTradesResponseGetWhaleTrade:
         """Returns one whale trade by raw whale_alerts.id or the wt_-prefixed id emitted by list and history responses.
         Deprecated alias of GET /api/v1/large-trades/{id}, kept live until its sunset on 2027-02-01 (#16304, #29351);
         every response carries ``Deprecation: @1790132400`` (RFC 9745, 2026-09-23T03:00:00Z) and a ``Link`` to the
@@ -2168,7 +2168,7 @@ class LargeTradesWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
         x_query_validation: XQueryValidationOrStr | None = None,
         if_none_match: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[ApiV1LargeTradesResponse1, GetLargeTradeErrorBody]:
+    ) -> ApiResult[ApiV1LargeTradesResponseGetLargeTrade, GetLargeTradeErrorBody]:
         """Returns one large trade by raw whale_alerts.id or the wt_-prefixed id emitted by list and history responses.
 
         Args:
@@ -2193,14 +2193,14 @@ class LargeTradesWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
                 param[str | None]("If-None-Match", if_none_match),
             ],
             auth_scheme=AnySchemes(self._auth.bearer_auth, self._auth.oauth2),
-            decoder=json_decoder[ApiV1LargeTradesResponse1],
+            decoder=json_decoder[ApiV1LargeTradesResponseGetLargeTrade],
             error_mapper=get_large_trade_error_mapper,
             request_options=request_options,
         )
 
     def get_whale_trade(
         self, id_: str, *, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[ApiV1WhaleTradesResponse1, GetWhaleTradeErrorBody]:
+    ) -> ApiResult[ApiV1WhaleTradesResponseGetWhaleTrade, GetWhaleTradeErrorBody]:
         """Returns one whale trade by raw whale_alerts.id or the wt_-prefixed id emitted by list and history responses.
         Deprecated alias of GET /api/v1/large-trades/{id}, kept live until its sunset on 2027-02-01 (#16304, #29351);
         every response carries ``Deprecation: @1790132400`` (RFC 9745, 2026-09-23T03:00:00Z) and a ``Link`` to the
@@ -2223,7 +2223,7 @@ class LargeTradesWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             path_params=[param[str]("id", id_)],
             headers=[param[str | None]("If-None-Match", if_none_match)],
             auth_scheme=AnySchemes(self._auth.bearer_auth, self._auth.oauth2),
-            decoder=json_decoder[ApiV1WhaleTradesResponse1],
+            decoder=json_decoder[ApiV1WhaleTradesResponseGetWhaleTrade],
             error_mapper=get_whale_trade_error_mapper,
             request_options=request_options,
         )
@@ -2797,7 +2797,7 @@ class AsyncLargeTradesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         x_query_validation: XQueryValidationOrStr | None = None,
         if_none_match: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[ApiV1LargeTradesResponse1, GetLargeTradeErrorBody]:
+    ) -> ApiResult[ApiV1LargeTradesResponseGetLargeTrade, GetLargeTradeErrorBody]:
         """Returns one large trade by raw whale_alerts.id or the wt_-prefixed id emitted by list and history responses.
 
         Args:
@@ -2822,14 +2822,14 @@ class AsyncLargeTradesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
                 param[str | None]("If-None-Match", if_none_match),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.bearer_auth, self._auth.oauth2),
-            decoder=async_json_decoder[ApiV1LargeTradesResponse1],
+            decoder=async_json_decoder[ApiV1LargeTradesResponseGetLargeTrade],
             error_mapper=get_large_trade_error_mapper,
             request_options=request_options,
         )
 
     async def get_whale_trade(
         self, id_: str, *, if_none_match: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[ApiV1WhaleTradesResponse1, GetWhaleTradeErrorBody]:
+    ) -> ApiResult[ApiV1WhaleTradesResponseGetWhaleTrade, GetWhaleTradeErrorBody]:
         """Returns one whale trade by raw whale_alerts.id or the wt_-prefixed id emitted by list and history responses.
         Deprecated alias of GET /api/v1/large-trades/{id}, kept live until its sunset on 2027-02-01 (#16304, #29351);
         every response carries ``Deprecation: @1790132400`` (RFC 9745, 2026-09-23T03:00:00Z) and a ``Link`` to the
@@ -2852,7 +2852,7 @@ class AsyncLargeTradesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             path_params=[param[str]("id", id_)],
             headers=[param[str | None]("If-None-Match", if_none_match)],
             auth_scheme=AsyncAnySchemes(self._auth.bearer_auth, self._auth.oauth2),
-            decoder=async_json_decoder[ApiV1WhaleTradesResponse1],
+            decoder=async_json_decoder[ApiV1WhaleTradesResponseGetWhaleTrade],
             error_mapper=get_whale_trade_error_mapper,
             request_options=request_options,
         )

@@ -3,12 +3,12 @@ from __future__ import annotations
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
-from .platforms1 import Platforms1, Platforms1Dict
+from .platforms_with_polymarket import PlatformsWithPolymarket, PlatformsWithPolymarketDict
 
 
 class Platforms(SdkBaseModel):
-    platforms: Platforms1
+    platforms: PlatformsWithPolymarket
 
 
 class PlatformsDict(TypedDict):
-    platforms: Platforms1Dict
+    platforms: PlatformsWithPolymarketDict

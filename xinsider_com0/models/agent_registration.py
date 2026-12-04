@@ -18,7 +18,7 @@ class AgentRegistration(SdkBaseModel):
     checksum (the first 4 bytes of SHA-256 over the rest of the key), so the sandbox can tell a mistyped key from a real
     one. It is not a secret and unlocks no production data."""
 
-    livemode: Literal["False"] = "False"
+    livemode: Literal[False] = False
     """Always false: this key never reaches live data."""
 
     environment: Literal["sandbox"] = "sandbox"
@@ -31,7 +31,7 @@ class AgentRegistration(SdkBaseModel):
 
 class AgentRegistrationDict(TypedDict):
     api_key: str
-    livemode: Literal["False"]
+    livemode: Literal[False]
     environment: Literal["sandbox"]
     created_at: RFC3339DateTime
     sandbox: SandboxDict

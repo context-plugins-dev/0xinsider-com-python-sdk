@@ -4,7 +4,7 @@ from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, RFC3339DateTime, SdkBaseModel
 from .enums.code import CodeOrStr
-from .enums.reason10_xinsider_com_markets_api import Reason10XinsiderComMarketsApiOrStr
+from .enums.reason_cursor_expired import ReasonCursorExpiredOrStr
 from .freshness_failure import FreshnessFailure, FreshnessFailureDict
 
 
@@ -26,7 +26,7 @@ class ApiErrorBody(SdkBaseModel):
     schedule or polling. Prefer Retry-After for the duration because it is immune to client clock skew."""
 
     freshness: Optional[FreshnessFailure] = UNSET
-    reason: Optional[Reason10XinsiderComMarketsApiOrStr] = UNSET
+    reason: Optional[ReasonCursorExpiredOrStr] = UNSET
     """ADDITIVE (#7209). The specific, actionable cause behind ``code``, when there is one more specific than the code
     itself. ``code`` keeps its published values, so existing clients are unaffected; new clients branch on ``reason``.
     Omitted when the code already says everything we know. pick_not_released: no Pick of the Day is published for the
@@ -80,4 +80,4 @@ class ApiErrorBodyDict(TypedDict):
     param: NotRequired[str]
     retry_at: NotRequired[RFC3339DateTime]
     freshness: NotRequired[FreshnessFailureDict]
-    reason: NotRequired[Reason10XinsiderComMarketsApiOrStr]
+    reason: NotRequired[ReasonCursorExpiredOrStr]

@@ -55,7 +55,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Route**: `GET /api/v1/markets/explore`
 - **Auth**: `bearer_auth` OR `oauth2`
 - **Server**: `default`
-- **Signature**: `def explore_markets(*, category: str | None = None, status: Status14OrStr | None = Status14.ALL, platform: Platform0XinsiderComMarketsApiOrStr | None = Platform0XinsiderComMarketsApi.POLYMARKET, sort: Sort0XinsiderComMarketsApiOrStr | None = Sort0XinsiderComMarketsApi.TRENDING, cursor: str | None = None, limit: int | None = 24, q: str | None = None, x_query_validation: XQueryValidationOrStr | None = None, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def explore_markets(*, category: str | None = None, status: StatusActiveAllOrStr | None = StatusActiveAll.ALL, platform: Platform0XinsiderComMarketsApiOrStr | None = Platform0XinsiderComMarketsApi.POLYMARKET, sort: Sort0XinsiderComMarketsApiOrStr | None = Sort0XinsiderComMarketsApi.TRENDING, cursor: str | None = None, limit: int | None = 24, q: str | None = None, x_query_validation: XQueryValidationOrStr | None = None, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `category` — query · `status` — query · `platform` — query · `sort` — query · `cursor` — query · `limit` — query · `q` — query · `x_query_validation` — header `X-Query-Validation` · `if_none_match` — header `If-None-Match`
 - **Returns (parsed)**: `ApiV1MarketsExploreResponse`
 - **Returns (raw)**: `ApiResult[ApiV1MarketsExploreResponse, ExploreMarketsErrorBody]`
@@ -64,7 +64,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `Status14OrStr` | `xinsider_com0/models/enums/status14.py` |
+| `StatusActiveAllOrStr` | `xinsider_com0/models/enums/status_active_all.py` |
 | `Platform0XinsiderComMarketsApiOrStr` | `xinsider_com0/models/enums/platform0_xinsider_com_markets_api.py` |
 | `Sort0XinsiderComMarketsApiOrStr` | `xinsider_com0/models/enums/sort0_xinsider_com_markets_api.py` |
 | `XQueryValidationOrStr` | `xinsider_com0/models/enums/x_query_validation.py` |
@@ -77,7 +77,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Route**: `GET /api/v1/edge-hunter`
 - **Auth**: `bearer_auth` OR `oauth2`
 - **Server**: `default`
-- **Signature**: `def get_edge_hunter(*, view: ViewOrStr | None = View.BOARD, category: str | None = None, cohort: Cohort1OrStr | None = None, admission: Admission1OrStr | None = None, min_grade: MinGrade3OrStr | None = None, limit: int | None = 20, cursor: str | None = None, horizon_hours: int | None = None, kind: Kind1OrStr | None = None, sports: list[str] | None = None, leagues: list[str] | None = None, market_types: list[str] | None = None, condition_ids: list[str] | None = None, event_slugs: list[str] | None = None, series_slugs: list[str] | None = None, x_query_validation: XQueryValidationOrStr | None = None, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def get_edge_hunter(*, view: ViewOrStr | None = View.BOARD, category: str | None = None, cohort: CohortGetEdgeHunterOrStr | None = None, admission: AdmissionGetEdgeHunterOrStr | None = None, min_grade: MinGradeVariantEjgovvOrStr | None = None, limit: int | None = 20, cursor: str | None = None, horizon_hours: int | None = None, kind: KindSportsOrStr | None = None, sports: list[str] | None = None, leagues: list[str] | None = None, market_types: list[str] | None = None, condition_ids: list[str] | None = None, event_slugs: list[str] | None = None, series_slugs: list[str] | None = None, x_query_validation: XQueryValidationOrStr | None = None, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `view` — query · `category` — query · `cohort` — query · `admission` — query · `min_grade` — query · `limit` — query · `cursor` — query · `horizon_hours` — query · `kind` — query · `sports` — query · `leagues` — query · `market_types` — query · `condition_ids` — query · `event_slugs` — query · `series_slugs` — query · `x_query_validation` — header `X-Query-Validation` · `if_none_match` — header `If-None-Match`
 - **Returns (parsed)**: `ApiV1EdgeHunterResponse`
 - **Returns (raw)**: `ApiResult[ApiV1EdgeHunterResponse, GetEdgeHunterErrorBody]`
@@ -87,10 +87,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 | Type | Source |
 | --- | --- |
 | `ViewOrStr` | `xinsider_com0/models/enums/view.py` |
-| `Cohort1OrStr` | `xinsider_com0/models/enums/cohort1.py` |
-| `Admission1OrStr` | `xinsider_com0/models/enums/admission1.py` |
-| `MinGrade3OrStr` | `xinsider_com0/models/enums/min_grade3.py` |
-| `Kind1OrStr` | `xinsider_com0/models/enums/kind1.py` |
+| `CohortGetEdgeHunterOrStr` | `xinsider_com0/models/enums/cohort_get_edge_hunter.py` |
+| `AdmissionGetEdgeHunterOrStr` | `xinsider_com0/models/enums/admission_get_edge_hunter.py` |
+| `MinGradeVariantEjgovvOrStr` | `xinsider_com0/models/enums/min_grade_variant_ejgovv.py` |
+| `KindSportsOrStr` | `xinsider_com0/models/enums/kind_sports.py` |
 | `XQueryValidationOrStr` | `xinsider_com0/models/enums/x_query_validation.py` |
 | `ApiV1EdgeHunterResponse` | `xinsider_com0/models/unions/api_v1_edge_hunter_response.py` |
 | `GetEdgeHunterErrorBody` | `xinsider_com0/errors/get_edge_hunter_error.py` |
@@ -101,7 +101,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Route**: `GET /api/v1/market/{condition_id}/candles`
 - **Auth**: `bearer_auth` OR `oauth2`
 - **Server**: `default`
-- **Signature**: `def get_market_candles(condition_id: str, *, resolution: Resolution1OrStr | None = Resolution1._1D, from_: int | None = None, to: int | None = None, x_query_validation: XQueryValidationOrStr | None = None, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def get_market_candles(condition_id: str, *, resolution: ResolutionGetMarketCandlesOrStr | None = ResolutionGetMarketCandles._1D, from_: int | None = None, to: int | None = None, x_query_validation: XQueryValidationOrStr | None = None, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `condition_id`
 - **Params**: `condition_id` — path · `resolution` — query · `from_` — query `from` · `to` — query · `x_query_validation` — header `X-Query-Validation` · `if_none_match` — header `If-None-Match`
 - **Returns (parsed)**: `ApiV1MarketCandlesResponse`
@@ -111,7 +111,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `Resolution1OrStr` | `xinsider_com0/models/enums/resolution1.py` |
+| `ResolutionGetMarketCandlesOrStr` | `xinsider_com0/models/enums/resolution_get_market_candles.py` |
 | `XQueryValidationOrStr` | `xinsider_com0/models/enums/x_query_validation.py` |
 | `ApiV1MarketCandlesResponse` | `xinsider_com0/models/api_v1_market_candles_response.py` |
 | `GetMarketCandlesErrorBody` | `xinsider_com0/errors/get_market_candles_error.py` |
@@ -162,7 +162,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Route**: `GET /api/v1/market/{condition_id}/holders`
 - **Auth**: `bearer_auth` OR `oauth2`
 - **Server**: `default`
-- **Signature**: `def get_market_holders(condition_id: str, *, outcome: Outcome2OrStr | None = Outcome2.ALL, min_grade: MinGrade3OrStr | None = MinGrade3.B, limit: int | None = 20, cursor: str | None = None, x_query_validation: XQueryValidationOrStr | None = None, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def get_market_holders(condition_id: str, *, outcome: OutcomeGetMarketHoldersOrStr | None = OutcomeGetMarketHolders.ALL, min_grade: MinGradeVariantEjgovvOrStr | None = MinGradeVariantEjgovv.B, limit: int | None = 20, cursor: str | None = None, x_query_validation: XQueryValidationOrStr | None = None, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `condition_id`
 - **Params**: `condition_id` — path · `outcome` — query · `min_grade` — query · `limit` — query · `cursor` — query · `x_query_validation` — header `X-Query-Validation` · `if_none_match` — header `If-None-Match`
 - **Returns (parsed)**: `ApiV1MarketHoldersResponse`
@@ -172,8 +172,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `Outcome2OrStr` | `xinsider_com0/models/enums/outcome2.py` |
-| `MinGrade3OrStr` | `xinsider_com0/models/enums/min_grade3.py` |
+| `OutcomeGetMarketHoldersOrStr` | `xinsider_com0/models/enums/outcome_get_market_holders.py` |
+| `MinGradeVariantEjgovvOrStr` | `xinsider_com0/models/enums/min_grade_variant_ejgovv.py` |
 | `XQueryValidationOrStr` | `xinsider_com0/models/enums/x_query_validation.py` |
 | `ApiV1MarketHoldersResponse` | `xinsider_com0/models/api_v1_market_holders_response.py` |
 | `GetMarketHoldersErrorBody` | `xinsider_com0/errors/get_market_holders_error.py` |
@@ -205,7 +205,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Route**: `GET /api/v1/market/{condition_id}/snapshot`
 - **Auth**: `bearer_auth` OR `oauth2`
 - **Server**: `default`
-- **Signature**: `def get_market_snapshot(condition_id: str, *, expand: list[Expand0XinsiderComMarketsApiOrStr] | None = None, expand_query: list[Expand10XinsiderComMarketsApiOrStr] | None = None, x_query_validation: XQueryValidationOrStr | None = None, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def get_market_snapshot(condition_id: str, *, expand: list[Expand0XinsiderComMarketsApiOrStr] | None = None, expand_query: list[ExpandGetMarketSnapshotOrStr] | None = None, x_query_validation: XQueryValidationOrStr | None = None, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `condition_id`
 - **Params**: `condition_id` — path · `expand` — query `expand[]` · `expand_query` — query `expand` · `x_query_validation` — header `X-Query-Validation` · `if_none_match` — header `If-None-Match`
 - **Returns (parsed)**: `ApiV1MarketSnapshotResponse`
@@ -216,7 +216,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 | Type | Source |
 | --- | --- |
 | `Expand0XinsiderComMarketsApiOrStr` | `xinsider_com0/models/enums/expand0_xinsider_com_markets_api.py` |
-| `Expand10XinsiderComMarketsApiOrStr` | `xinsider_com0/models/enums/expand10_xinsider_com_markets_api.py` |
+| `ExpandGetMarketSnapshotOrStr` | `xinsider_com0/models/enums/expand_get_market_snapshot.py` |
 | `XQueryValidationOrStr` | `xinsider_com0/models/enums/x_query_validation.py` |
 | `ApiV1MarketSnapshotResponse` | `xinsider_com0/models/api_v1_market_snapshot_response.py` |
 | `GetMarketSnapshotErrorBody` | `xinsider_com0/errors/get_market_snapshot_error.py` |
@@ -259,7 +259,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Route**: `GET /api/v1/markets/sharp-money-flows`
 - **Auth**: `bearer_auth` OR `oauth2`
 - **Server**: `default`
-- **Signature**: `def list_sharp_money_flows(*, timeframe: TimeframeOrStr | None = Timeframe._24H, limit: int | None = 20, cursor: str | None = None, category: str | None = None, platform: PlatformOrStr | None = Platform.ALL, min_grade: MinGrade1OrStr | None = MinGrade1.B, direction: DirectionOrStr | None = None, x_query_validation: XQueryValidationOrStr | None = None, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def list_sharp_money_flows(*, timeframe: TimeframeOrStr | None = Timeframe._24H, limit: int | None = 20, cursor: str | None = None, category: str | None = None, platform: PlatformAllOrStr | None = PlatformAll.ALL, min_grade: MinGradeCOrStr | None = MinGradeC.B, direction: DirectionOrStr | None = None, x_query_validation: XQueryValidationOrStr | None = None, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `timeframe` — query · `limit` — query · `cursor` — query · `category` — query · `platform` — query · `min_grade` — query · `direction` — query · `x_query_validation` — header `X-Query-Validation` · `if_none_match` — header `If-None-Match`
 - **Returns (parsed)**: `ApiV1MarketsSharpMoneyFlowsResponse`
 - **Returns (raw)**: `ApiResult[ApiV1MarketsSharpMoneyFlowsResponse, ListSharpMoneyFlowsErrorBody]`
@@ -269,8 +269,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 | Type | Source |
 | --- | --- |
 | `TimeframeOrStr` | `xinsider_com0/models/enums/timeframe.py` |
-| `PlatformOrStr` | `xinsider_com0/models/enums/platform.py` |
-| `MinGrade1OrStr` | `xinsider_com0/models/enums/min_grade1.py` |
+| `PlatformAllOrStr` | `xinsider_com0/models/enums/platform_all.py` |
+| `MinGradeCOrStr` | `xinsider_com0/models/enums/min_grade_c.py` |
 | `DirectionOrStr` | `xinsider_com0/models/enums/direction.py` |
 | `XQueryValidationOrStr` | `xinsider_com0/models/enums/x_query_validation.py` |
 | `ApiV1MarketsSharpMoneyFlowsResponse` | `xinsider_com0/models/api_v1_markets_sharp_money_flows_response.py` |
@@ -282,7 +282,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Route**: `GET /api/v1/markets/smart-money-flows`
 - **Auth**: `bearer_auth` OR `oauth2`
 - **Server**: `default`
-- **Signature**: `def list_smart_money_flows(*, timeframe: TimeframeOrStr | None = Timeframe._24H, limit: int | None = 20, cursor: str | None = None, category: str | None = None, platform: PlatformOrStr | None = Platform.ALL, min_grade: MinGrade1OrStr | None = MinGrade1.B, direction: DirectionOrStr | None = None, x_query_validation: XQueryValidationOrStr | None = None, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def list_smart_money_flows(*, timeframe: TimeframeOrStr | None = Timeframe._24H, limit: int | None = 20, cursor: str | None = None, category: str | None = None, platform: PlatformAllOrStr | None = PlatformAll.ALL, min_grade: MinGradeCOrStr | None = MinGradeC.B, direction: DirectionOrStr | None = None, x_query_validation: XQueryValidationOrStr | None = None, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `timeframe` — query · `limit` — query · `cursor` — query · `category` — query · `platform` — query · `min_grade` — query · `direction` — query · `x_query_validation` — header `X-Query-Validation` · `if_none_match` — header `If-None-Match`
 - **Returns (parsed)**: `ApiV1MarketsSmartMoneyFlowsResponse`
 - **Returns (raw)**: `ApiResult[ApiV1MarketsSmartMoneyFlowsResponse, ListSmartMoneyFlowsErrorBody]`
@@ -292,8 +292,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 | Type | Source |
 | --- | --- |
 | `TimeframeOrStr` | `xinsider_com0/models/enums/timeframe.py` |
-| `PlatformOrStr` | `xinsider_com0/models/enums/platform.py` |
-| `MinGrade1OrStr` | `xinsider_com0/models/enums/min_grade1.py` |
+| `PlatformAllOrStr` | `xinsider_com0/models/enums/platform_all.py` |
+| `MinGradeCOrStr` | `xinsider_com0/models/enums/min_grade_c.py` |
 | `DirectionOrStr` | `xinsider_com0/models/enums/direction.py` |
 | `XQueryValidationOrStr` | `xinsider_com0/models/enums/x_query_validation.py` |
 | `ApiV1MarketsSmartMoneyFlowsResponse` | `xinsider_com0/models/api_v1_markets_smart_money_flows_response.py` |
@@ -337,7 +337,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Route**: `GET /api/v1/markets/search`
 - **Auth**: `bearer_auth` OR `oauth2`
 - **Server**: `default`
-- **Signature**: `def search_markets(q: str, *, limit: int | None = 20, cursor: str | None = None, status: Status14OrStr | None = Status14.ALL, category: str | None = None, x_query_validation: XQueryValidationOrStr | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def search_markets(q: str, *, limit: int | None = 20, cursor: str | None = None, status: StatusActiveAllOrStr | None = StatusActiveAll.ALL, category: str | None = None, x_query_validation: XQueryValidationOrStr | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `q`
 - **Params**: `q` — query · `limit` — query · `cursor` — query · `status` — query · `category` — query · `x_query_validation` — header `X-Query-Validation`
 - **Returns (parsed)**: `ApiV1MarketsSearchResponse`
@@ -347,7 +347,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `Status14OrStr` | `xinsider_com0/models/enums/status14.py` |
+| `StatusActiveAllOrStr` | `xinsider_com0/models/enums/status_active_all.py` |
 | `XQueryValidationOrStr` | `xinsider_com0/models/enums/x_query_validation.py` |
 | `ApiV1MarketsSearchResponse` | `xinsider_com0/models/api_v1_markets_search_response.py` |
 | `SearchMarketsErrorBody` | `xinsider_com0/errors/search_markets_error.py` |

@@ -9,7 +9,7 @@ from .daily_pnl_series import DailyPnlSeries, DailyPnlSeriesDict
 from .enums.daily_pnl_series_status import DailyPnlSeriesStatusOrStr
 from .enums.grade0_xinsider_com_leaderboard_api import Grade0XinsiderComLeaderboardApiOrStr
 from .enums.streak_tier import StreakTierOrStr
-from .pnl_correction3 import PnlCorrection3, PnlCorrection3Dict
+from .pnl_correction_trending_wallet import PnlCorrectionTrendingWallet, PnlCorrectionTrendingWalletDict
 
 
 class TrendingWallet(SdkBaseModel):
@@ -68,7 +68,7 @@ class TrendingWallet(SdkBaseModel):
     """Deprecated since 2026-10-27 and never sent. It was Polymarket's net total P&L over every Polymarket market of the
     wallet, and wallet figures cover sports and esports markets only (#29971). Read in_scope_realized_pnl."""
 
-    pnl_correction: Optional[PnlCorrection3] = UNSET
+    pnl_correction: Optional[PnlCorrectionTrendingWallet] = UNSET
     """Deprecated since 2026-10-27 and never sent. It was the neg-risk conversion correction to the wallet-wide
     all_time_pnl_usd (#29971). Its sports and esports part is inside in_scope_realized_pnl."""
 
@@ -102,7 +102,7 @@ class TrendingWalletDict(TypedDict):
     streak_tier: NotRequired[StreakTierOrStr]
     in_scope_realized_pnl: NotRequired[float]
     all_time_pnl_usd: NotRequired[float]
-    pnl_correction: NotRequired[PnlCorrection3Dict]
+    pnl_correction: NotRequired[PnlCorrectionTrendingWalletDict]
     all_time_score: NotRequired[float]
     last_synced: NotRequired[RFC3339DateTime]
     daily_pnl_series: list[DailyPnlSeriesDict]

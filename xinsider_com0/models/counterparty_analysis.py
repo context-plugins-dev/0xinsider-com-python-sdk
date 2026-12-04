@@ -4,11 +4,11 @@ from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
 from .counterparty_execution import CounterpartyExecution, CounterpartyExecutionDict
-from .enums.status2 import Status2OrStr
+from .enums.status_counterparty_analysis import StatusCounterpartyAnalysisOrStr
 
 
 class CounterpartyAnalysis(SdkBaseModel):
-    status: Status2OrStr
+    status: StatusCounterpartyAnalysisOrStr
     unavailable_reason: Optional[str] = UNSET
     snapshot_id: Optional[str] = UNSET
     """Deterministic immutable membership snapshot for this detail response."""
@@ -25,7 +25,7 @@ class CounterpartyAnalysis(SdkBaseModel):
 
 
 class CounterpartyAnalysisDict(TypedDict):
-    status: Status2OrStr
+    status: StatusCounterpartyAnalysisOrStr
     unavailable_reason: NotRequired[str]
     snapshot_id: NotRequired[str]
     analysis_id: NotRequired[str]

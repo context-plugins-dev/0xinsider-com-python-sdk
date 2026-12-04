@@ -6,7 +6,7 @@ from ..core import UNSET, Optional, OptionalNullable, RFC3339DateTime, SdkBaseMo
 from .category_win_record import CategoryWinRecord, CategoryWinRecordDict
 from .enums.category_win_rate_status import CategoryWinRateStatusOrStr
 from .enums.grade0_xinsider_com_markets_api import Grade0XinsiderComMarketsApiOrStr
-from .enums.side3 import Side3OrStr
+from .enums.side_market_holder import SideMarketHolderOrStr
 from .holder_category_evidence import HolderCategoryEvidence, HolderCategoryEvidenceDict
 
 
@@ -25,7 +25,7 @@ class MarketHolder(SdkBaseModel):
     """Polymarket's public display name from the same holder snapshot; null for a private wallet, which the provider
     redacts at the source."""
 
-    side: Side3OrStr
+    side: SideMarketHolderOrStr
     """The outcome this wallet nets to. A wallet holding both outcomes is listed once, on its net side; see
     ``other_outcome_shares``."""
 
@@ -111,7 +111,7 @@ class MarketHolderDict(TypedDict):
     trader_id: str
     address: str
     name: str | None
-    side: Side3OrStr
+    side: SideMarketHolderOrStr
     token_id: str | None
     grade: Grade0XinsiderComMarketsApiOrStr | None
     shares: float

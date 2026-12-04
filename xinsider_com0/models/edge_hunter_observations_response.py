@@ -14,7 +14,7 @@ from .edge_hunter_observation_degradation_reason import (
     EdgeHunterObservationDegradationReasonDict,
 )
 from .edge_hunter_observation_departure import EdgeHunterObservationDeparture, EdgeHunterObservationDepartureDict
-from .edge_hunter_selection1 import EdgeHunterSelection1, EdgeHunterSelection1Dict
+from .edge_hunter_selection_variant_kmgtju import EdgeHunterSelectionVariantKmgtju, EdgeHunterSelectionVariantKmgtjuDict
 from .enums.admission import AdmissionOrStr
 from .response_meta import ResponseMeta, ResponseMetaDict
 
@@ -61,7 +61,7 @@ class EdgeHunterObservationsResponse(SdkBaseModel):
     """Per-sport accountable funnel for the full observation snapshot, returned on every page."""
 
     meta: ResponseMeta
-    selection: Optional[EdgeHunterSelection1] = UNSET
+    selection: Optional[EdgeHunterSelectionVariantKmgtju] = UNSET
     """Normalized axes requested with a selector or category; omitted on an unselected default read."""
 
     admission: Optional[AdmissionOrStr] = UNSET
@@ -99,7 +99,7 @@ class EdgeHunterObservationsResponseDict(TypedDict):
     coverage: EdgeHunterObservationCoverageDict
     funnel: EdgeHunterFunnelReportDict
     meta: ResponseMetaDict
-    selection: NotRequired[EdgeHunterSelection1Dict]
+    selection: NotRequired[EdgeHunterSelectionVariantKmgtjuDict]
     admission: NotRequired[AdmissionOrStr]
     departures: NotRequired[list[EdgeHunterObservationDepartureDict]]
     signals_as_of: NotRequired[RFC3339DateTime | None]

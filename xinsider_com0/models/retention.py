@@ -10,10 +10,10 @@ from ..core import SdkBaseModel
 class Retention(SdkBaseModel):
     status: Literal["durable_database"] = "durable_database"
     retained_events: int
-    cursor_expired: Literal["False"] = "False"
+    cursor_expired: Literal[False] = False
 
 
 class RetentionDict(TypedDict):
     status: Literal["durable_database"]
     retained_events: int
-    cursor_expired: Literal["False"]
+    cursor_expired: Literal[False]

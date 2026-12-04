@@ -28,8 +28,8 @@ class ReportPayload(SdkBaseModel):
     until its sunset on 2027-02-01 (#29352)."""
 
     top_whale_trades: list[TopWhaleTrade] | None
-    categories: list[Any] | None
-    grade_distribution: list[Any] | None
+    categories: list[dict[str, Any]] | None
+    grade_distribution: list[dict[str, Any]] | None
     """Counts of current grades for distinct Polymarket traders with at least one whale alert in the report's source
     date range. The grade is the current projection at snapshot materialization time, not a historical grade at trade
     time. Traders without a current ranking projection are omitted; a null grade entry means the active trader's current
@@ -50,6 +50,6 @@ class ReportPayloadDict(TypedDict):
     active_traders: int | None
     top_large_trades: list[TopLargeTradeDict] | None
     top_whale_trades: list[TopWhaleTradeDict] | None
-    categories: list[Any] | None
-    grade_distribution: list[Any] | None
+    categories: list[dict[str, Any]] | None
+    grade_distribution: list[dict[str, Any]] | None
     market_scope: MarketScopeOrStr

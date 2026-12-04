@@ -38,7 +38,6 @@ client = XinsiderCom0Client(
     oauth2=AuthorizationCodeCredentials[Oauth2Scope](
         client_id="YOUR_CLIENT_ID", redirect_uri="YOUR_REDIRECT_URI", prompt_for_authorization_code=prompt
     ),
-    environment="production",
 )
 
 # TODO: call endpoints here -- see api-reference.md
@@ -69,7 +68,6 @@ async def main() -> None:
         oauth2=AsyncAuthorizationCodeCredentials[Oauth2Scope](
             client_id="YOUR_CLIENT_ID", redirect_uri="YOUR_REDIRECT_URI", prompt_for_authorization_code=prompt
         ),
-        environment="production",
     )
     # TODO: call endpoints here, awaiting each -- see api-reference.md
     await client.aclose()
@@ -90,15 +88,14 @@ Every API group is a property on the client (e.g. `client.account`). Every const
 
 | Keyword | Sync Type | Async Type | Default |
 | --- | --- | --- | --- |
-| `environment` | `Environment` | `Environment` | `"production"` |
-| `timeout` | `float` | `float` | `30.0` seconds |
 | `server_config` | `ServerConfigOrDict \| None` | `ServerConfigOrDict \| None` | `None` |
+| `timeout` | `float` | `float` | `30.0` seconds |
 | `retry_options` | `int \| RetryOptionsOrDict \| None` | `int \| RetryOptionsOrDict \| None` | `None` |
 | `logging_options` | `LoggingOptionsOrDict \| None` | `LoggingOptionsOrDict \| None` | `None` |
 | `hooks` | `Sequence[SdkHook] \| SdkHooksDict \| None` | `Sequence[AsyncSdkHook] \| AsyncSdkHooksDict \| None` | `None` |
 | `custom_http_client` | `HttpClient \| None` | — | `None` |
 | `custom_async_http_client` | — | `AsyncHttpClient \| None` | `None` |
-| `bearer_auth` | `str \| None` | `str \| None` | `None` |
+| `bearer_auth` | `str \| Callable[[], str] \| None` | `str \| Callable[[], Awaitable[str]] \| None` | `None` |
 | `oauth2` | `AuthorizationCodeCredentialsOrDict[Oauth2Scope] \| None` | `AsyncAuthorizationCodeCredentialsOrDict[Oauth2Scope] \| None` | `None` |
 | `oauth2_token_source` | `RefreshableTokenSource[AuthorizationCodeCredentials[Oauth2Scope]] \| None` | `AsyncRefreshableTokenSource[AsyncAuthorizationCodeCredentials[Oauth2Scope]] \| None` | `None` |
 
@@ -106,22 +103,23 @@ The types those columns name — where each imports from and, for a credentials 
 
 | Type | Import from | Shape |
 | --- | --- | --- |
-| `Environment` | `xinsider_com0.server` | `Literal` of the Environments table's names |
 | `ServerConfigOrDict` | `xinsider_com0.server` | keys as the Servers & auth tables read |
 | `RetryOptionsOrDict` | `xinsider_com0.core` | a retry count, `RetryOptions`, or a dict: `max_retries: int` · `initial_delay: float` · `backoff_factor: float` · `max_delay: float` · `max_jitter: float` · `status_codes_to_retry: frozenset[int]` · `http_methods_to_retry: frozenset[HttpMethod]` |
 | `LoggingOptionsOrDict` | `xinsider_com0.core` | `LoggingOptions` or a dict: `log_request_headers: bool` · `log_response_headers: bool` · `log_request_body: bool` · `body_size_limit: int` · `redaction_placeholder: str` · `unmask_headers: AbstractSet[str]` · `mask_headers: AbstractSet[str]` · `mask_keys: AbstractSet[str]` |
 | `SdkHook` | `xinsider_com0.core` | protocol — `before_request(request: HttpRequest, context: HookContext) -> HttpRequest` · `after_response(response: HttpResponse, context: HookContext) -> HttpResponse`; subclass it and override either, or pass plain functions as an `SdkHooksDict` |
 | `SdkHooksDict` | `xinsider_com0.core` | dict — `on_request`: functions `(HttpRequest, HookContext) -> HttpRequest` · `on_response`: functions `(HttpResponse, HookContext) -> HttpResponse`; both optional, the `on_request` ones run first, any other key is ignored |
 | `HttpClient` | `xinsider_com0.core` | protocol — `send(request: HttpRequest) -> HttpResponse` · `close()`; `send` returns once the head has arrived and never reads the body, and raises `SdkConnectionError` (from `core`; `SdkTimeoutError` for a timeout) when no response arrives, as the response's reads do for a body they cannot deliver, naming the call as `request.method` and `safe_url(request.url)` — anything else it raises is never retried |
+| `Callable` | `xinsider_com0.core` | — |
 | `AuthorizationCodeCredentialsOrDict` | `xinsider_com0.core` | `AuthorizationCodeCredentials` or a dict: `client_id: str` · `client_secret: str \| None` · `redirect_uri: str` · `scopes: list[Scope] \| None` · `state: str \| None` · `pkce: PkceMethod \| None = "S256"` · `prompt_for_authorization_code: AuthorizationCodePrompt` |
 | `Oauth2Scope` | `xinsider_com0.auth` | `Enum` of the declared scopes |
-| `RefreshableTokenSource` | `xinsider_com0.core` | protocol — `fetch(credentials) -> OAuthTokenRefreshable` · `refresh(credentials, refresh_token) -> OAuthTokenRefreshable \| None` |
+| `RefreshableTokenSource` | `xinsider_com0.core` | protocol — `fetch(credentials, scopes) -> OAuthTokenRefreshable` · `refresh(credentials, refresh_token) -> OAuthTokenRefreshable \| None` |
 | `AuthorizationCodeCredentials` | `xinsider_com0.core` | `client_id: str` · `client_secret: str \| None` · `redirect_uri: str` · `scopes: list[Scope] \| None` · `state: str \| None` · `pkce: PkceMethod \| None = "S256"` · `prompt_for_authorization_code: AuthorizationCodePrompt` |
 | `AsyncSdkHook` | `xinsider_com0.core` | protocol — the same two methods as `async def`, taking `AsyncHookContext` and `AsyncHttpResponse`; `async def` functions go in an `AsyncSdkHooksDict` |
 | `AsyncSdkHooksDict` | `xinsider_com0.core` | dict — the same two keys, each function `async def`, taking `AsyncHookContext` and, for a response, `AsyncHttpResponse` |
 | `AsyncHttpClient` | `xinsider_com0.core` | protocol — `async send(request: HttpRequest) -> AsyncHttpResponse` · `async aclose()`; the same obligation, awaited |
+| `Awaitable` | `xinsider_com0.core` | — |
 | `AsyncAuthorizationCodeCredentialsOrDict` | `xinsider_com0.core` | `AsyncAuthorizationCodeCredentials` or a dict: `client_id: str` · `client_secret: str \| None` · `redirect_uri: str` · `scopes: list[Scope] \| None` · `state: str \| None` · `pkce: PkceMethod \| None = "S256"` · `prompt_for_authorization_code: AsyncAuthorizationCodePrompt` |
-| `AsyncRefreshableTokenSource` | `xinsider_com0.core` | protocol — `async fetch(credentials) -> OAuthTokenRefreshable` · `async refresh(credentials, refresh_token) -> OAuthTokenRefreshable \| None` |
+| `AsyncRefreshableTokenSource` | `xinsider_com0.core` | protocol — `async fetch(credentials, scopes) -> OAuthTokenRefreshable` · `async refresh(credentials, refresh_token) -> OAuthTokenRefreshable \| None` |
 | `AsyncAuthorizationCodeCredentials` | `xinsider_com0.core` | `client_id: str` · `client_secret: str \| None` · `redirect_uri: str` · `scopes: list[Scope] \| None` · `state: str \| None` · `pkce: PkceMethod \| None = "S256"` · `prompt_for_authorization_code: AsyncAuthorizationCodePrompt` |
 
 ### Retries — on by default
@@ -292,15 +290,15 @@ Sub-pages chunk per `###` block: each block is self-contained given the table ab
 
 | Group | Count | Directory (module = `<type_name>.py`) |
 | --- | --- | --- |
-| Models (`SdkBaseModel` pydantic classes) | 398 | `xinsider_com0/models/` |
-| Enums (`Enum` over `str` / `int`) — Python member names + wire values | 208 | `xinsider_com0/models/enums/` |
+| Models (`SdkBaseModel` pydantic classes) | 401 | `xinsider_com0/models/` |
+| Enums (`Enum` over `str` / `int`) — Python member names + wire values | 209 | `xinsider_com0/models/enums/` |
 | Unions (discriminated) — `TypeAlias` over the arms, tagged via `WireDiscriminator(…)` | 3 | `xinsider_com0/models/unions/` |
 | Unions (plain) — `TypeAlias` over the arms | 7 | `xinsider_com0/models/unions/` |
 | Error aliases (one per Case A operation) | 94 | `xinsider_com0/errors/` |
 
 Conventions: a model is a `SdkBaseModel` (pydantic) class; a field whose wire name differs from its Python name carries it as `Field(alias=…)` (`object_` ↔ `"object"`) — read the alias off the field rather than deriving it. An omittable field is annotated `Optional[T]` and defaults to `UNSET`, and one that may also be explicitly null is `OptionalNullable[T]`; both come from `core` and neither is `typing.Optional` — there is no `None` arm unless the spec declared the property nullable, so passing `None` to the first is a type error rather than a value that serializes.
 
-Every model, enum and union also has an **input companion**, exported beside it from the same package (`AccountIdentity` ↔ `AccountIdentityDict`). Wherever a signature names the companion you may pass either the model instance or a plain dict with the same keys, whichever reads better at the call site. An enum is a real `Enum` subclass over `str` / `int`; its companion is spelled `<Name>OrStr` or `<Name>OrInt` (`Action` ↔ `ActionOrStr`) and additionally accepts a wire value this SDK version does not know. A union is a `TypeAlias` over its arms — a discriminated one names the wire key its arms are told apart by, so build the arm you mean and the union supplies the tag for any arm whose own schema does not declare it.
+Every model, enum and union also has an **input companion**, exported beside it from the same package (`AccountIdentity` ↔ `AccountIdentityDict`). Wherever a signature names the companion you may pass either the model instance or a plain dict with the same keys, whichever reads better at the call site. An enum is a real `Enum` subclass over `str` / `int`; its companion is spelled `<Name>OrStr` or `<Name>OrInt` (`Action` ↔ `ActionOrStr`) and additionally accepts a wire value this SDK version does not know. A union is a `TypeAlias` over its arms, ending in `Unknown`: a value this SDK version does not know, kept as it arrived in `.root` and sent back unchanged. A discriminated one names the wire key its arms are told apart by, so build the arm you mean and the union supplies the tag for any arm whose own schema does not declare it; only a tag it does not list becomes `Unknown`. An untagged one takes the first arm, in the order listed, that accepts the value.
 
 Import paths by content type (`from <package> import <Name>`):
 
@@ -318,30 +316,26 @@ Import paths by content type (`from <package> import <Name>`):
 
 ## Servers & auth
 
-**Bearer token.** Pass `bearer_auth="<token>"`.
+**Bearer token.** Pass `bearer_auth="<token>"`, or a function returning it. A function is called on every request (an `async def` on the async client) and must return the credential: one that returns `None` or an empty string raises `AuthSchemeError` before anything is sent, as an empty string passed directly does. Left unset in code, it is read from `XINSIDER_COM0_BEARER_AUTH`.
 
-**OAuth2 (authorization code).** Pass `oauth2` your client id, redirect URI and authorization code; authorization is at `/authorize` and tokens come from `/oauth/token`, both on the `default` server. Scopes are the `Oauth2Scope` alias.
+**OAuth2 (authorization code).** Pass `oauth2` your client id, redirect URI and authorization code; authorization is at `/authorize` and tokens come from `/oauth/token`, both on the `default` server. Scopes are the `Oauth2Scope` alias. With no `scopes` set it asks for every declared one: `read`, `webhooks`, `export`, `usage`. It reads no environment variable: its prompt is a function.
 
 Operation blocks name their scheme in an **Auth** bullet; an operation whose spec declares no scheme carries no such bullet.
 
 - `AND` — every scheme listed must be configured for the call to succeed.
 - `OR` — any one of the schemes listed can be used; the first one you configured is the one sent, in the order listed.
 
-A scheme you did not configure is skipped silently rather than raising, and the request is sent anyway — so an authentication failure can mean no credential was sent rather than a bad one.
+A credential an operation requires but you did not configure fails that call with `AuthSchemeError` before anything is sent, naming the missing keyword; it is never sent anonymously. A keyword left unset in code is read from its environment variables once, when the client is built; a blank variable counts as unset, and a credentials object is read only when every member it requires is set. A `401` to a token the SDK issued drops that token and re-sends the call once with a fresh one; a `401` to a Basic, bearer or API-key credential is returned as it is.
 
-**Environments.** `environment=` selects the target environment (`xinsider_com0/server/environment.py`):
+**One environment.** The spec declares a single environment, so no `environment` keyword exists and there is nothing to select.
 
-| Environment | Hosting |
-| --- | --- |
-| `"production"` *(default)* | Production (live data). Authenticate with a live key (oxi_sk_live_...); requires an active Pro subscription. A sandbox key (oxi_sk_test_...) is answered with 401 invalid_api_key and error.reason sandbox_api_key. |
-| `"environment2"` | Sandbox. No credential required and no production data: every documented operation answers with its documented example or a deterministic sample of its response schema. GET /api/v1/stream is the one exclusion and answers 400 there, because a Server-Sent Events stream is a live connection rather than a body. Add ?sandbox_status=<code> to receive one of the error responses the operation documents (for example 429 with Retry-After). Documented query parameters and JSON request bodies are checked against this document, the two context.md routes answer 200 text/markdown, GET /api/v1/trader/{address}/export/download answers its 302 with a Location the sandbox serves itself rather than an object store, and nothing is stored between requests. A sandbox key (oxi_sk_test_..., issued with no account by POST https://api.0xinsider.com/api/v1/agents/register) is optional: on an operation that requires a credential, a well-formed key is answered with X-Oxi-Sandbox-Key: valid and a malformed one with 401 invalid_api_key. |
+**3 servers.** Base-URL templates and override points (`xinsider_com0/server/server_config.py`):
 
-**2 servers.** Base-URL templates and override points (`xinsider_com0/server/server_config.py`):
+| Server | Base URL | Override point |
+| --- | --- | --- |
+| `default` | `https://api.0xinsider.com` | `{"default": {"base_url": …}}` |
+| `secondary` | `https://0xinsider.com/sandbox` | `{"secondary": {"base_url": …}}` |
+| `auth_server` | `https://0xinsider.com/oauth` | `{"auth_server": {"base_url": …}}` |
 
-| Server | `"production"` base URL | `"environment2"` base URL | Override point |
-| --- | --- | --- | --- |
-| `default` | `https://api.0xinsider.com` | `https://0xinsider.com/sandbox` | `{"default": {"production": {"base_url": …}}}` (and the other environments) |
-| `auth_server` | `https://0xinsider.com/oauth` | `https://0xinsider.com/oauth` | `{"auth_server": {"production": {"base_url": …}}}` (and the other environments) |
-
-Pick a row with `environment=`, and override any of these by passing `server_config=` a dict nested exactly as the columns above read — `{"default": {"production": {"base_url": …}}}` — with each row's variables sitting beside its `base_url`.
+Override any of these by passing `server_config=` a dict nested exactly as the columns above read — `{"default": {"base_url": …}}` — with each row's variables sitting beside its `base_url`.
 

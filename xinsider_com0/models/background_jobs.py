@@ -3,14 +3,14 @@ from __future__ import annotations
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
-from .enums.status10_xinsider_com_system_api import Status10XinsiderComSystemApiOrStr
+from .enums.status_background_jobs import StatusBackgroundJobsOrStr
 
 
 class BackgroundJobs(SdkBaseModel):
     """Public-safe aggregate status for expected background job successful-completion heartbeats. Does not expose Redis
     keys, job names, raw errors, provider payloads, wallet addresses, or condition IDs."""
 
-    status: Status10XinsiderComSystemApiOrStr
+    status: StatusBackgroundJobsOrStr
     checked: bool
     total: int
     healthy: int
@@ -25,7 +25,7 @@ class BackgroundJobs(SdkBaseModel):
 
 
 class BackgroundJobsDict(TypedDict):
-    status: Status10XinsiderComSystemApiOrStr
+    status: StatusBackgroundJobsOrStr
     checked: bool
     total: int
     healthy: int

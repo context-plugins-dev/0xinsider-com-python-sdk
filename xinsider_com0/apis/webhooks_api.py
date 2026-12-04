@@ -46,7 +46,7 @@ from ..models.api_v1_webhooks_deliveries_redeliver_response import ApiV1Webhooks
 from ..models.api_v1_webhooks_deliveries_response import ApiV1WebhooksDeliveriesResponse
 from ..models.api_v1_webhooks_events_response import ApiV1WebhooksEventsResponse
 from ..models.api_v1_webhooks_response import ApiV1WebhooksResponse
-from ..models.api_v1_webhooks_response1 import ApiV1WebhooksResponse1
+from ..models.api_v1_webhooks_response_without_has_more import ApiV1WebhooksResponseWithoutHasMore
 from ..models.api_v1_webhooks_rotate_secret_activate_response import ApiV1WebhooksRotateSecretActivateResponse
 from ..models.api_v1_webhooks_rotate_secret_prepare_response import ApiV1WebhooksRotateSecretPrepareResponse
 from ..models.api_v1_webhooks_rotate_secret_response import ApiV1WebhooksRotateSecretResponse
@@ -106,7 +106,7 @@ class WebhooksApi:
         x_query_validation: XQueryValidationOrStr | None = None,
         idempotency_key: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiV1WebhooksResponse1:
+    ) -> ApiV1WebhooksResponseWithoutHasMore:
         """Creates a pending HTTPS webhook destination. The response includes one-time signing_secret and
         verification.token values. Deliveries are not sent until the endpoint is verified, and verification requires the
         destination to answer 2xx to a signed webhook.verification challenge (see POST /api/v1/webhooks/{id}/verify).
@@ -309,7 +309,7 @@ class WebhooksApi:
         x_query_validation: XQueryValidationOrStr | None = None,
         idempotency_key: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiV1WebhooksResponse1:
+    ) -> ApiV1WebhooksResponseWithoutHasMore:
         """Soft-deletes a webhook destination owned by the authenticated API key user. Existing delivery audit rows
         remain retained.
 
@@ -382,7 +382,7 @@ class WebhooksApi:
         *,
         x_query_validation: XQueryValidationOrStr | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiV1WebhooksResponse1:
+    ) -> ApiV1WebhooksResponseWithoutHasMore:
         """Returns one webhook destination owned by the authenticated API key user.
 
         Args:
@@ -987,7 +987,7 @@ class WebhooksApi:
         x_query_validation: XQueryValidationOrStr | None = None,
         idempotency_key: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiV1WebhooksResponse1:
+    ) -> ApiV1WebhooksResponseWithoutHasMore:
         """Updates name, HTTPS URL, event types, or enabled state. URL changes force pending_verification and return a
         new verification token; the new destination must answer 2xx to the signed webhook.verification challenge before
         deliveries resume. A URL change returns 409 with error.reason=webhook_delivery_in_progress while this
@@ -1193,7 +1193,7 @@ class AsyncWebhooksApi:
         x_query_validation: XQueryValidationOrStr | None = None,
         idempotency_key: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiV1WebhooksResponse1:
+    ) -> ApiV1WebhooksResponseWithoutHasMore:
         """Creates a pending HTTPS webhook destination. The response includes one-time signing_secret and
         verification.token values. Deliveries are not sent until the endpoint is verified, and verification requires the
         destination to answer 2xx to a signed webhook.verification challenge (see POST /api/v1/webhooks/{id}/verify).
@@ -1396,7 +1396,7 @@ class AsyncWebhooksApi:
         x_query_validation: XQueryValidationOrStr | None = None,
         idempotency_key: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiV1WebhooksResponse1:
+    ) -> ApiV1WebhooksResponseWithoutHasMore:
         """Soft-deletes a webhook destination owned by the authenticated API key user. Existing delivery audit rows
         remain retained.
 
@@ -1469,7 +1469,7 @@ class AsyncWebhooksApi:
         *,
         x_query_validation: XQueryValidationOrStr | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiV1WebhooksResponse1:
+    ) -> ApiV1WebhooksResponseWithoutHasMore:
         """Returns one webhook destination owned by the authenticated API key user.
 
         Args:
@@ -2074,7 +2074,7 @@ class AsyncWebhooksApi:
         x_query_validation: XQueryValidationOrStr | None = None,
         idempotency_key: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiV1WebhooksResponse1:
+    ) -> ApiV1WebhooksResponseWithoutHasMore:
         """Updates name, HTTPS URL, event types, or enabled state. URL changes force pending_verification and return a
         new verification token; the new destination must answer 2xx to the signed webhook.verification challenge before
         deliveries resume. A URL change returns 409 with error.reason=webhook_delivery_in_progress while this
@@ -2273,7 +2273,7 @@ class WebhooksApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
         x_query_validation: XQueryValidationOrStr | None = None,
         idempotency_key: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[ApiV1WebhooksResponse1, CreateWebhookErrorBody]:
+    ) -> ApiResult[ApiV1WebhooksResponseWithoutHasMore, CreateWebhookErrorBody]:
         """Creates a pending HTTPS webhook destination. The response includes one-time signing_secret and
         verification.token values. Deliveries are not sent until the endpoint is verified, and verification requires the
         destination to answer 2xx to a signed webhook.verification challenge (see POST /api/v1/webhooks/{id}/verify).
@@ -2333,7 +2333,7 @@ class WebhooksApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             ],
             body=json_body[CreateWebhookRequest | CreateWebhookRequestDict](body),
             auth_scheme=AnySchemes(self._auth.bearer_auth, self._auth.oauth2),
-            decoder=json_decoder[ApiV1WebhooksResponse1],
+            decoder=json_decoder[ApiV1WebhooksResponseWithoutHasMore],
             error_mapper=create_webhook_error_mapper,
             request_options=request_options,
         )
@@ -2398,7 +2398,7 @@ class WebhooksApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
         x_query_validation: XQueryValidationOrStr | None = None,
         idempotency_key: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[ApiV1WebhooksResponse1, DeleteWebhookErrorBody]:
+    ) -> ApiResult[ApiV1WebhooksResponseWithoutHasMore, DeleteWebhookErrorBody]:
         """Soft-deletes a webhook destination owned by the authenticated API key user. Existing delivery audit rows
         remain retained.
 
@@ -2424,7 +2424,7 @@ class WebhooksApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
                 param[str | None]("Idempotency-Key", idempotency_key),
             ],
             auth_scheme=AnySchemes(self._auth.bearer_auth, self._auth.oauth2),
-            decoder=json_decoder[ApiV1WebhooksResponse1],
+            decoder=json_decoder[ApiV1WebhooksResponseWithoutHasMore],
             error_mapper=delete_webhook_error_mapper,
             request_options=request_options,
         )
@@ -2435,7 +2435,7 @@ class WebhooksApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
         *,
         x_query_validation: XQueryValidationOrStr | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[ApiV1WebhooksResponse1, GetWebhookErrorBody]:
+    ) -> ApiResult[ApiV1WebhooksResponseWithoutHasMore, GetWebhookErrorBody]:
         """Returns one webhook destination owned by the authenticated API key user.
 
         Args:
@@ -2455,7 +2455,7 @@ class WebhooksApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             path_params=[param[int]("id", id_)],
             headers=[param[XQueryValidationOrStr | None]("X-Query-Validation", x_query_validation)],
             auth_scheme=AnySchemes(self._auth.bearer_auth, self._auth.oauth2),
-            decoder=json_decoder[ApiV1WebhooksResponse1],
+            decoder=json_decoder[ApiV1WebhooksResponseWithoutHasMore],
             error_mapper=get_webhook_error_mapper,
             request_options=request_options,
         )
@@ -2779,7 +2779,7 @@ class WebhooksApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
         x_query_validation: XQueryValidationOrStr | None = None,
         idempotency_key: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[ApiV1WebhooksResponse1, UpdateWebhookErrorBody]:
+    ) -> ApiResult[ApiV1WebhooksResponseWithoutHasMore, UpdateWebhookErrorBody]:
         """Updates name, HTTPS URL, event types, or enabled state. URL changes force pending_verification and return a
         new verification token; the new destination must answer 2xx to the signed webhook.verification challenge before
         deliveries resume. A URL change returns 409 with error.reason=webhook_delivery_in_progress while this
@@ -2809,7 +2809,7 @@ class WebhooksApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             ],
             body=json_body[UpdateWebhookRequest | UpdateWebhookRequestDict](body),
             auth_scheme=AnySchemes(self._auth.bearer_auth, self._auth.oauth2),
-            decoder=json_decoder[ApiV1WebhooksResponse1],
+            decoder=json_decoder[ApiV1WebhooksResponseWithoutHasMore],
             error_mapper=update_webhook_error_mapper,
             request_options=request_options,
         )
@@ -2895,7 +2895,7 @@ class AsyncWebhooksApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         x_query_validation: XQueryValidationOrStr | None = None,
         idempotency_key: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[ApiV1WebhooksResponse1, CreateWebhookErrorBody]:
+    ) -> ApiResult[ApiV1WebhooksResponseWithoutHasMore, CreateWebhookErrorBody]:
         """Creates a pending HTTPS webhook destination. The response includes one-time signing_secret and
         verification.token values. Deliveries are not sent until the endpoint is verified, and verification requires the
         destination to answer 2xx to a signed webhook.verification challenge (see POST /api/v1/webhooks/{id}/verify).
@@ -2955,7 +2955,7 @@ class AsyncWebhooksApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             ],
             body=json_body[CreateWebhookRequest | CreateWebhookRequestDict](body),
             auth_scheme=AsyncAnySchemes(self._auth.bearer_auth, self._auth.oauth2),
-            decoder=async_json_decoder[ApiV1WebhooksResponse1],
+            decoder=async_json_decoder[ApiV1WebhooksResponseWithoutHasMore],
             error_mapper=create_webhook_error_mapper,
             request_options=request_options,
         )
@@ -3020,7 +3020,7 @@ class AsyncWebhooksApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         x_query_validation: XQueryValidationOrStr | None = None,
         idempotency_key: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[ApiV1WebhooksResponse1, DeleteWebhookErrorBody]:
+    ) -> ApiResult[ApiV1WebhooksResponseWithoutHasMore, DeleteWebhookErrorBody]:
         """Soft-deletes a webhook destination owned by the authenticated API key user. Existing delivery audit rows
         remain retained.
 
@@ -3046,7 +3046,7 @@ class AsyncWebhooksApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
                 param[str | None]("Idempotency-Key", idempotency_key),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.bearer_auth, self._auth.oauth2),
-            decoder=async_json_decoder[ApiV1WebhooksResponse1],
+            decoder=async_json_decoder[ApiV1WebhooksResponseWithoutHasMore],
             error_mapper=delete_webhook_error_mapper,
             request_options=request_options,
         )
@@ -3057,7 +3057,7 @@ class AsyncWebhooksApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         *,
         x_query_validation: XQueryValidationOrStr | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[ApiV1WebhooksResponse1, GetWebhookErrorBody]:
+    ) -> ApiResult[ApiV1WebhooksResponseWithoutHasMore, GetWebhookErrorBody]:
         """Returns one webhook destination owned by the authenticated API key user.
 
         Args:
@@ -3077,7 +3077,7 @@ class AsyncWebhooksApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             path_params=[param[int]("id", id_)],
             headers=[param[XQueryValidationOrStr | None]("X-Query-Validation", x_query_validation)],
             auth_scheme=AsyncAnySchemes(self._auth.bearer_auth, self._auth.oauth2),
-            decoder=async_json_decoder[ApiV1WebhooksResponse1],
+            decoder=async_json_decoder[ApiV1WebhooksResponseWithoutHasMore],
             error_mapper=get_webhook_error_mapper,
             request_options=request_options,
         )
@@ -3401,7 +3401,7 @@ class AsyncWebhooksApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         x_query_validation: XQueryValidationOrStr | None = None,
         idempotency_key: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[ApiV1WebhooksResponse1, UpdateWebhookErrorBody]:
+    ) -> ApiResult[ApiV1WebhooksResponseWithoutHasMore, UpdateWebhookErrorBody]:
         """Updates name, HTTPS URL, event types, or enabled state. URL changes force pending_verification and return a
         new verification token; the new destination must answer 2xx to the signed webhook.verification challenge before
         deliveries resume. A URL change returns 409 with error.reason=webhook_delivery_in_progress while this
@@ -3431,7 +3431,7 @@ class AsyncWebhooksApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             ],
             body=json_body[UpdateWebhookRequest | UpdateWebhookRequestDict](body),
             auth_scheme=AsyncAnySchemes(self._auth.bearer_auth, self._auth.oauth2),
-            decoder=async_json_decoder[ApiV1WebhooksResponse1],
+            decoder=async_json_decoder[ApiV1WebhooksResponseWithoutHasMore],
             error_mapper=update_webhook_error_mapper,
             request_options=request_options,
         )

@@ -69,15 +69,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_pick_of_the_day_ledger_entry(pick_id: str, *, x_query_validation: XQueryValidationOrStr | None = None, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `pick_id`
 - **Params**: `pick_id` — path · `x_query_validation` — header `X-Query-Validation` · `if_none_match` — header `If-None-Match`
-- **Returns (parsed)**: `ApiV1PickOfTheDayLedgerResponse1`
-- **Returns (raw)**: `ApiResult[ApiV1PickOfTheDayLedgerResponse1, GetPickOfTheDayLedgerEntryErrorBody]`
+- **Returns (parsed)**: `ApiV1PickOfTheDayLedgerResponseGetPickOfTheDayLedgerEntry`
+- **Returns (raw)**: `ApiResult[ApiV1PickOfTheDayLedgerResponseGetPickOfTheDayLedgerEntry, GetPickOfTheDayLedgerEntryErrorBody]`
 - **Error**: `GetPickOfTheDayLedgerEntryErrorBody` — **Case A (typed)**
 - **Error arms**: `ApiErrorModel` [400, 404, 408, 429, 500, 503] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `XQueryValidationOrStr` | `xinsider_com0/models/enums/x_query_validation.py` |
-| `ApiV1PickOfTheDayLedgerResponse1` | `xinsider_com0/models/api_v1_pick_of_the_day_ledger_response1.py` |
+| `ApiV1PickOfTheDayLedgerResponseGetPickOfTheDayLedgerEntry` | `xinsider_com0/models/api_v1_pick_of_the_day_ledger_response_get_pick_of_the_day_ledger_entry.py` |
 | `GetPickOfTheDayLedgerEntryErrorBody` | `xinsider_com0/errors/get_pick_of_the_day_ledger_entry_error.py` |
 | `ApiErrorModel` | `xinsider_com0/models/api_error_model.py` |
 

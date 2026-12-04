@@ -149,7 +149,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Route**: `GET /api/v1/trader/{address}`
 - **Auth**: `bearer_auth` OR `oauth2`
 - **Server**: `default`
-- **Signature**: `def get_trader(address: str, *, expand: list[Expand0XinsiderComTradersApiOrStr] | None = None, expand_query: list[Expand10XinsiderComTradersApiOrStr] | None = None, max_age_s: int | None = None, x_query_validation: XQueryValidationOrStr | None = None, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def get_trader(address: str, *, expand: list[Expand0XinsiderComTradersApiOrStr] | None = None, expand_query: list[ExpandVariantKiupkcOrStr] | None = None, max_age_s: int | None = None, x_query_validation: XQueryValidationOrStr | None = None, if_none_match: str | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `address`
 - **Params**: `address` — path · `expand` — query `expand[]` · `expand_query` — query `expand` · `max_age_s` — query · `x_query_validation` — header `X-Query-Validation` · `if_none_match` — header `If-None-Match`
 - **Returns (parsed)**: `ApiV1TraderResponse`
@@ -160,7 +160,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 | Type | Source |
 | --- | --- |
 | `Expand0XinsiderComTradersApiOrStr` | `xinsider_com0/models/enums/expand0_xinsider_com_traders_api.py` |
-| `Expand10XinsiderComTradersApiOrStr` | `xinsider_com0/models/enums/expand10_xinsider_com_traders_api.py` |
+| `ExpandVariantKiupkcOrStr` | `xinsider_com0/models/enums/expand_variant_kiupkc.py` |
 | `XQueryValidationOrStr` | `xinsider_com0/models/enums/x_query_validation.py` |
 | `ApiV1TraderResponse` | `xinsider_com0/models/api_v1_trader_response.py` |
 | `GetTraderErrorBody` | `xinsider_com0/errors/get_trader_error.py` |

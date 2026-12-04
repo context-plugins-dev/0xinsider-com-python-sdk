@@ -4,7 +4,7 @@ from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
 from .exact_decimal import ExactDecimal, ExactDecimalDict
-from .exact_decimal1 import ExactDecimal1, ExactDecimal1Dict
+from .exact_decimal_position_exact import ExactDecimalPositionExact, ExactDecimalPositionExactDict
 
 
 class PositionExact(SdkBaseModel):
@@ -21,7 +21,7 @@ class PositionExact(SdkBaseModel):
     must be parsed with a decimal library; it is never a display string and must not be converted through a binary
     float. ``scale`` is the source decimal scale. The field is omitted when its source is unavailable."""
 
-    avg_price: Optional[ExactDecimal1] = UNSET
+    avg_price: Optional[ExactDecimalPositionExact] = UNSET
     """Exact derived price: ``wallet_positions.cost_basis_usd / wallet_positions.shares``."""
 
     current_value_usd: ExactDecimal
@@ -48,7 +48,7 @@ class PositionExact(SdkBaseModel):
 class PositionExactDict(TypedDict):
     shares: ExactDecimalDict
     cost_basis_usd: NotRequired[ExactDecimalDict]
-    avg_price: NotRequired[ExactDecimal1Dict]
+    avg_price: NotRequired[ExactDecimalPositionExactDict]
     current_value_usd: ExactDecimalDict
     initial_value_usd: NotRequired[ExactDecimalDict]
     cash_pnl: NotRequired[ExactDecimalDict]

@@ -4,10 +4,10 @@ from dataclasses import dataclass
 from typing import Final, TypeAlias
 
 from ..core import ErrorMapper, RawError, decode_json
-from ..models.api_error_model import ApiErrorModel
+from ..models.api_error0_xinsider_com_mcp_api import ApiError0XinsiderComMcpApi
 from ..models.mcp_json_rpc_error import McpJsonRpcError
 
-OpenMcpEventStreamErrorBody: TypeAlias = ApiErrorModel | McpJsonRpcError | RawError
+OpenMcpEventStreamErrorBody: TypeAlias = ApiError0XinsiderComMcpApi | McpJsonRpcError | RawError
 
 
 @dataclass(frozen=True, slots=True)
@@ -15,7 +15,7 @@ class _OpenMcpEventStreamError:
     def map(self, status_code: int, content: bytes) -> OpenMcpEventStreamErrorBody:
         match status_code:
             case 401 | 403 | 429 | 500:
-                return decode_json[ApiErrorModel](content)
+                return decode_json[ApiError0XinsiderComMcpApi](content)
             case 405:
                 return decode_json[McpJsonRpcError](content)
             case _:

@@ -18,8 +18,8 @@ from ..core import (
 from ..errors.get_event_replay_since_error import GetEventReplaySinceErrorBody, get_event_replay_since_error_mapper
 from ..models.api_v1_events_feed_since_response import ApiV1EventsFeedSinceResponse
 from ..models.enums.expand import ExpandOrStr
-from ..models.enums.expand1 import Expand1OrStr
-from ..models.enums.min_grade1 import MinGrade1OrStr
+from ..models.enums.expand_get_event_replay_since import ExpandGetEventReplaySinceOrStr
+from ..models.enums.min_grade_get_event_replay_since import MinGradeGetEventReplaySinceOrStr
 from ..models.enums.x_query_validation import XQueryValidationOrStr
 from ..models.unions.min_size import MinSize, MinSizeDict
 from ..server.server import Server
@@ -36,9 +36,9 @@ class Events:
         limit: int | None = 50,
         trader: str | None = None,
         condition_id: str | None = None,
-        min_grade: MinGrade1OrStr | None = None,
+        min_grade: MinGradeGetEventReplaySinceOrStr | None = None,
         min_size: MinSize | MinSizeDict | None = None,
-        expand: list[Expand1OrStr] | None = None,
+        expand: list[ExpandGetEventReplaySinceOrStr] | None = None,
         expand_query: list[ExpandOrStr] | None = None,
         x_query_validation: XQueryValidationOrStr | None = None,
         request_options: RequestOptionsOrDict | None = None,
@@ -155,9 +155,9 @@ class AsyncEvents:
         limit: int | None = 50,
         trader: str | None = None,
         condition_id: str | None = None,
-        min_grade: MinGrade1OrStr | None = None,
+        min_grade: MinGradeGetEventReplaySinceOrStr | None = None,
         min_size: MinSize | MinSizeDict | None = None,
-        expand: list[Expand1OrStr] | None = None,
+        expand: list[ExpandGetEventReplaySinceOrStr] | None = None,
         expand_query: list[ExpandOrStr] | None = None,
         x_query_validation: XQueryValidationOrStr | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
@@ -271,9 +271,9 @@ class EventsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         limit: int | None = 50,
         trader: str | None = None,
         condition_id: str | None = None,
-        min_grade: MinGrade1OrStr | None = None,
+        min_grade: MinGradeGetEventReplaySinceOrStr | None = None,
         min_size: MinSize | MinSizeDict | None = None,
-        expand: list[Expand1OrStr] | None = None,
+        expand: list[ExpandGetEventReplaySinceOrStr] | None = None,
         expand_query: list[ExpandOrStr] | None = None,
         x_query_validation: XQueryValidationOrStr | None = None,
         request_options: RequestOptionsOrDict | None = None,
@@ -326,9 +326,9 @@ class EventsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
                 param[int | None]("limit", limit),
                 param[str | None]("trader", trader),
                 param[str | None]("condition_id", condition_id),
-                param[MinGrade1OrStr | None]("min_grade", min_grade),
+                param[MinGradeGetEventReplaySinceOrStr | None]("min_grade", min_grade),
                 param[MinSize | MinSizeDict | None]("min_size", min_size),
-                param[list[Expand1OrStr] | None]("expand[]", expand),
+                param[list[ExpandGetEventReplaySinceOrStr] | None]("expand[]", expand),
                 param[list[ExpandOrStr] | None]("expand", expand_query),
             ],
             headers=[param[XQueryValidationOrStr | None]("X-Query-Validation", x_query_validation)],
@@ -347,9 +347,9 @@ class AsyncEventsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         limit: int | None = 50,
         trader: str | None = None,
         condition_id: str | None = None,
-        min_grade: MinGrade1OrStr | None = None,
+        min_grade: MinGradeGetEventReplaySinceOrStr | None = None,
         min_size: MinSize | MinSizeDict | None = None,
-        expand: list[Expand1OrStr] | None = None,
+        expand: list[ExpandGetEventReplaySinceOrStr] | None = None,
         expand_query: list[ExpandOrStr] | None = None,
         x_query_validation: XQueryValidationOrStr | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
@@ -402,9 +402,9 @@ class AsyncEventsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
                 param[int | None]("limit", limit),
                 param[str | None]("trader", trader),
                 param[str | None]("condition_id", condition_id),
-                param[MinGrade1OrStr | None]("min_grade", min_grade),
+                param[MinGradeGetEventReplaySinceOrStr | None]("min_grade", min_grade),
                 param[MinSize | MinSizeDict | None]("min_size", min_size),
-                param[list[Expand1OrStr] | None]("expand[]", expand),
+                param[list[ExpandGetEventReplaySinceOrStr] | None]("expand[]", expand),
                 param[list[ExpandOrStr] | None]("expand", expand_query),
             ],
             headers=[param[XQueryValidationOrStr | None]("X-Query-Validation", x_query_validation)],

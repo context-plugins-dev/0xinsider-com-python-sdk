@@ -18,7 +18,9 @@ from ..core import (
 from ..errors.get_suspicious_trade_error import GetSuspiciousTradeErrorBody, get_suspicious_trade_error_mapper
 from ..errors.list_suspicious_trades_error import ListSuspiciousTradesErrorBody, list_suspicious_trades_error_mapper
 from ..models.api_v1_suspicious_trades_response import ApiV1SuspiciousTradesResponse
-from ..models.api_v1_suspicious_trades_response1 import ApiV1SuspiciousTradesResponse1
+from ..models.api_v1_suspicious_trades_response_get_suspicious_trade import (
+    ApiV1SuspiciousTradesResponseGetSuspiciousTrade,
+)
 from ..models.enums.mode import Mode, ModeOrStr
 from ..models.enums.severity import SeverityOrStr
 from ..models.enums.x_query_validation import XQueryValidationOrStr
@@ -36,7 +38,7 @@ class SuspiciousTrades:
         x_query_validation: XQueryValidationOrStr | None = None,
         if_none_match: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiV1SuspiciousTradesResponse1:
+    ) -> ApiV1SuspiciousTradesResponseGetSuspiciousTrade:
         """Returns one suspicious trade by raw whale_alerts.id or the rf_-prefixed id emitted by list responses. A flag
         on a market outside sports and esports returns 404 not_found with error.reason=market_out_of_scope (#27305);
         stop requesting it. Canonical since 2026-09-23; GET /api/v1/insider-radar/{id} is its deprecated alias and keeps
@@ -207,7 +209,7 @@ class AsyncSuspiciousTrades:
         x_query_validation: XQueryValidationOrStr | None = None,
         if_none_match: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiV1SuspiciousTradesResponse1:
+    ) -> ApiV1SuspiciousTradesResponseGetSuspiciousTrade:
         """Returns one suspicious trade by raw whale_alerts.id or the rf_-prefixed id emitted by list responses. A flag
         on a market outside sports and esports returns 404 not_found with error.reason=market_out_of_scope (#27305);
         stop requesting it. Canonical since 2026-09-23; GET /api/v1/insider-radar/{id} is its deprecated alias and keeps
@@ -375,7 +377,7 @@ class SuspiciousTradesWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
         x_query_validation: XQueryValidationOrStr | None = None,
         if_none_match: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[ApiV1SuspiciousTradesResponse1, GetSuspiciousTradeErrorBody]:
+    ) -> ApiResult[ApiV1SuspiciousTradesResponseGetSuspiciousTrade, GetSuspiciousTradeErrorBody]:
         """Returns one suspicious trade by raw whale_alerts.id or the rf_-prefixed id emitted by list responses. A flag
         on a market outside sports and esports returns 404 not_found with error.reason=market_out_of_scope (#27305);
         stop requesting it. Canonical since 2026-09-23; GET /api/v1/insider-radar/{id} is its deprecated alias and keeps
@@ -402,7 +404,7 @@ class SuspiciousTradesWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
                 param[str | None]("If-None-Match", if_none_match),
             ],
             auth_scheme=AnySchemes(self._auth.bearer_auth, self._auth.oauth2),
-            decoder=json_decoder[ApiV1SuspiciousTradesResponse1],
+            decoder=json_decoder[ApiV1SuspiciousTradesResponseGetSuspiciousTrade],
             error_mapper=get_suspicious_trade_error_mapper,
             request_options=request_options,
         )
@@ -473,7 +475,7 @@ class AsyncSuspiciousTradesWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
         x_query_validation: XQueryValidationOrStr | None = None,
         if_none_match: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[ApiV1SuspiciousTradesResponse1, GetSuspiciousTradeErrorBody]:
+    ) -> ApiResult[ApiV1SuspiciousTradesResponseGetSuspiciousTrade, GetSuspiciousTradeErrorBody]:
         """Returns one suspicious trade by raw whale_alerts.id or the rf_-prefixed id emitted by list responses. A flag
         on a market outside sports and esports returns 404 not_found with error.reason=market_out_of_scope (#27305);
         stop requesting it. Canonical since 2026-09-23; GET /api/v1/insider-radar/{id} is its deprecated alias and keeps
@@ -500,7 +502,7 @@ class AsyncSuspiciousTradesWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
                 param[str | None]("If-None-Match", if_none_match),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.bearer_auth, self._auth.oauth2),
-            decoder=async_json_decoder[ApiV1SuspiciousTradesResponse1],
+            decoder=async_json_decoder[ApiV1SuspiciousTradesResponseGetSuspiciousTrade],
             error_mapper=get_suspicious_trade_error_mapper,
             request_options=request_options,
         )

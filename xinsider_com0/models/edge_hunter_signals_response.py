@@ -7,7 +7,7 @@ from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
 from .edge_hunter_ranked_signal import EdgeHunterRankedSignal, EdgeHunterRankedSignalDict
-from .edge_hunter_selection1 import EdgeHunterSelection1, EdgeHunterSelection1Dict
+from .edge_hunter_selection_variant_kmgtju import EdgeHunterSelectionVariantKmgtju, EdgeHunterSelectionVariantKmgtjuDict
 from .response_meta import ResponseMeta, ResponseMetaDict
 
 
@@ -22,7 +22,7 @@ class EdgeHunterSignalsResponse(SdkBaseModel):
     next_cursor: Optional[str] = UNSET
     total: Optional[int] = UNSET
     meta: ResponseMeta
-    selection: Optional[EdgeHunterSelection1] = UNSET
+    selection: Optional[EdgeHunterSelectionVariantKmgtju] = UNSET
     """Normalized axes requested with a selector or category; omitted on an unselected default read."""
 
 
@@ -34,4 +34,4 @@ class EdgeHunterSignalsResponseDict(TypedDict):
     next_cursor: NotRequired[str]
     total: NotRequired[int]
     meta: ResponseMetaDict
-    selection: NotRequired[EdgeHunterSelection1Dict]
+    selection: NotRequired[EdgeHunterSelectionVariantKmgtjuDict]

@@ -5,7 +5,7 @@ from typing import Literal
 from typing_extensions import TypedDict
 
 from ..core import RFC3339DateTime, SdkBaseModel
-from .enums.status3 import Status3OrStr
+from .enums.status_active import StatusActiveOrStr
 from .freshness import Freshness, FreshnessDict
 from .score_components import ScoreComponents, ScoreComponentsDict
 
@@ -28,7 +28,7 @@ class ExploreMarket(SdkBaseModel):
     platform: Literal["polymarket"] = "polymarket"
     """Provider platform. Always polymarket, or null when the row carries no stored value."""
 
-    status: Status3OrStr
+    status: StatusActiveOrStr
     """closed once Polymarket has closed trading or the market has resolved; active otherwise. The same rule labels a
     market on markets/search, markets/explore and market/{condition_id}/snapshot."""
 
@@ -134,7 +134,7 @@ class ExploreMarketDict(TypedDict):
     icon: str | None
     category: str | None
     platform: Literal["polymarket"]
-    status: Status3OrStr
+    status: StatusActiveOrStr
     volume: float | None
     liquidity: float | None
     large_trade_count: int | None

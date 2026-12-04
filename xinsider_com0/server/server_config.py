@@ -6,78 +6,48 @@ from pydantic import BaseModel, ConfigDict, Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UrlTemplate
-from .environment import Environment
-
-
-class DefaultProductionConfig(BaseModel):
-    model_config = ConfigDict(frozen=True, extra="forbid")
-    base_url: str = "https://api.0xinsider.com"
-
-
-class DefaultProductionConfigDict(TypedDict):
-    base_url: NotRequired[str]
-
-
-class DefaultEnvironment2Config(BaseModel):
-    model_config = ConfigDict(frozen=True, extra="forbid")
-    base_url: str = "https://0xinsider.com/sandbox"
-
-
-class DefaultEnvironment2ConfigDict(TypedDict):
-    base_url: NotRequired[str]
 
 
 class DefaultConfig(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
-    production: DefaultProductionConfig = Field(default_factory=DefaultProductionConfig)
-    environment2: DefaultEnvironment2Config = Field(default_factory=DefaultEnvironment2Config)
+    base_url: str = "https://api.0xinsider.com"
 
-    def resolve(self, environment: Environment, path: str) -> UrlTemplate:
-        variant = self.production if environment == "production" else self.environment2
-        return UrlTemplate(base_url=variant.base_url, path=path)
+    def resolve(self, path: str) -> UrlTemplate:
+        return UrlTemplate(base_url=self.base_url, path=path)
 
 
 class DefaultConfigDict(TypedDict):
-    production: NotRequired[DefaultProductionConfigDict]
-    environment2: NotRequired[DefaultEnvironment2ConfigDict]
-
-
-class AuthServerProductionConfig(BaseModel):
-    model_config = ConfigDict(frozen=True, extra="forbid")
-    base_url: str = "https://0xinsider.com/oauth"
-
-
-class AuthServerProductionConfigDict(TypedDict):
     base_url: NotRequired[str]
 
 
-class AuthServerEnvironment2Config(BaseModel):
+class SecondaryConfig(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
-    base_url: str = "https://0xinsider.com/oauth"
+    base_url: str = "https://0xinsider.com/sandbox"
+
+    def resolve(self, path: str) -> UrlTemplate:
+        return UrlTemplate(base_url=self.base_url, path=path)
 
 
-class AuthServerEnvironment2ConfigDict(TypedDict):
+class SecondaryConfigDict(TypedDict):
     base_url: NotRequired[str]
 
 
 class AuthServerConfig(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
-    production: AuthServerProductionConfig = Field(default_factory=AuthServerProductionConfig)
-    environment2: AuthServerEnvironment2Config = Field(default_factory=AuthServerEnvironment2Config)
+    base_url: str = "https://0xinsider.com/oauth"
 
-    def resolve(self, environment: Environment, path: str) -> UrlTemplate:
-        variant = self.production if environment == "production" else self.environment2
-        return UrlTemplate(base_url=variant.base_url, path=path)
+    def resolve(self, path: str) -> UrlTemplate:
+        return UrlTemplate(base_url=self.base_url, path=path)
 
 
 class AuthServerConfigDict(TypedDict):
-    production: NotRequired[AuthServerProductionConfigDict]
-    environment2: NotRequired[AuthServerEnvironment2ConfigDict]
+    base_url: NotRequired[str]
 
 
 class ServerConfig(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
     default: DefaultConfig = Field(default_factory=DefaultConfig)
+    secondary: SecondaryConfig = Field(default_factory=SecondaryConfig)
     auth_server: AuthServerConfig = Field(default_factory=AuthServerConfig)
 
     @classmethod
@@ -89,6 +59,7 @@ class ServerConfig(BaseModel):
 
 class ServerConfigDict(TypedDict):
     default: NotRequired[DefaultConfigDict]
+    secondary: NotRequired[SecondaryConfigDict]
     auth_server: NotRequired[AuthServerConfigDict]
 
 

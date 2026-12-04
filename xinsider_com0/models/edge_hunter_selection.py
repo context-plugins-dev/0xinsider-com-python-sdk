@@ -3,14 +3,14 @@ from __future__ import annotations
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .enums.kind1 import Kind1OrStr
+from .enums.kind_sports import KindSportsOrStr
 
 
 class EdgeHunterSelection(SdkBaseModel):
     """Normalized requested selection axes. Only requested axes appear; omitted for unselected defaults. Arrays are
     nonempty, sorted and deduplicated. OR within an axis, AND across axes."""
 
-    kind: Optional[Kind1OrStr] = UNSET
+    kind: Optional[KindSportsOrStr] = UNSET
     category: Optional[str] = UNSET
     """Resolved legacy canonical bucket or non_sport for an unmappable category."""
 
@@ -41,7 +41,7 @@ class EdgeHunterSelection(SdkBaseModel):
 
 
 class EdgeHunterSelectionDict(TypedDict):
-    kind: NotRequired[Kind1OrStr]
+    kind: NotRequired[KindSportsOrStr]
     category: NotRequired[str]
     sports: NotRequired[list[str]]
     leagues: NotRequired[list[str]]

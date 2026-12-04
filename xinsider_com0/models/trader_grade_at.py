@@ -3,8 +3,8 @@ from __future__ import annotations
 from typing_extensions import TypedDict
 
 from ..core import RFC3339DateTime, SdkBaseModel
-from .enums.grade1 import Grade1OrStr
-from .enums.status9 import Status9OrStr
+from .enums.grade_trader_grade_at import GradeTraderGradeAtOrStr
+from .enums.status_trader_grade_at import StatusTraderGradeAtOrStr
 from .observation import Observation, ObservationDict
 
 
@@ -18,10 +18,10 @@ class TraderGradeAt(SdkBaseModel):
     as_of: RFC3339DateTime
     """Requested event or decision time."""
 
-    status: Status9OrStr
+    status: StatusTraderGradeAtOrStr
     """graded has a proven grade; ungraded is a proven null grade; unknown has no valid historical observation."""
 
-    grade: Grade1OrStr | None
+    grade: GradeTraderGradeAtOrStr | None
     """Grade only when status is graded; null otherwise."""
 
     available_from: RFC3339DateTime | None
@@ -36,7 +36,7 @@ class TraderGradeAtDict(TypedDict):
     id: str
     address: str
     as_of: RFC3339DateTime
-    status: Status9OrStr
-    grade: Grade1OrStr | None
+    status: StatusTraderGradeAtOrStr
+    grade: GradeTraderGradeAtOrStr | None
     available_from: RFC3339DateTime | None
     observation: ObservationDict | None

@@ -130,7 +130,7 @@ class Mcp:
                 over-limit traffic) carries error.reason ip_throttled with a Retry-After of minutes to days, and a
                 request before it does not shorten the cooldown. Every 429 is the standard error envelope with
                 meta.request_id equal to X-Request-Id. Unexpected server error ``error`` is ``McpJsonRpcError |
-                ApiErrorModel | RawError``."""
+                ApiError0XinsiderComMcpApi | RawError``."""
         return unwrap(
             self._with_raw_response.create_mcp_json_rpc_response(
                 body,
@@ -205,8 +205,8 @@ class Mcp:
                 it carries error.reason ip_rate_limited and describes that bucket in RateLimit-*; a throttled address
                 (sustained over-limit traffic) carries error.reason ip_throttled with a Retry-After of minutes to days,
                 and a request before it does not shorten the cooldown. Every 429 is the standard error envelope with
-                meta.request_id equal to X-Request-Id. Unexpected server error ``error`` is ``ApiErrorModel |
-                McpJsonRpcError | RawError``."""
+                meta.request_id equal to X-Request-Id. Unexpected server error ``error`` is ``ApiError0XinsiderComMcpApi
+                | McpJsonRpcError | RawError``."""
         return unwrap(
             self._with_raw_response.open_mcp_event_stream(
                 x_query_validation=x_query_validation,
@@ -319,7 +319,7 @@ class AsyncMcp:
                 over-limit traffic) carries error.reason ip_throttled with a Retry-After of minutes to days, and a
                 request before it does not shorten the cooldown. Every 429 is the standard error envelope with
                 meta.request_id equal to X-Request-Id. Unexpected server error ``error`` is ``McpJsonRpcError |
-                ApiErrorModel | RawError``."""
+                ApiError0XinsiderComMcpApi | RawError``."""
         return unwrap(
             await self._with_raw_response.create_mcp_json_rpc_response(
                 body,
@@ -394,8 +394,8 @@ class AsyncMcp:
                 it carries error.reason ip_rate_limited and describes that bucket in RateLimit-*; a throttled address
                 (sustained over-limit traffic) carries error.reason ip_throttled with a Retry-After of minutes to days,
                 and a request before it does not shorten the cooldown. Every 429 is the standard error envelope with
-                meta.request_id equal to X-Request-Id. Unexpected server error ``error`` is ``ApiErrorModel |
-                McpJsonRpcError | RawError``."""
+                meta.request_id equal to X-Request-Id. Unexpected server error ``error`` is ``ApiError0XinsiderComMcpApi
+                | McpJsonRpcError | RawError``."""
         return unwrap(
             await self._with_raw_response.open_mcp_event_stream(
                 x_query_validation=x_query_validation,

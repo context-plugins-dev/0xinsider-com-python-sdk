@@ -6,21 +6,15 @@ from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, RFC3339DateTime, SdkBaseModel
 from .category_skill_model_readiness import CategorySkillModelReadiness, CategorySkillModelReadinessDict
-from .category_skill_v20_xinsider_com_traders_api import (
-    CategorySkillV20XinsiderComTradersApi,
-    CategorySkillV20XinsiderComTradersApiDict,
-)
-from .data_quality10_xinsider_com_traders_api import (
-    DataQuality10XinsiderComTradersApi,
-    DataQuality10XinsiderComTradersApiDict,
-)
+from .category_skill_v2 import CategorySkillV2, CategorySkillV2Dict
+from .data_quality_trader import DataQualityTrader, DataQualityTraderDict
 from .enums.grade import GradeOrStr
-from .enums.streak_tier0_xinsider_com_traders_api import StreakTier0XinsiderComTradersApiOrStr
+from .enums.streak_tier_leaderboard_entry import StreakTierLeaderboardEntryOrStr
 from .pnl import Pnl, PnlDict
 from .quant_metrics import QuantMetrics, QuantMetricsDict
 from .stats import Stats, StatsDict
 from .strategy0_xinsider_com_traders_api import Strategy0XinsiderComTradersApi, Strategy0XinsiderComTradersApiDict
-from .trader_trust2 import TraderTrust2, TraderTrust2Dict
+from .trader_trust_trader import TraderTrustTrader, TraderTrustTraderDict
 
 
 class Trader0XinsiderComTradersApi(SdkBaseModel):
@@ -30,7 +24,7 @@ class Trader0XinsiderComTradersApi(SdkBaseModel):
     address: str
     username: Optional[str] = UNSET
     grade: Optional[GradeOrStr] = UNSET
-    streak_tier: Optional[StreakTier0XinsiderComTradersApiOrStr] = UNSET
+    streak_tier: Optional[StreakTierLeaderboardEntryOrStr] = UNSET
     """Hot-streak tier (trailing-7d cross-sectional percentile); a separate axis from the all-time grade. Omitted when
     there is no recent activity."""
 
@@ -50,7 +44,7 @@ class Trader0XinsiderComTradersApi(SdkBaseModel):
     #30657). A wallet that trades only combos has no record either: both are omitted (since 2026-10-29, #30637)."""
 
     strategy: Optional[Strategy0XinsiderComTradersApi] = UNSET
-    category_strengths: Optional[Any] = UNSET
+    category_strengths: Optional[dict[str, Any]] = UNSET
     """Per-category rank context when expand=categories is requested. Values include available rank, category totals,
     performance and record counts; scaled_total_pnl is a legacy alias of total_pnl. Its measurement basis and update
     timing differ from the plain record returned by GET /api/v1/trader/{address}/categories, so the two need not agree.
@@ -70,7 +64,7 @@ class Trader0XinsiderComTradersApi(SdkBaseModel):
     sync_status: Optional[str] = UNSET
     """synced, unknown, or pending."""
 
-    data_quality: DataQuality10XinsiderComTradersApi
+    data_quality: DataQualityTrader
     """Data age and coverage for this trader body. Always present. Its six groups are sync (traders.last_synced,
     covering last_active, synced_at and sync_status), sports_record (trader_product_scope_records.computed_at, covering
     pnl.in_scope, stats.markets_traded and stats.win_rate: unavailable until the wallet's sports and esports record is
@@ -91,10 +85,10 @@ class Trader0XinsiderComTradersApi(SdkBaseModel):
     is unavailable with a reason that says so, pnl.unrealized is absent, and the body is answered fresh (meta.cached
     false) and is not kept for later callers."""
 
-    trust: Optional[TraderTrust2] = UNSET
+    trust: Optional[TraderTrustTrader] = UNSET
     """Field-level trust metadata. Present only when expand=trust or expand[]=trust is requested."""
 
-    category_records: Optional[list[CategorySkillV20XinsiderComTradersApi]] = UNSET
+    category_records: Optional[list[CategorySkillV2]] = UNSET
     """Current evidence for observed and known categories (expand=categories or expand[]=categories). Omitted unless
     expanded. Includes insufficient, stale, unknown and degraded rows; absence of a category is not proof of skill. The
     global grade is unchanged. Sports and esports only (#28827): a category outside them is omitted, as on GET
@@ -110,7 +104,7 @@ class Trader0XinsiderComTradersApiDict(TypedDict):
     address: str
     username: NotRequired[str]
     grade: NotRequired[GradeOrStr]
-    streak_tier: NotRequired[StreakTier0XinsiderComTradersApiOrStr]
+    streak_tier: NotRequired[StreakTierLeaderboardEntryOrStr]
     score: NotRequired[float]
     forecast_score: NotRequired[float]
     forecast_evidence: NotRequired[float]
@@ -118,12 +112,12 @@ class Trader0XinsiderComTradersApiDict(TypedDict):
     pnl: PnlDict
     stats: StatsDict
     strategy: NotRequired[Strategy0XinsiderComTradersApiDict]
-    category_strengths: NotRequired[Any]
+    category_strengths: NotRequired[dict[str, Any]]
     quant_metrics: NotRequired[QuantMetricsDict]
     last_active: NotRequired[RFC3339DateTime]
     synced_at: NotRequired[RFC3339DateTime]
     sync_status: NotRequired[str]
-    data_quality: DataQuality10XinsiderComTradersApiDict
-    trust: NotRequired[TraderTrust2Dict]
-    category_records: NotRequired[list[CategorySkillV20XinsiderComTradersApiDict]]
+    data_quality: DataQualityTraderDict
+    trust: NotRequired[TraderTrustTraderDict]
+    category_records: NotRequired[list[CategorySkillV2Dict]]
     category_skill_model: NotRequired[CategorySkillModelReadinessDict]

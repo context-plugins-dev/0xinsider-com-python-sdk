@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing_extensions import TypedDict
 
 from ..core import Date, RFC3339DateTime, SdkBaseModel
-from .enums.status10_xinsider_com_reports_api import Status10XinsiderComReportsApiOrStr
+from .enums.status_snapshot_state import StatusSnapshotStateOrStr
 from .enums.storage import StorageOrStr
 
 
@@ -15,7 +15,7 @@ class SnapshotState(SdkBaseModel):
     """durable for canonical daily, ISO-week, and monthly snapshot identities; ephemeral for explicit weekly from/to
     ranges, which are recomputed within a bounded 31-day window and never persisted."""
 
-    status: Status10XinsiderComReportsApiOrStr
+    status: StatusSnapshotStateOrStr
     """final only for a body whose source read started at or after final_after (the UTC close of the range plus the
     whale-trade ingestion budget). rolling for a live range and for a closed range still inside that budget: such a body
     refreshes every five minutes, is rebuilt once after final_after, and is then frozen. Before 2026-09-22 a closed
@@ -42,7 +42,7 @@ class SnapshotState(SdkBaseModel):
 class SnapshotStateDict(TypedDict):
     version: int
     storage: StorageOrStr
-    status: Status10XinsiderComReportsApiOrStr
+    status: StatusSnapshotStateOrStr
     generated_at: RFC3339DateTime
     mutable_until: Date | None
     period_closed: bool

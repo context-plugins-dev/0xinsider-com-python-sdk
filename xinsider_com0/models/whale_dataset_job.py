@@ -6,17 +6,17 @@ from pydantic import Field
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
-from .data1 import Data1, Data1Dict
+from .data_whale_dataset_job import DataWhaleDatasetJob, DataWhaleDatasetJobDict
 from .response_meta import ResponseMeta, ResponseMetaDict
 
 
 class WhaleDatasetJob(SdkBaseModel):
     object_: Literal["whale_dataset_job"] = Field(default="whale_dataset_job", alias="object")
-    data: Data1
+    data: DataWhaleDatasetJob
     meta: ResponseMeta
 
 
 class WhaleDatasetJobDict(TypedDict):
     object_: Literal["whale_dataset_job"]
-    data: Data1Dict
+    data: DataWhaleDatasetJobDict
     meta: ResponseMetaDict

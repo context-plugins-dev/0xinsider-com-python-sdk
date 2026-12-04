@@ -6,14 +6,14 @@ from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
 from .enums.game_market_price_binding_provenance import GameMarketPriceBindingProvenanceOrStr
-from .enums.reason1 import Reason1OrStr
+from .enums.reason_game_market_price_invalid import ReasonGameMarketPriceInvalidOrStr
 
 
 class GameMarketPriceInvalid(SdkBaseModel):
     """The provider moneyline pair is invalid; no numeric pair is invented."""
 
     state: Literal["invalid"] = "invalid"
-    reason: Reason1OrStr
+    reason: ReasonGameMarketPriceInvalidOrStr
     competitor_a_is_yes: Optional[bool] = UNSET
     """Whether competitor A is the provider YES leg."""
 
@@ -29,7 +29,7 @@ class GameMarketPriceInvalid(SdkBaseModel):
 
 class GameMarketPriceInvalidDict(TypedDict):
     state: Literal["invalid"]
-    reason: Reason1OrStr
+    reason: ReasonGameMarketPriceInvalidOrStr
     competitor_a_is_yes: NotRequired[bool]
     competitor_a_provider_id: NotRequired[int]
     competitor_b_provider_id: NotRequired[int]

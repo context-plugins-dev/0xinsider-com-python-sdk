@@ -4,11 +4,11 @@ from typing_extensions import TypedDict
 
 from ..core import RFC3339DateTime, SdkBaseModel
 from .combo_coverage_cursor import ComboCoverageCursor, ComboCoverageCursorDict
-from .enums.state1 import State1OrStr
+from .enums.state_combo_coverage import StateComboCoverageOrStr
 
 
 class ComboCoverage(SdkBaseModel):
-    state: State1OrStr
+    state: StateComboCoverageOrStr
     ingest_enabled: bool
     cursors: list[ComboCoverageCursor]
     max_lag_blocks: int | None
@@ -20,7 +20,7 @@ class ComboCoverage(SdkBaseModel):
 
 
 class ComboCoverageDict(TypedDict):
-    state: State1OrStr
+    state: StateComboCoverageOrStr
     ingest_enabled: bool
     cursors: list[ComboCoverageCursorDict]
     max_lag_blocks: int | None

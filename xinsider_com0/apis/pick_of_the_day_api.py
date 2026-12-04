@@ -30,7 +30,9 @@ from ..errors.get_pick_of_the_day_ledger_error import (
 )
 from ..models.api_v1_pick_of_the_day_archive_response import ApiV1PickOfTheDayArchiveResponse
 from ..models.api_v1_pick_of_the_day_ledger_response import ApiV1PickOfTheDayLedgerResponse
-from ..models.api_v1_pick_of_the_day_ledger_response1 import ApiV1PickOfTheDayLedgerResponse1
+from ..models.api_v1_pick_of_the_day_ledger_response_get_pick_of_the_day_ledger_entry import (
+    ApiV1PickOfTheDayLedgerResponseGetPickOfTheDayLedgerEntry,
+)
 from ..models.api_v1_pick_of_the_day_response import ApiV1PickOfTheDayResponse
 from ..models.enums.x_query_validation import XQueryValidationOrStr
 from ..server.server import Server
@@ -329,7 +331,7 @@ class PickOfTheDayApi:
         x_query_validation: XQueryValidationOrStr | None = None,
         if_none_match: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiV1PickOfTheDayLedgerResponse1:
+    ) -> ApiV1PickOfTheDayLedgerResponseGetPickOfTheDayLedgerEntry:
         """Public read of one published pick by its stable decimal-string pick_id. Same proof gating, canonical bytes,
         ETag and integrity failures as the ledger. Invalid ids return 400; absent or unpublished picks return 404.
         Withdrawal from recommendations or the archive does not remove a published ledger entry.
@@ -694,7 +696,7 @@ class AsyncPickOfTheDayApi:
         x_query_validation: XQueryValidationOrStr | None = None,
         if_none_match: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiV1PickOfTheDayLedgerResponse1:
+    ) -> ApiV1PickOfTheDayLedgerResponseGetPickOfTheDayLedgerEntry:
         """Public read of one published pick by its stable decimal-string pick_id. Same proof gating, canonical bytes,
         ETag and integrity failures as the ledger. Invalid ids return 400; absent or unpublished picks return 404.
         Withdrawal from recommendations or the archive does not remove a published ledger entry.
@@ -945,7 +947,7 @@ class PickOfTheDayApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
         x_query_validation: XQueryValidationOrStr | None = None,
         if_none_match: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[ApiV1PickOfTheDayLedgerResponse1, GetPickOfTheDayLedgerEntryErrorBody]:
+    ) -> ApiResult[ApiV1PickOfTheDayLedgerResponseGetPickOfTheDayLedgerEntry, GetPickOfTheDayLedgerEntryErrorBody]:
         """Public read of one published pick by its stable decimal-string pick_id. Same proof gating, canonical bytes,
         ETag and integrity failures as the ledger. Invalid ids return 400; absent or unpublished picks return 404.
         Withdrawal from recommendations or the archive does not remove a published ledger entry.
@@ -971,7 +973,7 @@ class PickOfTheDayApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
                 param[XQueryValidationOrStr | None]("X-Query-Validation", x_query_validation),
                 param[str | None]("If-None-Match", if_none_match),
             ],
-            decoder=json_decoder[ApiV1PickOfTheDayLedgerResponse1],
+            decoder=json_decoder[ApiV1PickOfTheDayLedgerResponseGetPickOfTheDayLedgerEntry],
             error_mapper=get_pick_of_the_day_ledger_entry_error_mapper,
             request_options=request_options,
         )
@@ -1156,7 +1158,7 @@ class AsyncPickOfTheDayApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         x_query_validation: XQueryValidationOrStr | None = None,
         if_none_match: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[ApiV1PickOfTheDayLedgerResponse1, GetPickOfTheDayLedgerEntryErrorBody]:
+    ) -> ApiResult[ApiV1PickOfTheDayLedgerResponseGetPickOfTheDayLedgerEntry, GetPickOfTheDayLedgerEntryErrorBody]:
         """Public read of one published pick by its stable decimal-string pick_id. Same proof gating, canonical bytes,
         ETag and integrity failures as the ledger. Invalid ids return 400; absent or unpublished picks return 404.
         Withdrawal from recommendations or the archive does not remove a published ledger entry.
@@ -1182,7 +1184,7 @@ class AsyncPickOfTheDayApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
                 param[XQueryValidationOrStr | None]("X-Query-Validation", x_query_validation),
                 param[str | None]("If-None-Match", if_none_match),
             ],
-            decoder=async_json_decoder[ApiV1PickOfTheDayLedgerResponse1],
+            decoder=async_json_decoder[ApiV1PickOfTheDayLedgerResponseGetPickOfTheDayLedgerEntry],
             error_mapper=get_pick_of_the_day_ledger_entry_error_mapper,
             request_options=request_options,
         )

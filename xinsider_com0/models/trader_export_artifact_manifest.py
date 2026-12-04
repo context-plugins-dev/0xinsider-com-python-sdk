@@ -4,7 +4,7 @@ from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
 from .enums.coverage import CoverageOrStr
-from .enums.format1 import Format1OrStr
+from .enums.format_trader_export_artifact_manifest import FormatTraderExportArtifactManifestOrStr
 from .enums.schema_version import SchemaVersionOrStr
 from .trader_export_generation import TraderExportGeneration, TraderExportGenerationDict
 
@@ -13,7 +13,7 @@ class TraderExportArtifactManifest(SdkBaseModel):
     manifest_version: str
     """Version of the artifact manifest contract."""
 
-    format: Format1OrStr
+    format: FormatTraderExportArtifactManifestOrStr
     """Serialization used for the decompressed content."""
 
     schema_version: SchemaVersionOrStr
@@ -42,7 +42,7 @@ class TraderExportArtifactManifest(SdkBaseModel):
 
 class TraderExportArtifactManifestDict(TypedDict):
     manifest_version: str
-    format: Format1OrStr
+    format: FormatTraderExportArtifactManifestOrStr
     schema_version: SchemaVersionOrStr
     coverage: CoverageOrStr
     generation: TraderExportGenerationDict

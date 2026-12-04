@@ -4,7 +4,7 @@ from .data0_xinsider_com_pick_of_the_day_api import Data0XinsiderComPickOfTheDay
 from .explore_entry import ExploreEntry, ExploreEntryDict
 from .game_market_provider_prices import GameMarketProviderPrices, GameMarketProviderPricesDict
 from .id import Id, IdDict
-from .id1 import Id1, Id1Dict
+from .id_api_v1_mcp_request import IdApiV1McpRequest, IdApiV1McpRequestDict
 from .min_size import MinSize, MinSizeDict
 from .pick_of_the_day_commitment_payload import PickOfTheDayCommitmentPayload, PickOfTheDayCommitmentPayloadDict
 from .pick_of_the_day_ledger_entry import PickOfTheDayLedgerEntry, PickOfTheDayLedgerEntryDict
@@ -21,8 +21,8 @@ __all__ = [
     "GameMarketProviderPrices",
     "GameMarketProviderPricesDict",
     "Id",
-    "Id1",
-    "Id1Dict",
+    "IdApiV1McpRequest",
+    "IdApiV1McpRequestDict",
     "IdDict",
     "MinSize",
     "MinSizeDict",
